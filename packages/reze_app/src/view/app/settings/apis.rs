@@ -121,18 +121,6 @@ impl Component for SettingsApis {
                     String::new(),
                 ),
             ))
-            .child(settings_row(
-                IconType::Globe01,
-                t("oneclient.settings.apis.custom_plus_endpoint.title"),
-                t("oneclient.settings.apis.custom_plus_endpoint.description"),
-                resettable(
-                    TextInput::new(custom_plus_endpoint)
-                        .placeholder(t("oneclient.common.default"))
-                        .width(Size::px(220.)),
-                    custom_plus_endpoint,
-                    String::new(),
-                ),
-            ))
             .into_element()
     }
 }

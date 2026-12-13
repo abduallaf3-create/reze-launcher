@@ -1041,6 +1041,7 @@ async fn fetch_version_info(
                 .map_err(McError::from)?,
         };
 
+        let partial = normalize_placeholder(partial)?;
         let legacy_args = info.minecraft_arguments.clone();
         info = interfrost::api::modded::merge_partial_version(partial, info);
         if info.minecraft_arguments.is_none() {
@@ -2657,4 +2658,20 @@ mod tests {
 
         std::fs::remove_dir_all(&dir).unwrap();
     }
+}
+
+/// Loader metadata from Modrinth's server names the game version with its own
+/// placeholder; rewrite it to the one `merge_partial_version` fills in
+fn normalize_placeholder(
+    partial: interfrost::api::modded::PartialVersionInfo,
+) -> McResult<interfrost::api::modded::PartialVersionInfo> {
+    let raw = serde_json::to_string(&partial)?;
+    if !raw.contains(crate::manifest::MODRINTH_DUMMY_REPLACE_STRING) {
+        return Ok(partial);
+    }
+    let fixed = raw.replace(
+        crate::manifest::MODRINTH_DUMMY_REPLACE_STRING,
+        interfrost::api::modded::DUMMY_REPLACE_STRING,
+    );
+    Ok(serde_json::from_str(&fixed)?)
 }

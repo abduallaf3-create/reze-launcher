@@ -21,7 +21,8 @@ pub const MODRINTH_API_URL: &str = "https://api.modrinth.com";
 pub const MODRINTH_CDN_PREFIX: &str = "https://cdn.modrinth.com/data/";
 pub const CURSEFORGE_API_URL: &str = "https://api.curseforge.com/v1";
 pub const CURSEFORGE_GAME_ID: u32 = 432;
-pub const METADATA_API_URL: &str = "https://meta.polyfrost.org";
+/// Minecraft and mod loader metadata (Modrinth's public server, same format)
+pub const METADATA_API_URL: &str = "https://launcher-meta.modrinth.com";
 pub const MCLOGS_API_URL: &str = "https://api.mclo.gs/1";
 pub const SKYCLIENT_BASE_URL: &str =
     "https://raw.githubusercontent.com/SkyblockClient/SkyblockClient-REPO/refs/heads/main/v1";

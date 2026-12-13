@@ -64,8 +64,7 @@ pub enum RequestError {
     },
 
     #[error(
-        "Reze did not contact {url} because the Terms of Service and Privacy Policy were \
-         declined. Accept them in Settings to turn Polyfrost services back on."
+        "Reze did not contact {url} because that connection is turned off."
     )]
     ConsentRequired { url: String },
 

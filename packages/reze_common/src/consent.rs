@@ -1,14 +1,10 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
-/// Hosts that are out of bounds for someone who didn't accept TOS
-const GATED_DOMAINS: &[&str] = &["polyfrost.org", "sentry.io"];
+/// Reze has no terms of service of its own, so nothing is gated today. Kept as
+/// the single switch the network layer asks before contacting a host.
+const GATED_DOMAINS: &[&str] = &[];
 
-/// Hosts that are allowed even if someone didn't accept TOS
-const ALLOWED_HOSTS: &[&str] = &[
-    "data-v2.polyfrost.org",
-    "meta.polyfrost.org",
-    "status.polyfrost.org",
-];
+const ALLOWED_HOSTS: &[&str] = &[];
 
 static DECLINED: AtomicBool = AtomicBool::new(false);
 
@@ -56,72 +52,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn gates_polyfrost_services_and_the_crash_reporter() {
-        for host in [
-            "polyfrost.org",
-            "plus.polyfrost.org",
-            "PLUS.POLYFROST.ORG",
-            "plus.polyfrost.org.",
-            "o4511714343124992.ingest.us.sentry.io",
-        ] {
-            assert!(is_gated_host(host), "expected {host} to be gated");
-        }
-    }
-
-    #[test]
-    fn leaves_everything_else_alone() {
-        for host in [
-            "api.modrinth.com",
-            "api.curseforge.com",
-            "sessionserver.mojang.com",
-            "api.minecraftservices.com",
-            "www.gstatic.com",
-            "github.com",
-            "notpolyfrost.org",
-            "polyfrost.org.attacker.com",
-            "evil-sentry.io.attacker.com",
-        ] {
-            assert!(!is_gated_host(host), "unexpected gate on {host}");
-        }
-    }
-
-    #[test]
-    fn lets_the_exempt_hosts_through() {
-        for url in [
-            "https://data-v2.polyfrost.org/reze/bundles/stable/metadata.json",
-            "https://data-v2.polyfrost.org/reze/versions/art/Tricky_Trials.jpg",
-            "https://data-v2.polyfrost.org/reze/tos.json",
-            "https://meta.polyfrost.org/fabric/v2/manifest.json",
-            "https://status.polyfrost.org/index.json",
-            "https://META.POLYFROST.ORG./minecraft/v1/manifest.json",
-        ] {
-            assert!(!is_gated_url(url), "unexpected gate on {url}");
-        }
-    }
-
-    #[test]
-    fn the_exemption_is_the_exact_host_and_nothing_near_it() {
-        for host in [
-            "plus.polyfrost.org",
-            "evil.data-v2.polyfrost.org",
-            "meta.polyfrost.org.evil.polyfrost.org",
-            "status.polyfrost.org.evil.polyfrost.org",
-        ] {
-            assert!(is_gated_host(host), "expected {host} to stay gated");
-        }
-    }
-
-    #[test]
-    fn gates_urls_by_their_host() {
-        assert!(is_gated_url("https://plus.polyfrost.org/account/login"));
-        assert!(is_gated_url("wss://plus.polyfrost.org/websocket"));
-        assert!(!is_gated_url("https://api.modrinth.com/v2/search"));
-    }
-
-    #[test]
-    fn unparseable_urls_fail_closed() {
-        assert!(is_gated_url("not a url"));
-        assert!(is_gated_url(""));
-        assert!(is_gated_url("file:///etc/hosts"));
+    fn nothing_is_gated() {
+        init(true);
+        assert!(!blocks_url("https://api.modrinth.com/v2/project/x"));
+        assert!(!blocks_url("https://raw.githubusercontent.com/a/b/main/meta/x.json"));
+        init(false);
     }
 }

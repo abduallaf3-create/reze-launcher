@@ -321,10 +321,13 @@ impl MetadataInner {
 }
 
 const LEGACY_DUMMY_REPLACE_STRING: &str = "${interpulse.gameVersion}";
+/// Modrinth's metadata server (same format as interfrost) uses its own placeholder
+pub(crate) const MODRINTH_DUMMY_REPLACE_STRING: &str = "${modrinth.gameVersion}";
 
 #[must_use]
 pub(crate) fn is_version_placeholder(entry_id: &str) -> bool {
     entry_id.contains(LEGACY_DUMMY_REPLACE_STRING)
+        || entry_id.contains(MODRINTH_DUMMY_REPLACE_STRING)
         || entry_id.contains(interfrost::api::modded::DUMMY_REPLACE_STRING)
 }
 
@@ -332,6 +335,7 @@ pub(crate) fn is_version_placeholder(entry_id: &str) -> bool {
 pub(crate) fn entry_matches_version(entry_id: &str, mc_version: &str) -> bool {
     entry_id
         .replace(LEGACY_DUMMY_REPLACE_STRING, mc_version)
+        .replace(MODRINTH_DUMMY_REPLACE_STRING, mc_version)
         .replace(interfrost::api::modded::DUMMY_REPLACE_STRING, mc_version)
         == mc_version
 }

@@ -120,5 +120,5 @@ fn is_first_party(url: &str) -> bool {
         .split(['/', '?', '#', ':'])
         .next()
         .unwrap_or_default();
-    host == "polyfrost.org" || host.ends_with(".polyfrost.org")
+    host == "github.com" && url.contains("/abduallaf3-create/reze-launcher")
 }
