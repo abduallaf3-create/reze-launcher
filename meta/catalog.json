@@ -1,0 +1,48 @@
+{
+    "_comment": "Edit this file to change which Minecraft versions and mod bundles Reze offers, then run the 'Update Reze catalog' workflow. Mods are Modrinth project slugs; required dependencies (like Fabric API) are added automatically.",
+    "loader": "fabric",
+    "versions": [
+        {"id": "1.21.1", "name": "Tricky Trials", "tags": ["PvP", "Survival"]},
+        {"id": "1.21.11", "name": "Mounts of Mayhem", "tags": ["PvP", "Survival"]},
+        {"id": "26.1.2", "name": "Tiny Takeover", "tags": ["PvP", "Survival"]},
+        {"id": "26.2", "name": "Chaos Cubed", "tags": ["PvP", "Survival"]},
+        {"id": "26.3", "name": "Wilderness Bound", "tags": ["PvP", "Survival"]},
+        {"id": "26.4", "name": "Deep Freeze", "tags": ["PvP", "Survival"]}
+    ],
+    "majors": {
+        "21": {
+            "name": "Tricky Trials",
+            "description": "The 1.21 line: trial chambers, the breeze and the mace. A favourite for PvP and survival servers."
+        },
+        "26": {
+            "name": "Minecraft 26",
+            "description": "The yearly-numbered releases that began in 2026, with the newest features and fixes."
+        }
+    },
+    "bundles": [
+        {
+            "id": "performance",
+            "category": "Performance",
+            "enabled": true,
+            "mods": ["sodium", "lithium", "ferrite-core", "entityculling", "immediatelyfast"]
+        },
+        {
+            "id": "utility",
+            "category": "Utility",
+            "enabled": true,
+            "mods": ["modmenu", "appleskin", "mouse-tweaks", "betterf3"]
+        },
+        {
+            "id": "hud",
+            "category": "HUD",
+            "enabled": false,
+            "mods": ["jade", "xaeros-minimap", "durability-viewer"]
+        },
+        {
+            "id": "visuals",
+            "category": "Visuals",
+            "enabled": false,
+            "mods": ["iris", "continuity", "lambdynamiclights", "sodium-extra"]
+        }
+    ]
+}
