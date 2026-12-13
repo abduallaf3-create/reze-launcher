@@ -65,9 +65,9 @@ public final class HudEditorScreen extends Screen {
 		g.fill(width / 2, 0, width / 2 + 1, height, 0x22FFFFFF);
 		g.fill(0, height / 2, width, height / 2 + 1, 0x22FFFFFF);
 
+		HudModule.renderAll(g, RezeClient.modules().hud(), true);
 		for (HudModule h : RezeClient.modules().hud()) {
 			if (!h.isEnabled()) continue;
-			h.render(g, true);
 			boolean hover = h == dragging || Draw.inside(mx, my, h.lastX, h.lastY, h.lastX + h.lastW, h.lastY + h.lastH);
 			int c = hover ? Theme.ACCENT : 0x66FFFFFF;
 			g.outline(h.lastX - 1, h.lastY - 1, h.lastW + 2, h.lastH + 2, c);
@@ -120,6 +120,7 @@ public final class HudEditorScreen extends Screen {
 		if (Math.abs(x + dragging.lastW - width) < snap) x = width - dragging.lastW;
 		if (Math.abs(y + dragging.lastH - height) < snap) y = height - dragging.lastH;
 		if (Math.abs(x + dragging.lastW / 2.0 - width / 2.0) < snap) x = width / 2.0 - dragging.lastW / 2.0;
+		dragging.placed = true;
 		dragging.fx = (float) Math.max(0, Math.min(1, x / width));
 		dragging.fy = (float) Math.max(0, Math.min(1, y / height));
 		return true;

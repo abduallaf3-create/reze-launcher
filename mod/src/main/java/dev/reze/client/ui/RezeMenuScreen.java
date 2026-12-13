@@ -159,13 +159,13 @@ public final class RezeMenuScreen extends Screen {
 		Draw.rounded(g, px + 14 + font.width("REZE") * 2 + 4, py + 13, px + 14 + font.width("REZE") * 2 + 10, py + 19, 3, Theme.ACCENT);
 		g.text(font, "CLIENT", px + 14, py + 32, Theme.MUTED, false);
 
-		int y = py + 52;
+		int y = py + 46;
 		y = sidebarItem(g, mx, my, font, y, null, "All modules", "=");
 		for (Category c : Category.values()) {
 			y = sidebarItem(g, mx, my, font, y, c, c.label, c.glyph);
 		}
 
-		int by = py + ph - 34;
+		int by = py + ph - 30;
 		boolean hover = Draw.inside(mx, my, px + 10, by, sx2 - 10, by + 22);
 		Draw.rounded(g, px + 10, by, sx2 - 10, by + 22, 6, hover ? 0xFFF43F5E : Theme.ACCENT);
 		g.centeredText(font, "Edit HUD layout", (px + sx2) / 2, by + 7, 0xFFFFFFFF);
@@ -195,7 +195,7 @@ public final class RezeMenuScreen extends Screen {
 			searchFocused = false;
 			scrollTarget = 0;
 		}));
-		return y + 23;
+		return y + 21;
 	}
 
 	private void drawCard(GuiGraphicsExtractor g, Module m, int x, int y, int w, int mx, int my, Font font) {

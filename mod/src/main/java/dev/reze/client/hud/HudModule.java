@@ -14,6 +14,8 @@ public abstract class HudModule extends Module {
 	/** Top-left position as a fraction of the screen, so layouts survive resizing. */
 	public float fx;
 	public float fy;
+	/** False until the player moves it; unplaced top-corner elements stack automatically. */
+	public boolean placed;
 
 	protected final Setting.Bool background = add(new Setting.Bool("background", "Background", true));
 	protected final Setting.Color textColor = add(new Setting.Color("color", "Text colour", 0xFFFFFFFF));
@@ -49,20 +51,43 @@ public abstract class HudModule extends Module {
 		return scale.get() / 100f;
 	}
 
-	public void render(GuiGraphicsExtractor g, boolean editing) {
-		if (!editing && !visible()) return;
+	/** Whether this element joins the automatic stack in its top corner. */
+	public boolean stacks() {
+		return !placed && fy < 0.3f;
+	}
+
+	public boolean rightSide() {
+		return fx > 0.5f;
+	}
+
+	public boolean shouldDraw(boolean editing) {
+		return editing || visible();
+	}
+
+	/** Width and height on screen, including padding and scale. */
+	public int[] size() {
 		int pad = background.get() ? 4 : 0;
 		float s = scaleFactor();
-		int w = Math.round((contentWidth() + pad * 2) * s);
-		int h = Math.round((contentHeight() + pad * 2) * s);
+		return new int[] {Math.round((contentWidth() + pad * 2) * s), Math.round((contentHeight() + pad * 2) * s)};
+	}
+
+	public void render(GuiGraphicsExtractor g, boolean editing) {
+		int[] sz = size();
 		int sw = g.guiWidth();
 		int sh = g.guiHeight();
-		int x = Math.max(0, Math.min(sw - w, Math.round(fx * sw)));
-		int y = Math.max(0, Math.min(sh - h, Math.round(fy * sh)));
+		int x = Math.max(0, Math.min(sw - sz[0], Math.round(fx * sw)));
+		int y = Math.max(0, Math.min(sh - sz[1], Math.round(fy * sh)));
+		renderAt(g, x, y);
+	}
+
+	public void renderAt(GuiGraphicsExtractor g, int x, int y) {
+		int pad = background.get() ? 4 : 0;
+		float s = scaleFactor();
+		int[] sz = size();
 		lastX = x;
 		lastY = y;
-		lastW = w;
-		lastH = h;
+		lastW = sz[0];
+		lastH = sz[1];
 
 		g.pose().pushMatrix();
 		g.pose().translate(x, y);
@@ -73,6 +98,28 @@ public abstract class HudModule extends Module {
 		g.pose().translate(pad, pad);
 		drawContent(g);
 		g.pose().popMatrix();
+	}
+
+	/** Draws every enabled element, stacking the unplaced ones in the top corners. */
+	public static void renderAll(GuiGraphicsExtractor g, java.util.List<HudModule> all, boolean editing) {
+		int left = 3;
+		int right = 3;
+		int sw = g.guiWidth();
+		for (HudModule h : all) {
+			if (!h.isEnabled() || !h.shouldDraw(editing)) continue;
+			if (h.stacks()) {
+				int[] sz = h.size();
+				if (h.rightSide()) {
+					h.renderAt(g, sw - sz[0] - 3, right);
+					right += sz[1] + 2;
+				} else {
+					h.renderAt(g, 3, left);
+					left += sz[1] + 2;
+				}
+			} else {
+				h.render(g, editing);
+			}
+		}
 	}
 
 	protected void text(GuiGraphicsExtractor g, String text, int x, int y) {
@@ -86,15 +133,20 @@ public abstract class HudModule extends Module {
 	@Override
 	public JsonObject save() {
 		JsonObject json = super.save();
-		json.addProperty("x", fx);
-		json.addProperty("y", fy);
+		if (placed) {
+			json.addProperty("x", fx);
+			json.addProperty("y", fy);
+		}
 		return json;
 	}
 
 	@Override
 	public void load(JsonObject json) {
 		super.load(json);
-		if (json.has("x")) fx = json.get("x").getAsFloat();
-		if (json.has("y")) fy = json.get("y").getAsFloat();
+		if (json.has("x") && json.has("y")) {
+			fx = json.get("x").getAsFloat();
+			fy = json.get("y").getAsFloat();
+			placed = true;
+		}
 	}
 }

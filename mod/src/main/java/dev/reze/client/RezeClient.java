@@ -83,8 +83,6 @@ public final class RezeClient implements ClientModInitializer {
 	private static void renderHud(GuiGraphicsExtractor g) {
 		Stats.CPS.sample();
 		if (HudEditorScreen.isOpen()) return;
-		for (HudModule h : manager.hud()) {
-			if (h.isEnabled()) h.render(g, false);
-		}
+		HudModule.renderAll(g, manager.hud(), false);
 	}
 }
