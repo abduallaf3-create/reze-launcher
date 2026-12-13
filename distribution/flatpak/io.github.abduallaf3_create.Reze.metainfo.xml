@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.abduallaf3_create.Reze</id>
+  <name>Reze</name>
+  <summary>Next-generation open source Minecraft launcher</summary>
+  <developer id="io.github.abduallaf3_create">
+    <name>abduallaf3-create</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>Reze is a next-generation open source Minecraft launcher, based on OneClient by Polyfrost.</p>
+  </description>
+  <launchable type="desktop-id">io.github.abduallaf3_create.Reze.desktop</launchable>
+  <url type="homepage">https://github.com/abduallaf3-create/reze-launcher</url>
+  <url type="bugtracker">https://github.com/abduallaf3-create/reze-launcher/issues</url>
+  <url type="vcs-browser">https://github.com/abduallaf3-create/reze-launcher</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>reze_app</binary>
+  </provides>
+</component>

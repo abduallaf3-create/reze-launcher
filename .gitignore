@@ -1,0 +1,6 @@
+/target
+.DS_Store
+/.idea
+Reze Launcher.iml
+
+/packages/reze_app/icons/generated/
