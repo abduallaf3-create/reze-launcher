@@ -37,5 +37,5 @@ jobs:
             echo "Catalog unchanged"
           else
             git commit -m "chore: update Reze catalog [skip ci]"
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
           fi
