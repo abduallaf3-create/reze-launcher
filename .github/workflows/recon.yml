@@ -22,12 +22,12 @@ jobs:
           url=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | jq -r --arg v "${{ matrix.mc }}" '.versions[] | select(.id==$v) | .url')
           jar=$(curl -s "$url" | jq -r '.downloads.client.url')
           curl -sL -o client.jar "$jar"
-          out="recon/api-${{ matrix.mc }}.txt"
+          out="recon/api2-${{ matrix.mc }}.txt"
           : > "$out"
           while read -r cls; do
             [ -z "$cls" ] && continue
             echo "=== $cls" >> "$out"
-            javap -public -cp client.jar "$cls" >> "$out" 2>&1 || echo "MISSING" >> "$out"
+            javap -p -cp client.jar "$cls" >> "$out" 2>&1 || echo "MISSING" >> "$out"
           done < recon/classes.txt
           unzip -l client.jar | awk '{print $4}' | grep '\.class$' | sed 's/\.class$//; s#/#.#g' | grep -v '\$' > "recon/classlist-${{ matrix.mc }}.txt"
       - name: Commit dump
