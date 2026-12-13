@@ -32,7 +32,6 @@ reze_java = {path = "./packages/reze_java"}
 reze_macro = {path = "./packages/reze_macro"}
 reze_mc = {path = "./packages/reze_mc"}
 reze_net = {path = "./packages/reze_net"}
-reze_polyplus = {path = "./packages/reze_polyplus"}
 polyio = {path = "./packages/polyio"}
 
 # core (extra)
@@ -152,8 +151,7 @@ freya = {version = "0.5.4", features = ["engine", "winit", "router", "remote-ass
 freya-core = "0.5.4"
 freya-testing = "0.5.4"
 freya-winit = "0.5.4"
-freya-skia-safe = "=0.104.0" # draws the plusrenderer player model
-plusrenderer = {git = "https://github.com/Polyfrost/plusrenderer", tag = "v1.3.1"}
+freya-skia-safe = "=0.104.0"
 image = {version = "=0.25.10", default-features = false, features = ["png", "jpeg", "ico"]}
 
 # Proc macros are dylibs rustc loads during the build, and stripping them with

@@ -1,4 +1,3 @@
-mod http;
 mod ledger;
 mod local;
 mod settings;
@@ -19,7 +18,6 @@ use reze_content::modpacks::SHARE_EXTENSION;
 use reze_content::packages::PackageStore;
 use reze_db::dao::cluster_bundle as bundle_dao;
 
-pub use http::HttpSyncStore;
 pub use ledger::{PendingPush, SyncEntry, SyncLedger, SyncStatus};
 pub use local::LocalSyncStore;
 pub use settings::SyncSettings;
@@ -112,10 +110,11 @@ pub fn sync_dir() -> LauncherResult<PathBuf> {
     Ok(reze_common::paths::data_dir()?.join("sync"))
 }
 
-pub fn default_store(auth: Arc<AuthService>) -> Arc<dyn SyncStore> {
+pub fn default_store(_auth: Arc<AuthService>) -> Arc<dyn SyncStore> {
     match std::env::var_os(SYNC_DIR_ENV).filter(|dir| !dir.is_empty()) {
         Some(dir) => Arc::new(LocalSyncStore::new(PathBuf::from(dir))),
-        None => Arc::new(HttpSyncStore::new(auth)),
+        // Reze has no cloud: sync stays on this computer
+        None => Arc::new(LocalSyncStore::new(sync_dir().unwrap_or_default().join("store"))),
     }
 }
 

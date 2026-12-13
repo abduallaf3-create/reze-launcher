@@ -26,7 +26,6 @@ const APP_TARGETS: &[&str] = &[
     "reze_java",
     "reze_mc",
     "reze_net",
-    "reze_polyplus",
     "polyio",
 ];
 

@@ -112,7 +112,6 @@ fn reopen_main_window() {
 pub fn hide_window() {
     let Some(id) = MAIN_WINDOW.get() else { return };
 
-    crate::view::chat::close_chat_window();
     MAIN_WINDOW.set(None);
     Platform::get().close_window(id);
 }

@@ -344,7 +344,6 @@ fn main_window_config(app: RezeApp, start_maximized: bool) -> WindowConfig {
         if reze_core::relocate::in_progress() {
             tracing::warn!("close request ignored, the data folder is still being moved");
         } else {
-            reze_app::close_chat_window();
             ipc::send(ipc::IpcCommand::Close);
         }
         CloseDecision::KeepOpen

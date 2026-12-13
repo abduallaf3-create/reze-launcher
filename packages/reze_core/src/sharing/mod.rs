@@ -1,5 +1,4 @@
 mod code;
-pub(crate) mod http;
 mod ledger;
 mod linked;
 mod local;
@@ -13,7 +12,6 @@ use reze_content::modpacks::{self, SHARE_EXTENSION, SHARE_FORMAT, ShareExportRep
 use reze_events::GroupedProgressSession;
 
 pub use code::{APP_LINK_HOST, CODE_LENGTH, SHARE_LINK_BASE, SHARE_LINK_HOSTS, ShareCode};
-pub use http::HttpShareStore;
 pub use ledger::{LedgerEntry, PushState, ShareLedger};
 pub(crate) use linked::strip_linked;
 pub use linked::{
@@ -78,10 +76,11 @@ pub fn incoming_dir() -> LauncherResult<PathBuf> {
     Ok(sharing_dir()?.join("incoming"))
 }
 
-pub fn default_store(auth: Arc<AuthService>) -> Arc<dyn ShareStore> {
+pub fn default_store(_auth: Arc<AuthService>) -> Arc<dyn ShareStore> {
     match std::env::var_os(SHARE_DIR_ENV).filter(|dir| !dir.is_empty()) {
         Some(dir) => Arc::new(LocalShareStore::new(PathBuf::from(dir))),
-        None => Arc::new(HttpShareStore::new(auth)),
+        // Reze has no share server: shares stay on this computer
+        None => Arc::new(LocalShareStore::new(sharing_dir().unwrap_or_default().join("store"))),
     }
 }
 

@@ -139,7 +139,6 @@ fn wizard_rail(wizard: Wizard, picks: &Picks) -> Element {
 pub struct CreateInstanceModal {
     on_close: EventHandler<()>,
     prefill: Option<(String, GameLoader)>,
-    invite: Option<i32>,
     migrate_from: Option<(i64, GameLoader)>,
 }
 
@@ -148,20 +147,11 @@ impl CreateInstanceModal {
         Self {
             on_close: on_close.into(),
             prefill: None,
-            invite: None,
             migrate_from: None,
         }
     }
 
-    pub fn prefill(mut self, version: String, loader: GameLoader) -> Self {
-        self.prefill = Some((version, loader));
-        self
-    }
 
-    pub fn join_invite(mut self, invite_id: i32) -> Self {
-        self.invite = Some(invite_id);
-        self
-    }
 
     pub fn migrate_from(mut self, source_cluster_id: i64, source_loader: GameLoader) -> Self {
         self.migrate_from = Some((source_cluster_id, source_loader));
@@ -290,16 +280,7 @@ impl Component for CreateInstanceModal {
         let mut bundle_page = wizard.bundle_page;
         let mut import_bundles = wizard.import_bundles;
 
-        let invite = crate::invite_join::wizard_invite(
-            self.invite,
-            self.prefill.as_ref(),
-            picks.versions.chosen.as_deref(),
-            picks.loader.chosen,
-        );
-        let off_invite = self.invite.is_some()
-            && invite.is_none()
-            && picks.versions.chosen.is_some()
-            && picks.loader.chosen.is_some();
+        let off_invite = false;
         let close_x = self.on_close.clone();
         let close_cancel = self.on_close.clone();
         let close_created = self.on_close.clone();
@@ -413,9 +394,7 @@ impl Component for CreateInstanceModal {
                     );
                 } else if last {
                     if let Some(action) = action.clone() {
-                        if let Some(invite_id) = invite {
-                            dispatch.create_cluster_and_join(action, invite_id);
-                        } else if let Some(source) = migrate_from {
+                        if let Some(source) = migrate_from {
                             dispatch.create_cluster_and_migrate(action, source);
                         } else {
                             mutation.mutate(action);

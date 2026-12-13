@@ -141,8 +141,6 @@ pub enum PumpSignal {
     Reconcile,
     PauseToasts,
     ResumeToasts,
-    Chat(super::chat::ChatJob),
-    JoinInvite(i32),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -433,12 +431,6 @@ impl Actions {
 
     pub fn decline_tos(&self) {
         reze_common::consent::decline();
-        crate::view::chat::close_chat_window();
-        {
-            let mut guard = self.station.clone().write_channel(AppChannel::Social);
-            guard.social_open = false;
-            guard.social_popped_notice = false;
-        }
 
         if self
             .mutate_settings(|settings| {
@@ -847,42 +839,10 @@ impl Actions {
             .control_center_open = false;
     }
 
-    pub fn toggle_social(&self) {
-        let open = self.station.peek().social_open;
-        let mut guard = self.station.clone().write_channel(AppChannel::Social);
-        guard.social_open = !open;
-        guard.social_popped_notice = false;
-    }
 
-    pub fn close_social(&self) {
-        self.station
-            .clone()
-            .write_channel(AppChannel::Social)
-            .social_open = false;
-    }
 
-    pub fn pop_out_social(&self) {
-        {
-            let mut guard = self.station.clone().write_channel(AppChannel::Social);
-            guard.social_open = false;
-            guard.social_popped_notice = true;
-        }
-        crate::view::chat::open_chat_window();
-    }
 
-    pub fn dock_social(&self) {
-        crate::view::chat::close_chat_window();
-        let mut guard = self.station.clone().write_channel(AppChannel::Social);
-        guard.social_open = true;
-        guard.social_popped_notice = false;
-    }
 
-    pub fn dismiss_social_notice(&self) {
-        self.station
-            .clone()
-            .write_channel(AppChannel::Social)
-            .social_popped_notice = false;
-    }
 
     pub fn close_notification_center(&self) {
         self.with_engine(|state| state.center_open = false);
@@ -1196,12 +1156,6 @@ impl Actions {
         self.launch_with(cluster_id, None);
     }
 
-    pub fn launch_cluster_for_invite(&self, cluster_id: ClusterId, invite_id: i32) {
-        self.launch_with(
-            cluster_id,
-            Some(crate::invite_join::join_jvm_arg(invite_id)),
-        );
-    }
 
     fn launch_with(&self, cluster_id: ClusterId, extra_jvm_arg: Option<String>) {
         if let Some((title, body)) = cluster_busy(cluster_id) {

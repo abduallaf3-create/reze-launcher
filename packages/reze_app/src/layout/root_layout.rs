@@ -3,7 +3,7 @@ use freya::router::*;
 
 use crate::components::{
     AccountSwitcher, BlockedDownloadsPopup, BundleChoicesPopup, ClusterUpdatePopup, ControlCenter,
-    FlaggedInstallPopup, GenericPromptOverlay, IncompatibleInstallPopup, InviteJoinPopup, JavaPromptOverlay,
+    FlaggedInstallPopup, GenericPromptOverlay, IncompatibleInstallPopup, JavaPromptOverlay,
     MicrosoftJavaPromptOverlay,
     ModpackConfirmPopup, NotificationCenter, OptionalModsPopup, PackageUpdatePopup,
     ReleaseMigrationPopup, SplashCurtain, StatusBar, Toasts, TooltipHost, UnpublishedImportPopup,
@@ -42,7 +42,6 @@ impl Component for RootLayout {
                     .height(Size::fill())
                     .child(Outlet::<Route>::new()),
             )
-            .child(crate::view::chat::SocialOverlay)
             .child(NotificationCenter)
             .child(AccountSwitcher)
             .child(ControlCenter)
@@ -62,7 +61,6 @@ impl Component for RootLayout {
             .child(FlaggedInstallPopup)
             .child(IncompatibleInstallPopup)
             .child(ReleaseMigrationPopup)
-            .child(InviteJoinPopup)
             .child(StatusBar)
             .child(TooltipHost)
             .child(SplashCurtain)

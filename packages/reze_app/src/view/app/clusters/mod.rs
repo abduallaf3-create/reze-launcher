@@ -6,7 +6,7 @@ mod instance;
 mod page;
 mod reset_instance;
 
-pub use cluster_picker::{ClusterPickerButton, ClusterPickerModal};
+pub use cluster_picker::ClusterPickerButton;
 pub use delete_instance::DeleteInstanceModal;
 pub use export_instance::ExportInstanceModal;
 pub(crate) use instance::{BUNDLE_CARD_H, BUNDLE_COLUMNS, CellCard, bundle_blurb, cell_card, file_keys,

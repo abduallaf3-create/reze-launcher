@@ -34,7 +34,6 @@ reze_events.workspace = true
 reze_java.workspace = true
 reze_mc.workspace = true
 reze_net.workspace = true
-reze_polyplus.workspace = true
 polyio.workspace = true
 
 # logging

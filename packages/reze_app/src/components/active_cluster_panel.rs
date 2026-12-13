@@ -2,7 +2,7 @@ use freya::animation::*;
 use freya::prelude::*;
 use freya::router::RouterContext;
 
-use crate::components::{Button, Icon, IconType, LobbyHeroChip};
+use crate::components::{Button, Icon, IconType};
 use reze_common::parse_mc_version;
 use reze_core::clusters::ClusterKind;
 
@@ -74,7 +74,7 @@ impl Component for ActiveClusterPanel {
                         .font_size(text_size(24.))
                         .color(colors::on_art_secondary()),
                 )
-                .child(LobbyHeroChip);
+                .into_element();
         };
 
         let version = cluster.default_name();
@@ -133,7 +133,7 @@ impl Component for ActiveClusterPanel {
                     ))
                     .child(cluster_settings_button(cluster_id)),
             )
-            .child(LobbyHeroChip)
+            .into_element()
     }
 }
 
