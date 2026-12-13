@@ -273,7 +273,7 @@ jobs:
           CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
         run: |
           # Secrets pasted with a stray newline or space would break base64 decoding
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -d '[:space:]')"
+          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
           cargo packager --release --formats ${{ matrix.formats }} --verbose
 
@@ -474,7 +474,7 @@ jobs:
           CI: 'true'
         run: |
           # Secrets pasted with a stray newline or space would break base64 decoding
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -d '[:space:]')"
+          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
           cargo packager --release --formats nsis ${{ matrix.target != '' && format('--target {0}', matrix.target) || '' }} --verbose
 
@@ -539,7 +539,7 @@ jobs:
           CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
         run: |
           # Secrets pasted with a stray newline or space would break base64 decoding
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -d '[:space:]')"
+          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
           signed="$(ls signed/*-setup.exe | head -n1)"
           # Overwrite the unsigned installer in the packager out dir with the signed exe.
@@ -668,7 +668,7 @@ jobs:
           CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
         run: |
           # Secrets pasted with a stray newline or space would break base64 decoding
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -d '[:space:]')"
+          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
           cargo packager --release --formats app,dmg --target ${{ matrix.target }} --verbose
 
