@@ -237,7 +237,6 @@ public final class RezeMenuScreen extends Screen {
 			addClipped(dotsX - 3, y + 12, dotsX + 11, y + 30, () -> open = m);
 		}
 	}
-	}
 
 	/** Adds a click area limited to the visible part of the scrolling list. */
 	private void addClipped(int x1, int y1, int x2, int y2, Runnable action) {
