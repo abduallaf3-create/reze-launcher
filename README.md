@@ -58,11 +58,20 @@ Set these as environment variables when building to plug in your own services:
 | `REZE_MICROSOFT_CLIENT_ID` | Your own Azure app for Microsoft sign-in |
 | `REZE_CURSEFORGE_API_KEY` | Your own CurseForge API key |
 
+## Mods and versions
+
+Reze runs on its own: it uses no Polyfrost or OneClient service.
+
+- **Mods** download from [Modrinth](https://modrinth.com). Players pick the bundles they want during setup and can add any other mod from the built-in Modrinth browser.
+- **Minecraft and mod loader files** come from Mojang and Modrinth's public metadata server.
+- **Reze's version list and mod bundles** live in [`meta/`](meta) in this repository.
+
+To change which Minecraft versions or mods Reze offers, edit [`meta/catalog.json`](meta/catalog.json) and push. The **Update Reze catalog** workflow rebuilds the bundles (it also runs weekly to pick up new mod releases). Required dependencies such as Fabric API are added automatically.
+
 ## Credits
 
 Reze is based on [OneClient](https://github.com/Polyfrost/OneLauncher) by Polyfrost and contributors,
-licensed under GPL-3.0. Mod bundles, PolyPlus cosmetics and translations are served by Polyfrost's services.
-See [ATTRIBUTION.md](ATTRIBUTION.md).
+licensed under GPL-3.0. See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ---
 
@@ -74,6 +83,8 @@ See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 - **التحميل:** من [صفحة الإصدارات](https://github.com/abduallaf3-create/reze-launcher/releases/latest).
 - **التحديثات:** البرنامج يحدّث نفسه من إصدارات هذا الريبو.
+- **مستقل:** ما يستخدم أي سيرفر من OneClient أو Polyfrost. المودات من Modrinth، وكل شي مجاني.
+- **تغيير المودات والإصدارات:** عدّل ملف `meta/catalog.json` وارفعه، والباقي يسويه GitHub تلقائياً.
 - **إصدار نسخة جديدة:** شغّل workflow اسمه **Reze Release Build** من تبويب Actions، وبعدين انشر الـ draft release.
 
 </div>

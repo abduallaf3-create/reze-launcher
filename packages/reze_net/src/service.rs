@@ -60,7 +60,7 @@ fn apply_curseforge_auth(
     const API_KEY_HEADER: reqwest::header::HeaderName =
         reqwest::header::HeaderName::from_static("x-api-key");
 
-    if !is_curseforge_host(request.url()) {
+    if api_key.is_empty() || !is_curseforge_host(request.url()) {
         return Ok(());
     }
 
@@ -319,6 +319,7 @@ impl RequestClient {
 
 #[cfg(test)]
 mod tests {
+    const TEST_KEY: &str = "test-key";
     use super::*;
 
     fn request(url: &str) -> reqwest::Request {
@@ -327,7 +328,7 @@ mod tests {
 
     fn api_key_of(url: &str) -> Option<String> {
         let mut req = request(url);
-        apply_curseforge_auth(&mut req, reze_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, TEST_KEY).unwrap();
         req.headers()
             .get("x-api-key")
             .map(|v| v.to_str().unwrap().to_string())
@@ -344,7 +345,7 @@ mod tests {
         ] {
             assert_eq!(
                 api_key_of(url).as_deref(),
-                Some(reze_common::constants::CURSEFORGE_API_KEY),
+                Some(TEST_KEY),
                 "expected key on {url}"
             );
         }
@@ -370,7 +371,7 @@ mod tests {
             "x-api-key",
             reqwest::header::HeaderValue::from_static("mine"),
         );
-        apply_curseforge_auth(&mut req, reze_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, TEST_KEY).unwrap();
         assert_eq!(req.headers()["x-api-key"], "mine");
     }
 }
