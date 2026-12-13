@@ -52,7 +52,7 @@ public abstract class HudModule extends Module {
 	}
 
 	/** Whether this element joins the automatic stack in its top corner. */
-	public boolean stacks() {
+	public boolean autoStack() {
 		return !placed && fy < 0.3f;
 	}
 
@@ -107,7 +107,7 @@ public abstract class HudModule extends Module {
 		int sw = g.guiWidth();
 		for (HudModule h : all) {
 			if (!h.isEnabled() || !h.shouldDraw(editing)) continue;
-			if (h.stacks()) {
+			if (h.autoStack()) {
 				int[] sz = h.size();
 				if (h.rightSide()) {
 					h.renderAt(g, sw - sz[0] - 3, right);
