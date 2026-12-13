@@ -228,10 +228,15 @@ public final class RezeConfigScreen extends Screen {
 		g.text(font, "CONFIG", font.width("REZE"), 0, Theme.ACCENT, false);
 		g.pose().popMatrix();
 
-		int y = py + 36;
-		// search shortcut
 		int x1 = px + 8;
 		int x2 = sx2 - 8;
+		int fy = py + ph - 36;
+		int hy = fy - 28;
+		// drop the search row and section titles when the window is short
+		boolean compact = hy - (py + 36) < 30 + 11 + 44 + 6 + 11 + 44;
+		int y = py + 36;
+		if (!compact) {
+		// search shortcut
 		boolean sh = Draw.inside(mx, my, x1, y, x2, y + 20);
 		Draw.roundedBordered(g, x1, y, x2, y + 20, 6, sh ? Theme.CARD_HOVER : Theme.FIELD, searchFocused ? Theme.ACCENT_EDGE : Theme.BORDER);
 		g.text(font, "?", x1 + 8, y + 6, Theme.MUTED, false);
@@ -242,19 +247,19 @@ public final class RezeConfigScreen extends Screen {
 			searchFocused = true;
 		}));
 		y += 30;
-
 		y = section(g, font, y, "MODS & OPTIONS");
+		}
 		y = navItem(g, mx, my, font, y, Page.MODS);
 		y = navItem(g, mx, my, font, y, Page.KEYBINDS);
-		y += 6;
-		y = section(g, font, y, "PERSONALIZATION");
+		if (!compact) {
+			y += 6;
+			y = section(g, font, y, "PERSONALIZATION");
+		}
 		y = navItem(g, mx, my, font, y, Page.THEMES);
 		y = navItem(g, mx, my, font, y, Page.PREFERENCES);
 
 		// footer: Edit HUD and the player
-		int fy = py + ph - 36;
 		g.horizontalLine(px + 1, sx2 - 1, fy, Theme.BORDER);
-		int hy = fy - 28;
 		boolean hh = Draw.inside(mx, my, x1, hy, x2, hy + 22);
 		Draw.rounded(g, x1, hy, x2, hy + 22, 6, hh ? Theme.ACCENT_HOVER : Theme.ACCENT);
 		g.centeredText(font, "Edit HUD", (x1 + x2) / 2, hy + 7, Theme.ON_ACCENT);
@@ -478,7 +483,8 @@ public final class RezeConfigScreen extends Screen {
 			g.text(font, s.label, cx1 + 10, mid - 4, Theme.TEXT, false);
 		} else {
 			g.text(font, s.label, cx1 + 10, mid - 9, Theme.TEXT, false);
-			g.text(font, Draw.ellipsize(help, cx2 - cx1 - 190), cx1 + 10, mid + 2, Theme.MUTED, false);
+			int controlW = s instanceof Setting.Bool ? 40 : s instanceof Setting.Choice ? 110 : 160;
+			g.text(font, Draw.ellipsize(help, cx2 - cx1 - controlW - 20), cx1 + 10, mid + 2, Theme.MUTED, false);
 		}
 		int right = cx2 - 10;
 		if (s instanceof Setting.Bool b) {
@@ -566,13 +572,13 @@ public final class RezeConfigScreen extends Screen {
 				Draw.rounded(g, cx1, y, cx2, bottom, 6, hover ? Theme.CARD_HOVER : Theme.CARD);
 				int mid = (y + bottom) / 2;
 				g.text(font, e.label(), cx1 + 10, mid - 9, Theme.TEXT, false);
-				g.text(font, e.description(), cx1 + 10, mid + 2, Theme.MUTED, false);
-
 				boolean waiting = listening == e.key();
 				String keyText = waiting ? "> press a key <" : e.key().getTranslatedKeyMessage().getString();
 				int bw = Math.max(86, font.width(keyText) + 18);
 				int right = cx2 - 10;
 				int bx = right - bw;
+				int textW = bx - cx1 - 20 - (e.key().isDefault() ? 0 : font.width("Reset") + 10);
+				g.text(font, Draw.ellipsize(e.description(), textW), cx1 + 10, mid + 2, Theme.MUTED, false);
 				boolean bh = Draw.inside(mx, my, bx, mid - 9, right, mid + 9);
 				Draw.roundedBordered(g, bx, mid - 9, right, mid + 9, 5, bh ? Theme.CARD_HOVER : Theme.FIELD, waiting ? Theme.ACCENT : Theme.BORDER);
 				g.centeredText(font, keyText, (bx + right) / 2, mid - 4, waiting ? Theme.ACCENT : Theme.TEXT);
