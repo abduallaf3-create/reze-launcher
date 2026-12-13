@@ -77,7 +77,7 @@
           ],
           "path": "reze/mods/reze-client-{mc}.jar",
           "name": "Reze Client",
-          "description": "Press Right Shift in game for HUD, PvP, camera and performance options."
+          "description": "Press Right Shift in game to open RezeConfig: mods, HUD, PvP, keybinds, themes and preferences."
         }
       ]
     },

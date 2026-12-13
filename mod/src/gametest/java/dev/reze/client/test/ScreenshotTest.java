@@ -8,7 +8,7 @@ import dev.reze.client.RezeClient;
 import dev.reze.client.hud.HudModules;
 import dev.reze.client.module.Modules;
 import dev.reze.client.ui.HudEditorScreen;
-import dev.reze.client.ui.RezeMenuScreen;
+import dev.reze.client.ui.RezeConfigScreen;
 
 /** Opens a world and takes screenshots of the HUD, the menu and the HUD editor. */
 public class ScreenshotTest implements FabricClientGameTest {
@@ -28,13 +28,27 @@ public class ScreenshotTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("1_hud");
 
-			context.setScreen(RezeMenuScreen::new);
+			context.setScreen(() -> RezeConfigScreen.ofPage("MODS"));
 			context.waitTicks(20);
 			context.takeScreenshot("2_menu");
 
 			context.getInput().typeChars("cross");
 			context.waitTicks(10);
 			context.takeScreenshot("3_menu_search");
+
+			context.setScreen(() -> RezeConfigScreen.ofPage("KEYBINDS"));
+			context.waitTicks(10);
+			context.takeScreenshot("3b_keybinds");
+
+			context.setScreen(() -> RezeConfigScreen.ofPage("PREFERENCES"));
+			context.waitTicks(10);
+			context.takeScreenshot("3c_preferences");
+
+			context.runOnClient(client -> RezeClient.modules().prefs().setTheme(1));
+			context.setScreen(() -> RezeConfigScreen.ofPage("THEMES"));
+			context.waitTicks(10);
+			context.takeScreenshot("3d_themes");
+			context.runOnClient(client -> RezeClient.modules().prefs().setTheme(0));
 
 			context.setScreen(() -> new HudEditorScreen(false));
 			context.waitTicks(10);

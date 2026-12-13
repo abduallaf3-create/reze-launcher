@@ -20,12 +20,13 @@ import dev.reze.client.hud.HudModules;
 import dev.reze.client.module.Module;
 import dev.reze.client.module.Modules;
 
-/** Holds every module and saves their state to config/reze-client.json. */
+/** Holds every module and RezeConfig's preferences, saved to config/reze-client.json. */
 public final class ModuleManager {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private final List<Module> modules = new ArrayList<>();
 	private final List<HudModule> hud = new ArrayList<>();
+	private final Prefs prefs = new Prefs();
 	private final Path file = FabricLoader.getInstance().getConfigDir().resolve("reze-client.json");
 	private long dirtySince;
 
@@ -37,6 +38,10 @@ public final class ModuleManager {
 
 	public List<Module> modules() {
 		return modules;
+	}
+
+	public Prefs prefs() {
+		return prefs;
 	}
 
 	public List<HudModule> hud() {
@@ -57,6 +62,7 @@ public final class ModuleManager {
 			JsonElement root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
 			if (!root.isJsonObject()) return;
 			JsonObject all = root.getAsJsonObject();
+			if (all.has("rezeconfig") && all.get("rezeconfig").isJsonObject()) prefs.load(all.getAsJsonObject("rezeconfig"));
 			for (Module m : modules) {
 				JsonElement json = all.get(m.id);
 				if (json != null && json.isJsonObject()) m.load(json.getAsJsonObject());
@@ -80,6 +86,7 @@ public final class ModuleManager {
 
 	public void save() {
 		JsonObject all = new JsonObject();
+		all.add("rezeconfig", prefs.save());
 		for (Module m : modules) all.add(m.id, m.save());
 		try {
 			Files.createDirectories(file.getParent());

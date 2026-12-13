@@ -62,8 +62,10 @@ public final class HudEditorScreen extends Screen {
 		int my = g.mouseY();
 
 		// faint centre guides
-		g.fill(width / 2, 0, width / 2 + 1, height, 0x22FFFFFF);
-		g.fill(0, height / 2, width, height / 2 + 1, 0x22FFFFFF);
+		if (RezeClient.modules().prefs().guides.get()) {
+			g.fill(width / 2, 0, width / 2 + 1, height, 0x22FFFFFF);
+			g.fill(0, height / 2, width, height / 2 + 1, 0x22FFFFFF);
+		}
 
 		HudModule.renderAll(g, RezeClient.modules().hud(), true);
 		for (HudModule h : RezeClient.modules().hud()) {
@@ -78,11 +80,12 @@ public final class HudEditorScreen extends Screen {
 			}
 		}
 
+		if (!RezeClient.modules().prefs().hints.get()) return;
 		String hint = "Drag to move  -  Scroll to resize  -  Esc when done";
 		int hw = font.width(hint) + 20;
 		int hx = (width - hw) / 2;
 		int hy = height - 34;
-		Draw.rounded(g, hx, hy, hx + hw, hy + 18, 9, 0xCC120E11);
+		Draw.rounded(g, hx, hy, hx + hw, hy + 18, 9, (Theme.PANEL & 0x00FFFFFF) | 0xCC000000);
 		g.centeredText(font, hint, width / 2, hy + 5, Theme.TEXT);
 	}
 
@@ -114,7 +117,7 @@ public final class HudEditorScreen extends Screen {
 		double x = event.x() - grabX;
 		double y = event.y() - grabY;
 		// snap to screen edges and centre lines
-		int snap = 4;
+		int snap = RezeClient.modules().prefs().snap.get() ? 4 : 0;
 		if (Math.abs(x) < snap) x = 0;
 		if (Math.abs(y) < snap) y = 0;
 		if (Math.abs(x + dragging.lastW - width) < snap) x = width - dragging.lastW;
@@ -146,7 +149,7 @@ public final class HudEditorScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		if (backToMenu) Minecraft.getInstance().setScreenAndShow(new RezeMenuScreen());
+		if (backToMenu) Minecraft.getInstance().setScreenAndShow(new RezeConfigScreen());
 		else super.onClose();
 	}
 }

@@ -23,7 +23,7 @@ import dev.reze.client.hud.HudModule;
 import dev.reze.client.module.Module;
 import dev.reze.client.module.Modules;
 import dev.reze.client.ui.HudEditorScreen;
-import dev.reze.client.ui.RezeMenuScreen;
+import dev.reze.client.ui.RezeConfigScreen;
 import dev.reze.client.util.Stats;
 
 public final class RezeClient implements ClientModInitializer {
@@ -33,6 +33,14 @@ public final class RezeClient implements ClientModInitializer {
 	private static ModuleManager manager;
 	private static KeyMapping menuKey;
 	private static KeyMapping zoomKey;
+
+	public static KeyMapping menuKey() {
+		return menuKey;
+	}
+
+	public static KeyMapping zoomKey() {
+		return zoomKey;
+	}
 
 	public static ModuleManager modules() {
 		return manager;
@@ -65,13 +73,13 @@ public final class RezeClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> manager.save());
 
 		ClientTickEvents.END_CLIENT_TICK.register(RezeClient::tick);
-		LOG.info("Reze Client ready: {} modules", manager.modules().size());
+		LOG.info("Reze Client ready: RezeConfig with {} modules", manager.modules().size());
 	}
 
 	private static void tick(Minecraft client) {
 		Stats.tick();
 		while (menuKey.consumeClick()) {
-			client.setScreenAndShow(new RezeMenuScreen());
+			RezeConfigScreen.open();
 		}
 		manager.get(Modules.Zoom.class).update(zoomKey.isDown());
 		for (Module m : manager.modules()) {

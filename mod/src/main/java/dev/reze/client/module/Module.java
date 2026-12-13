@@ -8,7 +8,7 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.client.Minecraft;
 
-/** A feature the player can turn on and off from the Reze menu. */
+/** A feature the player can turn on and off from RezeConfig. */
 public abstract class Module {
 	public final String id;
 	public final String name;
