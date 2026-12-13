@@ -8,7 +8,7 @@ use freya::prelude::*;
 use reze_cluster::Cluster;
 use reze_common::domain::{ContentType, GameLoader};
 use reze_core::clusters::{ExportMode, ExportOptions, SettingsChoice};
-use reze_core::sharing::{Collaborator, LinkedPush, MAX_SHARE_BYTES};
+use reze_core::sharing::{Collaborator, MAX_SHARE_BYTES};
 
 use super::export_files::EmbeddedFiles;
 use super::instance::{WideCard, wide_card};
@@ -22,7 +22,7 @@ use crate::hooks::{
     use_cluster_content, use_debounced, use_dispatch, use_share_progress,
 };
 use crate::i18n::{t, tf};
-use crate::state::{OwnerCheck, OwnerShare, ShareProgress, ShareReady};
+use crate::state::{OwnerCheck, ShareProgress, ShareReady};
 use crate::theme::{self, colors, rounded, text_size};
 use crate::ui::{border_all_color, divider};
 use crate::utils::count_label;
@@ -81,7 +81,6 @@ struct Picks {
     embeds_load: State<Option<(ExportMode, TaskHandle)>>,
     embeds_failed: State<bool>,
     saved_left_out: State<BTreeSet<String>>,
-    team: Team,
 }
 
 #[derive(Clone, Copy)]
@@ -359,7 +358,6 @@ impl Component for ExportInstanceModal {
             embeds_load: use_state(|| None::<(ExportMode, TaskHandle)>),
             embeds_failed: use_state(|| false),
             saved_left_out: use_state(BTreeSet::new),
-            team,
         };
         let copied = use_state(|| None::<Copied>);
         let saving = use_state(|| None::<SaveStep>);
@@ -621,53 +619,6 @@ fn footer(left: Option<Element>, right: Vec<Element>) -> Element {
         .into_element()
 }
 
-fn owner_panel(check: &OwnerCheck, copied: State<Option<Copied>>) -> Option<Element> {
-    let (ready, status) = match check {
-        OwnerCheck::NotShared => return None,
-        OwnerCheck::Checking => {
-            return Some(
-                rect()
-                    .horizontal()
-                    .width(Size::fill())
-                    .padding(Gaps::new(12., 0., 12., 0.))
-                    .main_align(Alignment::Center)
-                    .cross_align(Alignment::Center)
-                    .spacing(8.)
-                    .child(Spinner::new(14.))
-                    .child(note(t("oneclient.clusters.export.checking"), 13.))
-                    .into_element(),
-            );
-        }
-        OwnerCheck::Unknown(ready) => (
-            ready,
-            status_line(
-                IconType::RefreshCw01,
-                colors::fg_secondary(),
-                t("oneclient.clusters.export.status.unknown"),
-            ),
-        ),
-        OwnerCheck::Shared(shared) => (&shared.ready, change_line(shared)),
-        OwnerCheck::Collaborator(ready) => (
-            ready,
-            status_line(
-                IconType::Users01,
-                colors::brand(),
-                t("oneclient.clusters.export.status.collaborator"),
-            ),
-        ),
-    };
-
-    Some(
-        rect()
-            .vertical()
-            .width(Size::fill())
-            .spacing(10.)
-            .child(code_box(ready, copied))
-            .child(status)
-            .into_element(),
-    )
-}
-
 fn code_box(ready: &ShareReady, copied: State<Option<Copied>>) -> Element {
     let mut code = rect().vertical().width(Size::flex(1.)).spacing(4.).child(
         label()
@@ -767,38 +718,6 @@ fn expiry(date: &str, size: f32) -> Element {
         )
         .span(Span::new(after).color(colors::fg_secondary()))
         .into_element()
-}
-
-fn change_line(shared: &OwnerShare) -> Element {
-    if shared.behind {
-        return status_line(
-            IconType::AlertTriangle,
-            colors::code_warn(),
-            t("oneclient.clusters.export.status.behind"),
-        );
-    }
-    match (shared.content_changed, shared.settings_changed) {
-        (false, false) => status_line(
-            IconType::CheckCircle,
-            colors::success(),
-            t("oneclient.clusters.export.status.current"),
-        ),
-        (true, false) => status_line(
-            IconType::RefreshCw01,
-            colors::brand(),
-            t("oneclient.clusters.export.status.mods_changed"),
-        ),
-        (false, true) => status_line(
-            IconType::RefreshCw01,
-            colors::brand(),
-            t("oneclient.clusters.export.status.settings_changed"),
-        ),
-        (true, true) => status_line(
-            IconType::RefreshCw01,
-            colors::brand(),
-            t("oneclient.clusters.export.status.both_changed"),
-        ),
-    }
 }
 
 fn summary_row(
@@ -1020,102 +939,39 @@ fn settings_card(picks: Picks, fill: bool) -> Element {
     card.into_element()
 }
 
-fn team_button(owner: &OwnerCheck, team: Team) -> Option<Element> {
-    let owns = matches!(owner, OwnerCheck::Shared(_) | OwnerCheck::Unknown(_));
-    let (mut open, mut people, mut message) = (team.open, team.people, team.message);
-    owns.then(|| {
-        Button::new()
-            .ghost()
-            .icon()
-            .tooltip(t("oneclient.clusters.export.team.title"))
-            .on_press(move |_| {
-                people.set(None);
-                message.set(None);
-                open.set(true);
-            })
-            .child(
-                Icon::new(IconType::Users01)
-                    .size(18.)
-                    .color(colors::fg_secondary()),
-            )
-            .into_element()
-    })
-}
-
 #[allow(clippy::too_many_arguments)]
 fn options_view(
     name: &str,
-    cluster_id: i64,
+    _cluster_id: i64,
     picks: Picks,
     summary: &Summary,
-    owner: &OwnerCheck,
-    copied: State<Option<Copied>>,
+    _owner: &OwnerCheck,
+    _copied: State<Option<Copied>>,
     mut saving: State<Option<SaveStep>>,
-    dispatch: &crate::hooks::Actions,
+    _dispatch: &crate::hooks::Actions,
     close: EventHandler<()>,
 ) -> (Vec<Element>, Element) {
-    let shared_ready = match owner {
-        OwnerCheck::Shared(shared) => Some(shared.ready.clone()),
-        OwnerCheck::Unknown(ready) | OwnerCheck::Collaborator(ready) => Some(ready.clone()),
-        OwnerCheck::Checking | OwnerCheck::NotShared => None,
-    };
-    let collaborating = matches!(owner, OwnerCheck::Collaborator(_));
-    let checking = matches!(owner, OwnerCheck::Checking);
-    let settings_only = matches!(
-        owner,
-        OwnerCheck::Shared(shared)
-            if shared.settings_changed && !shared.content_changed && !shared.behind
-                && shared.options.mode == *picks.mode.read()
-                && shared.options.left_out_files == picks.left_out_files()
-    );
+    // Reze has no share server, so exporting means saving a file
+    let body = vec![
+        dialog_header(
+            share_tile(),
+            tf("oneclient.clusters.export.title", &[&name]),
+            Some(t("oneclient.clusters.export.content.description")),
+            None,
+            close,
+        ),
+        fitted_settings(summary, picks),
+    ];
 
-    let mut body = vec![dialog_header(
-        share_tile(),
-        tf("oneclient.clusters.export.share_title", &[&name]),
-        Some(t("oneclient.clusters.export.subtitle")),
-        team_button(owner, picks.team),
-        close,
-    )];
-    body.extend(owner_panel(owner, copied));
-    body.push(fitted_settings(summary, picks));
-
-    let share_dispatch = dispatch.clone();
-    let stop_dispatch = dispatch.clone();
     let right = vec![
         Button::new()
-            .secondary()
+            .primary()
             .on_press(move |_| saving.set(Some(SaveStep::Content)))
             .child(Icon::new(IconType::Download01).size(16.))
             .text(t("oneclient.clusters.export.save_file"))
             .into_element(),
-        Button::new()
-            .primary()
-            .enabled(!checking)
-            .on_press(move |_| match (collaborating, settings_only) {
-                (true, true) => share_dispatch
-                    .share_as_collaborator(cluster_id, LinkedPush::SettingsOnly(picks.choice())),
-                (true, false) => share_dispatch
-                    .share_as_collaborator(cluster_id, LinkedPush::Everything(picks.options())),
-                (false, true) => share_dispatch.share_settings_only(cluster_id, picks.choice()),
-                (false, false) => share_dispatch.share_cluster(cluster_id, picks.options()),
-            })
-            .text(match (&shared_ready, settings_only) {
-                (None, _) => t("oneclient.clusters.export.get_code"),
-                (Some(_), true) => t("oneclient.clusters.export.update_settings"),
-                (Some(_), false) => t("oneclient.clusters.export.update_share"),
-            })
-            .into_element(),
     ];
-
-    let left = shared_ready.filter(|_| !collaborating).map(|ready| {
-        Button::new()
-            .ghost()
-            .foreground(colors::danger())
-            .on_press(move |_| stop_dispatch.stop_sharing(cluster_id, ready.clone()))
-            .text(t("oneclient.clusters.export.stop"))
-            .into_element()
-    });
-    (body, footer(left, right))
+    (body, footer(None, right))
 }
 
 fn content_view(
