@@ -36,6 +36,15 @@ pub fn diagnose_auth_error(err: &MinecraftAuthError) -> Option<AuthErrorGuidance
             Some(network_guidance(classify_network_failure(source)))
         }
 
+        MinecraftAuthError::LoginNotConfigured => Some(AuthErrorGuidance::new(
+            "Microsoft sign-in is not available in this version of Reze yet.",
+            &[
+                "Reze is waiting for Mojang to approve its own Minecraft sign-in",
+                "Update Reze when a new version is out; sign-in turns on automatically",
+                "You can still play offline with an offline account",
+            ],
+        )),
+
         MinecraftAuthError::BrowserAuthorizationExpired
         | MinecraftAuthError::BrowserLoginNotFound => Some(AuthErrorGuidance::new(
             "The Microsoft sign-in window was closed or expired before sign-in finished.",

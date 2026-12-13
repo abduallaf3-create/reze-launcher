@@ -128,9 +128,9 @@ impl Component for Switch {
         });
 
         let text = if on {
-            t("oneclient.common.on")
+            t("reze.common.on")
         } else {
-            t("oneclient.common.off")
+            t("reze.common.off")
         };
 
         rect()

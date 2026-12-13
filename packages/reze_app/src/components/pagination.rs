@@ -138,13 +138,13 @@ impl Component for Pagination {
                 0,
                 current > 0,
                 IconType::ChevronsLeft,
-                t("oneclient.components.pagination.first"),
+                t("reze.components.pagination.first"),
             ))
             .child(icon_btn(
                 current.saturating_sub(1),
                 current > 0,
                 IconType::ArrowLeft,
-                t("oneclient.components.pagination.previous"),
+                t("reze.components.pagination.previous"),
             ));
 
         if start > 0 {
@@ -169,13 +169,13 @@ impl Component for Pagination {
             current + 1,
             current < last,
             IconType::ArrowRight,
-            t("oneclient.components.pagination.next"),
+            t("reze.components.pagination.next"),
         ))
         .child(icon_btn(
             last,
             current < last,
             IconType::ChevronsRight,
-            t("oneclient.components.pagination.last"),
+            t("reze.components.pagination.last"),
         ))
     }
 }

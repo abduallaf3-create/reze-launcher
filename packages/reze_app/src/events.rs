@@ -514,7 +514,7 @@ pub fn report_startup_failure(station: &RadioStation<AppState, AppChannel>, err:
         inbox,
         Event::Notification(reze_events::Notification::Message(
             reze_events::Message {
-                title: t("oneclient.events.launcher_failed").into(),
+                title: t("reze.events.launcher_failed").into(),
                 body: message,
                 level: reze_events::Level::Error,
                 link: None,

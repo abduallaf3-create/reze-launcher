@@ -32,37 +32,37 @@ const MOD_COLUMNS: usize = 3;
 fn fps_warning_runs() -> [(&'static str, bool, bool); 7] {
     [
         (
-            t("oneclient.onboarding.bundles.fps_warning.your"),
+            t("reze.onboarding.bundles.fps_warning.your"),
             false,
             false,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.fps"),
+            t("reze.onboarding.bundles.fps_warning.fps"),
             true,
             false,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.will_be"),
+            t("reze.onboarding.bundles.fps_warning.will_be"),
             false,
             false,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.significantly_worse"),
+            t("reze.onboarding.bundles.fps_warning.significantly_worse"),
             true,
             false,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.with_skyblock_mods"),
+            t("reze.onboarding.bundles.fps_warning.with_skyblock_mods"),
             false,
             false,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.do_not_install"),
+            t("reze.onboarding.bundles.fps_warning.do_not_install"),
             true,
             true,
         ),
         (
-            t("oneclient.onboarding.bundles.fps_warning.unless_hypixel"),
+            t("reze.onboarding.bundles.fps_warning.unless_hypixel"),
             false,
             true,
         ),
@@ -212,7 +212,7 @@ fn version_picker(
         .child(
             label()
                 .text(tf(
-                    "oneclient.onboarding.bundles.opt_in.versions",
+                    "reze.onboarding.bundles.opt_in.versions",
                     &[&group.display_name],
                 ))
                 .font_size(text_size(13.))
@@ -381,7 +381,7 @@ fn bundle_editor(
                     Button::new()
                         .secondary()
                         .small()
-                        .text(t("oneclient.common.back"))
+                        .text(t("reze.common.back"))
                         .on_press(move |_: Event<PressEventData>| editing.set(None)),
                 )
                 .child(
@@ -426,7 +426,7 @@ fn group_card(
     let edit = Button::new()
         .secondary()
         .small()
-        .text(t("oneclient.common.edit"))
+        .text(t("reze.common.edit"))
         .on_press(move |e: Event<PressEventData>| {
             e.stop_propagation();
             editing.set(Some(open.clone()));
@@ -438,9 +438,9 @@ fn group_card(
         title: group.display_name.clone(),
         blurb: bundle_blurb(offered(), names),
         meta: Some(match count {
-            1 => t("oneclient.clusters.instance.steps.bundle.packages.one").to_string(),
+            1 => t("reze.clusters.instance.steps.bundle.packages.one").to_string(),
             many => tf(
-                "oneclient.clusters.instance.steps.bundle.packages.other",
+                "reze.clusters.instance.steps.bundle.packages.other",
                 &[&many],
             ),
         }),
@@ -465,11 +465,11 @@ impl Component for OnboardingBundlePicker {
         let clusters = onboarding_bundles_items(&bundles_query).unwrap_or_default();
         let bundles_loaded = onboarding_bundles_items(&bundles_query).is_some();
         let catalog_msg = match query_error(&bundles_query) {
-            Some(err) => tf("oneclient.onboarding.bundles.load_failed", &[&err]),
+            Some(err) => tf("reze.onboarding.bundles.load_failed", &[&err]),
             None if query_is_loading(&bundles_query) => {
-                t("oneclient.onboarding.bundles.loading").to_string()
+                t("reze.onboarding.bundles.loading").to_string()
             }
-            None => t("oneclient.onboarding.bundles.empty").to_string(),
+            None => t("reze.onboarding.bundles.empty").to_string(),
         };
 
         let groups = bundle_groups(&clusters);
@@ -554,8 +554,8 @@ impl Component for OnboardingBundlePicker {
                     .padding(Gaps::new(40., 80., 12., 80.))
                     .spacing(16.)
                     .child(step_heading(
-                        t("oneclient.onboarding.bundle_picker.title"),
-                        t("oneclient.onboarding.bundle_picker.subtitle"),
+                        t("reze.onboarding.bundle_picker.title"),
+                        t("reze.onboarding.bundle_picker.subtitle"),
                     ))
                     .child(
                         rect()
@@ -608,7 +608,7 @@ mod tests {
     fn picking_a_bundle_enables_its_defaults_in_every_cluster_and_unpicking_clears_it() {
         let groups = bundle_groups(&catalog());
         assert_eq!(groups.len(), 1);
-        let name = "OneClient 1.21.11 Fabric [SkyBlock]";
+        let name = "Reze 1.21.11 Fabric [SkyBlock]";
 
         let mut on = groups[0].toggled(&HashSet::new());
         assert_eq!(
@@ -624,7 +624,7 @@ mod tests {
     fn editing_a_mod_only_touches_picked_versions() {
         let clusters = catalog();
         let groups = bundle_groups(&clusters);
-        let name = "OneClient 1.21.11 Fabric [SkyBlock]";
+        let name = "Reze 1.21.11 Fabric [SkyBlock]";
 
         let keys = |selected: &HashSet<String>, remembered: &[i64]| {
             let scope = edit_scope(&groups[0], selected, remembered);
@@ -668,8 +668,8 @@ mod tests {
         assert_eq!(
             polyplus,
             vec![
-                ("OneClient 1.21.11 Fabric [QoL]", OverrideType::Disabled),
-                ("OneClient 1.21.11 Fabric [HUD]", OverrideType::Disabled),
+                ("Reze 1.21.11 Fabric [QoL]", OverrideType::Disabled),
+                ("Reze 1.21.11 Fabric [HUD]", OverrideType::Disabled),
             ]
         );
     }
@@ -677,7 +677,7 @@ mod tests {
     #[test]
     fn a_version_can_be_dropped_without_touching_the_others() {
         let groups = bundle_groups(&catalog());
-        let name = "OneClient 1.21.11 Fabric [SkyBlock]";
+        let name = "Reze 1.21.11 Fabric [SkyBlock]";
         let mut on = groups[0].toggled(&HashSet::new());
         on.insert(pkg_key(2, name, "sb-opt"));
 

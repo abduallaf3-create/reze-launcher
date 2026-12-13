@@ -72,8 +72,8 @@ fn links_carry_the_code() {
         ShareCode::parse(&code.app_link("reze")),
         Some(code.clone())
     );
-    // Reze has no share website, so Polyfrost's links are no longer codes
-    assert_eq!(ShareCode::parse("https://share.polyfrost.org/ABCD-EFGH/"), None);
+    // Reze has no share website, so web links are not share codes
+    assert_eq!(ShareCode::parse("https://share.example.com/ABCD-EFGH/"), None);
     assert_eq!(ShareCode::parse("REZE://share/abcdefgh"), Some(code));
 }
 
@@ -81,7 +81,7 @@ fn links_carry_the_code() {
 fn foreign_links_are_not_codes() {
     assert_eq!(ShareCode::parse("https://example.com/share/ABCDEFGH"), None);
     assert_eq!(
-        ShareCode::parse("http://polyfrost.org/share/ABCDEFGH"),
+        ShareCode::parse("http://example.com/share/ABCDEFGH"),
         None
     );
     assert_eq!(ShareCode::parse("reze://launch/ABCDEFGH"), None);

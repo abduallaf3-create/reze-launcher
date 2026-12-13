@@ -166,7 +166,7 @@ pub(crate) async fn take_bundles(
     .await;
     if let Some(reason) = failure {
         actions
-            .notify(tf("oneclient.mutations.take_bundles_failed", &[&name]))
+            .notify(tf("reze.mutations.take_bundles_failed", &[&name]))
             .body(reason)
             .error()
             .send();
@@ -227,7 +227,7 @@ async fn set_up_bundles(
 
     let session = reze_events::GroupedProgressSession::start(
         &state.services.events,
-        tf("oneclient.mutations.setting_up", &[&cluster.name]),
+        tf("reze.mutations.setting_up", &[&cluster.name]),
     );
     let mut failure = None;
     if let Err(err) = reze_content::bundles::install_cluster_bundles(
@@ -383,8 +383,8 @@ impl MutationCapability for ClusterMutation {
             if live == LiveSync::Deferred && state.games.is_active(cluster_id) {
                 services
                     .events
-                    .notify(t("oneclient.mutations.deferred.title"))
-                    .body(t("oneclient.mutations.deferred.body"))
+                    .notify(t("reze.mutations.deferred.title"))
+                    .body(t("reze.mutations.deferred.body"))
                     .send();
             }
         };
@@ -403,7 +403,7 @@ impl MutationCapability for ClusterMutation {
                 if crate::hooks::update_check_running(*cluster_id) =>
             {
                 Err(reze_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.update_check").to_string(),
+                    reason: t("reze.mutations.blocked.update_check").to_string(),
                 })
             }
             ClusterAction::SetArtifactEnabled {
@@ -522,7 +522,7 @@ impl MutationCapability for ClusterMutation {
                 if state.games.is_syncing(*cluster_id) =>
             {
                 Err(reze_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.sync_before_folder").to_string(),
+                    reason: t("reze.mutations.blocked.sync_before_folder").to_string(),
                 })
             }
             ClusterAction::SetDirTarget {
@@ -533,16 +533,16 @@ impl MutationCapability for ClusterMutation {
                 // Switching moves the instance's files, which a reset is moving too
                 if reze_core::clusters::is_resetting(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.reset_before_folder").to_string(),
+                        reason: t("reze.mutations.blocked.reset_before_folder").to_string(),
                     })
                 } else if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_folder").to_string(),
+                        reason: t("reze.mutations.blocked.modpack_folder").to_string(),
                     })
                 } else if reze_core::clusters::has_imported_modpacks(&state, *cluster_id).await
                 {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpacks_before_folder").to_string(),
+                        reason: t("reze.mutations.blocked.modpacks_before_folder").to_string(),
                     })
                 } else {
                     use reze_core::clusters::{ClusterError, DirTarget};
@@ -615,7 +615,7 @@ impl MutationCapability for ClusterMutation {
             }
             ClusterAction::DeleteSharedGroup { .. } if state.games.any_syncing() => {
                 Err(reze_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.sync_delete_folder").to_string(),
+                    reason: t("reze.mutations.blocked.sync_delete_folder").to_string(),
                 })
             }
             ClusterAction::DeleteSharedGroup { name } => state
@@ -647,7 +647,7 @@ impl MutationCapability for ClusterMutation {
                     Ok(report) => {
                         let notify = services
                             .events
-                            .notify(t("oneclient.mutations.verification_complete"));
+                            .notify(t("reze.mutations.verification_complete"));
                         let notify = notify.body(report.summary());
                         if report.unrepairable.is_empty() {
                             notify.send();
@@ -698,8 +698,8 @@ impl MutationCapability for ClusterMutation {
                             tracing::warn!(cluster_id = cluster.id, error = %err, "failed to give the new instance a dedicated directory");
                             services
                                 .events
-                                .notify(t("oneclient.mutations.dedicated_dir_failed.title"))
-                                .body(tf("oneclient.mutations.dedicated_dir_failed.body", &[&err]))
+                                .notify(t("reze.mutations.dedicated_dir_failed.title"))
+                                .body(tf("reze.mutations.dedicated_dir_failed.body", &[&err]))
                                 .error()
                                 .send();
                         }
@@ -719,10 +719,10 @@ impl MutationCapability for ClusterMutation {
                             services
                                 .events
                                 .notify(tf(
-                                    "oneclient.mutations.shared_group_failed.title",
+                                    "reze.mutations.shared_group_failed.title",
                                     &[group],
                                 ))
-                                .body(tf("oneclient.mutations.shared_group_failed.body", &[&err]))
+                                .body(tf("reze.mutations.shared_group_failed.body", &[&err]))
                                 .error()
                                 .send();
                         }
@@ -820,15 +820,15 @@ impl MutationCapability for ClusterMutation {
             ClusterAction::DeleteInstance { cluster_id } => {
                 if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_before_delete").to_string(),
+                        reason: t("reze.mutations.blocked.modpack_before_delete").to_string(),
                     })
                 } else if state.games.is_active(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.game_before_delete").to_string(),
+                        reason: t("reze.mutations.blocked.game_before_delete").to_string(),
                     })
                 } else if state.games.is_syncing(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.sync_before_delete").to_string(),
+                        reason: t("reze.mutations.blocked.sync_before_delete").to_string(),
                     })
                 } else {
                     let (released, id) = (state.clone(), *cluster_id);
@@ -858,19 +858,19 @@ impl MutationCapability for ClusterMutation {
                 let claim = reze_core::clusters::ResetClaim::take(*cluster_id);
                 if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_before_reset").to_string(),
+                        reason: t("reze.mutations.blocked.modpack_before_reset").to_string(),
                     })
                 } else if crate::hooks::exporting(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.export_before_reset").to_string(),
+                        reason: t("reze.mutations.blocked.export_before_reset").to_string(),
                     })
                 } else if state.games.is_active(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.game_before_reset").to_string(),
+                        reason: t("reze.mutations.blocked.game_before_reset").to_string(),
                     })
                 } else if state.games.is_syncing(*cluster_id) {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.sync_before_reset").to_string(),
+                        reason: t("reze.mutations.blocked.sync_before_reset").to_string(),
                     })
                 } else if let Some(claim) = claim {
                     let (state, cluster_id) = (state.clone(), *cluster_id);
@@ -883,7 +883,7 @@ impl MutationCapability for ClusterMutation {
                             .unwrap_or_default();
                         let session = reze_events::GroupedProgressSession::start(
                             &state.services.events,
-                            tf("oneclient.mutations.resetting", &[&name]),
+                            tf("reze.mutations.resetting", &[&name]),
                         );
                         let result =
                             reze_core::clusters::reset_cluster(&state, claim, Some(&session))
@@ -908,7 +908,7 @@ impl MutationCapability for ClusterMutation {
                     }
                 } else {
                     Err(reze_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.already_resetting").to_string(),
+                        reason: t("reze.mutations.blocked.already_resetting").to_string(),
                     })
                 }
             }
@@ -930,7 +930,7 @@ impl MutationCapability for ClusterMutation {
             state
                 .services
                 .events
-                .notify(t("oneclient.mutations.action_failed"))
+                .notify(t("reze.mutations.action_failed"))
                 .body(err)
                 .error()
                 .send();
@@ -974,19 +974,19 @@ fn notify_reset(
     report: &reze_core::clusters::ResetReport,
 ) {
     if let Some(err) = &report.reinstall_error {
-        let mut body = tf("oneclient.mutations.reset.reinstall_failed", &[&err]);
+        let mut body = tf("reze.mutations.reset.reinstall_failed", &[&err]);
         if let Some(backup) = &report.backup_dir {
             body.push(' ');
             body.push_str(&tf(
-                "oneclient.mutations.reset.moved_to",
+                "reze.mutations.reset.moved_to",
                 &[&backup.display()],
             ));
         }
         body.push(' ');
-        body.push_str(t("oneclient.mutations.reset.run_again"));
+        body.push_str(t("reze.mutations.reset.run_again"));
         services
             .events
-            .notify(t("oneclient.mutations.reset.unfinished"))
+            .notify(t("reze.mutations.reset.unfinished"))
             .body(body)
             .error()
             .send();
@@ -994,25 +994,25 @@ fn notify_reset(
     }
 
     let mut body = if report.kept_shared_configs {
-        t("oneclient.mutations.reset.done_kept_configs").to_string()
+        t("reze.mutations.reset.done_kept_configs").to_string()
     } else {
-        t("oneclient.mutations.reset.done").to_string()
+        t("reze.mutations.reset.done").to_string()
     };
     if let Some(backup) = &report.backup_dir {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.mutations.reset.moved_to",
+            "reze.mutations.reset.moved_to",
             &[&backup.display()],
         ));
     }
 
-    let notify = services.events.notify(t("oneclient.mutations.reset.title"));
+    let notify = services.events.notify(t("reze.mutations.reset.title"));
     if report.not_moved.is_empty() {
         notify.body(body).send();
     } else {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.mutations.reset.not_moved",
+            "reze.mutations.reset.not_moved",
             &[&report.not_moved.join(", ")],
         ));
         notify.body(body).error().send();

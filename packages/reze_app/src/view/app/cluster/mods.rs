@@ -129,8 +129,8 @@ impl Component for ClusterMods {
             })
             .child(
                 PackageManager::new(
-                    t("oneclient.cluster.mods.title"),
-                    t("oneclient.cluster.package_manager.noun.mod.other"),
+                    t("reze.cluster.mods.title"),
+                    t("reze.cluster.package_manager.noun.mod.other"),
                     "mod",
                     ContentType::Mod,
                     self.cluster_id,

@@ -197,8 +197,6 @@ pub(super) async fn resolve_base_modpack(
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ExportMode {
-    // Keeps the original wire name so shares stay compatible with OneClient
-    #[serde(rename = "one_client")]
     Reze,
     Compatibility,
 }

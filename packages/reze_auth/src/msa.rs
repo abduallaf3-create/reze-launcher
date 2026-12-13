@@ -29,6 +29,9 @@ const AUTH_STEPS: u64 = 5;
 
 #[tracing::instrument(level = "debug", skip_all)]
 pub async fn begin_device_login(client: &Client) -> Result<DeviceCodeLogin, MinecraftAuthError> {
+    if !cfg!(test) && !reze_common::constants::microsoft_login_configured() {
+        return Err(MinecraftAuthError::LoginNotConfigured);
+    }
     request_device_code(client).await
 }
 
@@ -103,6 +106,9 @@ pub struct PendingBrowserLogin {
 pub async fn begin_browser_login(
     page_copy: LoginPageCopy,
 ) -> Result<(BrowserLogin, PendingBrowserLogin), MinecraftAuthError> {
+    if !cfg!(test) && !reze_common::constants::microsoft_login_configured() {
+        return Err(MinecraftAuthError::LoginNotConfigured);
+    }
     let listener = TcpListener::bind("127.0.0.1:0")
         .await
         .map_err(|err| MinecraftAuthError::LoopbackBind(err.to_string()))?;
@@ -351,6 +357,9 @@ pub async fn refresh_microsoft_account(
     client: &Client,
     creds: &MinecraftAccount,
 ) -> Result<MinecraftAccount, MinecraftAuthError> {
+    if !cfg!(test) && !reze_common::constants::microsoft_login_configured() {
+        return Err(MinecraftAuthError::LoginNotConfigured);
+    }
     tracing::debug!("refreshing Microsoft account token");
     let msa = refresh_msa_token(client, &creds.refresh_token).await?;
     let mut account = account_from_msa_token(client, msa, |_, _, _| {}).await?;

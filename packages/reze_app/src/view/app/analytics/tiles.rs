@@ -43,16 +43,16 @@ impl Component for TilesRow {
         };
 
         let hero = hero_tile(
-            t("oneclient.analytics.tiles.total_playtime"),
+            t("reze.analytics.tiles.total_playtime"),
             format_duration(stats.total_secs),
             if stats.session_count == 1 {
                 tf(
-                    "oneclient.analytics.tiles.over_sessions.one",
+                    "reze.analytics.tiles.over_sessions.one",
                     &[&stats.session_count],
                 )
             } else {
                 tf(
-                    "oneclient.analytics.tiles.over_sessions.other",
+                    "reze.analytics.tiles.over_sessions.other",
                     &[&stats.session_count],
                 )
             },
@@ -60,27 +60,27 @@ impl Component for TilesRow {
 
         let mut rest = vec![
             stat_tile(
-                t("oneclient.analytics.tiles.sessions"),
+                t("reze.analytics.tiles.sessions"),
                 stats.session_count.to_string(),
             ),
             stat_tile(
-                t("oneclient.analytics.tiles.avg_session"),
+                t("reze.analytics.tiles.avg_session"),
                 format_duration(avg_session),
             ),
             stat_tile(
-                t("oneclient.analytics.tiles.longest_session"),
+                t("reze.analytics.tiles.longest_session"),
                 format_duration(stats.longest_session_secs),
             ),
             stat_tile(
-                t("oneclient.analytics.tiles.day_streak"),
+                t("reze.analytics.tiles.day_streak"),
                 streak_value(stats.current_streak),
             ),
             stat_tile(
-                t("oneclient.analytics.tiles.best_streak"),
+                t("reze.analytics.tiles.best_streak"),
                 streak_value(stats.longest_streak),
             ),
             stat_tile(
-                t("oneclient.analytics.tiles.days_played"),
+                t("reze.analytics.tiles.days_played"),
                 stats.active_days.to_string(),
             ),
         ];
@@ -136,7 +136,7 @@ impl Component for TilesRow {
 }
 
 fn streak_value(days: usize) -> String {
-    tf("oneclient.analytics.tiles.streak_days", &[&days])
+    tf("reze.analytics.tiles.streak_days", &[&days])
 }
 
 fn hero_tile(caption: &str, value: String, note: String) -> Element {

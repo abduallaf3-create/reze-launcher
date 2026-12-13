@@ -62,7 +62,7 @@ async fn launch_shortcut(actions: Actions, router: RouterContext, folder: String
         Err(err) => {
             tracing::error!(folder, "shortcut lookup failed: {err:#}");
             actions
-                .notify(t("oneclient.layout.pending_launch.open_failed"))
+                .notify(t("reze.layout.pending_launch.open_failed"))
                 .body(format!("{err:#}"))
                 .error()
                 .send();
@@ -117,11 +117,11 @@ async fn blocker_name(cluster: &Cluster, block: LaunchBlock) -> Option<String> {
     }
 
     let Ok(state) = launcher::state() else {
-        return Some(t("oneclient.layout.pending_launch.another_version").to_string());
+        return Some(t("reze.layout.pending_launch.another_version").to_string());
     };
 
     Some(state.clusters.get(block.cluster_id()).await.map_or_else(
-        |_| t("oneclient.layout.pending_launch.another_version").to_string(),
+        |_| t("reze.layout.pending_launch.another_version").to_string(),
         |other| other.name,
     ))
 }
@@ -142,26 +142,26 @@ fn report_already_open(
     );
 
     let title = if running {
-        t("oneclient.layout.pending_launch.already_running")
+        t("reze.layout.pending_launch.already_running")
     } else {
-        t("oneclient.layout.pending_launch.already_starting")
+        t("reze.layout.pending_launch.already_starting")
     };
 
     let body = match (blocker, running) {
         (None, true) => tf(
-            "oneclient.layout.pending_launch.open_already",
+            "reze.layout.pending_launch.open_already",
             &[&cluster.name],
         ),
         (None, false) => tf(
-            "oneclient.layout.pending_launch.on_its_way",
+            "reze.layout.pending_launch.on_its_way",
             &[&cluster.name],
         ),
         (Some(other), true) => tf(
-            "oneclient.layout.pending_launch.blocked_running",
+            "reze.layout.pending_launch.blocked_running",
             &[&other, &cluster.name],
         ),
         (Some(other), false) => tf(
-            "oneclient.layout.pending_launch.blocked_starting",
+            "reze.layout.pending_launch.blocked_starting",
             &[&other, &cluster.name],
         ),
     };

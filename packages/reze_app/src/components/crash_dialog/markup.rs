@@ -20,7 +20,7 @@ pub(super) fn display_line(raw: &str) -> String {
 }
 
 pub(super) fn resolve_placeholders(text: &str, game_dir: Option<&str>) -> String {
-    let dir = game_dir.unwrap_or(t("oneclient.components.crash_dialog.game_folder_fallback"));
+    let dir = game_dir.unwrap_or(t("reze.components.crash_dialog.game_folder_fallback"));
 
     text.replace("%profileroot%", dir)
         .replace("%gameroot%", dir)
@@ -263,12 +263,12 @@ mod tests {
     #[test]
     fn every_distinct_link_is_collected_once() {
         let links = links_in(
-            "See <https://polyfrost.org> and <https://polyfrost.org> and https://modrinth.com/x",
+            "See <https://example.com> and <https://example.com> and https://modrinth.com/x",
         );
 
         assert_eq!(
             links,
-            vec!["https://polyfrost.org", "https://modrinth.com/x"]
+            vec!["https://example.com", "https://modrinth.com/x"]
         );
     }
 

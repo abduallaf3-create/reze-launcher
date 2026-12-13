@@ -59,42 +59,42 @@ impl Component for OnboardingPreferences {
             // Short windows keep just the title so Style and Theme both fit before scrolling
             .child(if dense {
                 label()
-                    .text(t("oneclient.onboarding.preferences.title"))
+                    .text(t("reze.onboarding.preferences.title"))
                     .font_size(text_size(28.))
                     .font_weight(FontWeight::BOLD)
                     .color(colors::fg_primary())
                     .into_element()
             } else {
                 step_heading(
-                    t("oneclient.onboarding.preferences.title"),
-                    t("oneclient.onboarding.preferences.subtitle"),
+                    t("reze.onboarding.preferences.title"),
+                    t("reze.onboarding.preferences.subtitle"),
                 )
                 .into_element()
             })
             .child(section(
-                t("oneclient.onboarding.preferences.theme"),
+                t("reze.onboarding.preferences.theme"),
                 theme_mode_picker(&settings.theme, &dispatch),
             ))
             .child(section(
-                t("oneclient.onboarding.preferences.style"),
+                t("reze.onboarding.preferences.style"),
                 style_picker(&settings.theme, dense, false),
             ))
             .child(section(
-                t("oneclient.onboarding.preferences.motion"),
+                t("reze.onboarding.preferences.motion"),
                 rect()
                     .vertical()
                     .width(Size::fill())
                     .spacing(8.)
                     .child(settings_row(
                         IconType::Play,
-                        t("oneclient.onboarding.preferences.animations.title"),
-                        t("oneclient.onboarding.preferences.animations.description"),
+                        t("reze.onboarding.preferences.animations.title"),
+                        t("reze.onboarding.preferences.animations.description"),
                         toggle(animations_on),
                     ))
                     .child(settings_row(
                         IconType::Eye,
-                        t("oneclient.onboarding.preferences.parallax.title"),
-                        t("oneclient.onboarding.preferences.parallax.description"),
+                        t("reze.onboarding.preferences.parallax.title"),
+                        t("reze.onboarding.preferences.parallax.description"),
                         toggle(parallax_on),
                     )),
             ));

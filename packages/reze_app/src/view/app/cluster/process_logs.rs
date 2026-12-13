@@ -61,7 +61,7 @@ impl Component for ProcessLogs {
                 })
             });
 
-            LogViewer::new(t("oneclient.cluster.process_logs.title"), visible)
+            LogViewer::new(t("reze.cluster.process_logs.title"), visible)
                 .numbers(numbers)
                 .on_jump(on_jump)
                 .streaming(true)
@@ -215,7 +215,7 @@ fn not_running() -> Element {
         .center()
         .child(
             label()
-                .text(t("oneclient.cluster.process_logs.not_running"))
+                .text(t("reze.cluster.process_logs.not_running"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )

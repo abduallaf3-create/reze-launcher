@@ -22,13 +22,13 @@ impl Component for ConfirmLinkOverlay {
         let open_url = url.clone();
         let (title, body) = if is_first_party(&url) {
             (
-                t("oneclient.components.link_confirm.first_party.title"),
-                t("oneclient.components.link_confirm.first_party.body"),
+                t("reze.components.link_confirm.first_party.title"),
+                t("reze.components.link_confirm.first_party.body"),
             )
         } else {
             (
-                t("oneclient.components.link_confirm.external.title"),
-                t("oneclient.components.link_confirm.external.body"),
+                t("reze.components.link_confirm.external.title"),
+                t("reze.components.link_confirm.external.body"),
             )
         };
 
@@ -87,14 +87,14 @@ impl Component for ConfirmLinkOverlay {
                                     .spacing(8.)
                                     .child(copy_button(
                                         url.clone(),
-                                        t("oneclient.components.link_confirm.copied"),
+                                        t("reze.components.link_confirm.copied"),
                                         dispatch,
                                     ))
                                     .child(
                                         Button::new()
                                             .secondary()
                                             .on_press(move |_| pending.set(None))
-                                            .text(t("oneclient.common.cancel")),
+                                            .text(t("reze.common.cancel")),
                                     )
                                     .child(
                                         Button::new()
@@ -104,7 +104,7 @@ impl Component for ConfirmLinkOverlay {
                                                 pending.set(None);
                                             })
                                             .child(Icon::new(IconType::LinkExternal01).size(14.))
-                                            .text(t("oneclient.components.link_confirm.open")),
+                                            .text(t("reze.components.link_confirm.open")),
                                     ),
                             ),
                     ),

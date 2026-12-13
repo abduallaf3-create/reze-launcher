@@ -127,9 +127,9 @@ pub fn sync_discord_strings() {
         return;
     };
     state.discord.set_strings(reze_core::RpcStrings {
-        idle_details: i18n::t("oneclient.discord.presence.idle_details").to_owned(),
-        playing_details: i18n::t("oneclient.discord.presence.playing_details").to_owned(),
-        idle_state: i18n::t("oneclient.discord.presence.idle_state").to_owned(),
-        website_button: i18n::t("oneclient.discord.presence.website_button").to_owned(),
+        idle_details: i18n::t("reze.discord.presence.idle_details").to_owned(),
+        playing_details: i18n::t("reze.discord.presence.playing_details").to_owned(),
+        idle_state: i18n::t("reze.discord.presence.idle_state").to_owned(),
+        website_button: i18n::t("reze.discord.presence.website_button").to_owned(),
     });
 }

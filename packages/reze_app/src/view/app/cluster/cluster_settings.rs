@@ -86,8 +86,8 @@ impl Component for ClusterSettings {
 
         let Some(profile) = try_game_profile(&profile_query) else {
             let note = match query_error(&profile_query) {
-                Some(err) => tf("oneclient.cluster.settings.load_error", &[&err]),
-                None => t("oneclient.cluster.settings.loading").to_string(),
+                Some(err) => tf("reze.cluster.settings.load_error", &[&err]),
+                None => t("reze.cluster.settings.loading").to_string(),
             };
             return cluster_content().child(centered_note(&note)).into_element();
         };
@@ -115,7 +115,7 @@ impl Component for ClusterSettings {
         let mod_loader = !cluster.lacks_mod_loader();
         let loader_section: Vec<Element> = if mod_loader {
             vec![
-                section_header(t("oneclient.cluster.settings.section.loader")).into_element(),
+                section_header(t("reze.cluster.settings.section.loader")).into_element(),
                 LoaderRow {
                     cluster_id,
                     loader,
@@ -215,7 +215,7 @@ impl Component for ClusterSettings {
 
         let modpack_section: Vec<Element> = if cluster.linked_modpack_hash.is_some() {
             vec![
-                section_header(t("oneclient.cluster.settings.section.modpack")).into_element(),
+                section_header(t("reze.cluster.settings.section.modpack")).into_element(),
                 ModpackUpdateRow { cluster_id }.into_element(),
                 ModpackRepairRow { cluster_id }.into_element(),
             ]
@@ -232,7 +232,7 @@ impl Component for ClusterSettings {
                     .scrollbar_gutter(true)
                     .spacing(4.)
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.instance",
+                        "reze.cluster.settings.section.instance",
                     )))
                     .child(instance_row)
                     .child(
@@ -252,7 +252,7 @@ impl Component for ClusterSettings {
                     )
                     .append_children(sync_row)
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.sharing",
+                        "reze.cluster.settings.section.sharing",
                     )))
                     .child(
                         ExportRow {
@@ -262,7 +262,7 @@ impl Component for ClusterSettings {
                         .into_element(),
                     )
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.content",
+                        "reze.cluster.settings.section.content",
                     )))
                     .child(profile_row(
                         generation,
@@ -279,10 +279,10 @@ impl Component for ClusterSettings {
                     .append_children(copy_mod_files_row)
                     .append_children(migrate_row)
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.shortcut",
+                        "reze.cluster.settings.section.shortcut",
                     )))
                     .child(ShortcutRow { cluster_id }.into_element())
-                    .child(section_header(t("oneclient.cluster.settings.section.game")))
+                    .child(section_header(t("reze.cluster.settings.section.game")))
                     .child(profile_row(
                         generation,
                         "ToggleRow",
@@ -319,7 +319,7 @@ impl Component for ClusterSettings {
                     .append_children(graphics_backend_row)
                     .append_children(game_options_row)
                     .append_children(loader_section)
-                    .child(section_header(t("oneclient.cluster.settings.section.java")))
+                    .child(section_header(t("reze.cluster.settings.section.java")))
                     .child(profile_row(
                         generation,
                         "JavaRow",
@@ -342,7 +342,7 @@ impl Component for ClusterSettings {
                         text_row(cluster_id, TextField::GameArgs, &profile, &global),
                     ))
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.process",
+                        "reze.cluster.settings.section.process",
                     )))
                     .child(profile_row(
                         generation,
@@ -362,7 +362,7 @@ impl Component for ClusterSettings {
                     .append_children(modpack_section)
                     .child(imported_section)
                     .child(section_header(t(
-                        "oneclient.cluster.settings.section.repair",
+                        "reze.cluster.settings.section.repair",
                     )))
                     .child(VerifyFilesRow { cluster_id }.into_element())
                     .append_children(problem_mod_row)
@@ -426,9 +426,9 @@ fn reset_button(overridden: bool, on_reset: EventHandler<()>) -> impl IntoElemen
         .ghost()
         .icon()
         .tooltip(if overridden {
-            t("oneclient.cluster.settings.override.reset")
+            t("reze.cluster.settings.override.reset")
         } else {
-            t("oneclient.cluster.settings.override.global")
+            t("reze.cluster.settings.override.global")
         })
         .corner_radius(rounded(7.))
         .maybe(overridden, |el| el.on_press(move |_| on_reset.call(())))
@@ -509,13 +509,13 @@ impl Component for ToggleRow {
         let (icon, title, description) = match field {
             ToggleField::Fullscreen => (
                 IconType::Maximize01,
-                "oneclient.cluster.settings.force_fullscreen.title",
-                "oneclient.cluster.settings.force_fullscreen.description",
+                "reze.cluster.settings.force_fullscreen.title",
+                "reze.cluster.settings.force_fullscreen.description",
             ),
             ToggleField::CopyModFiles => (
                 IconType::Copy01,
-                "oneclient.cluster.settings.copy_mod_files.title",
-                "oneclient.cluster.settings.copy_mod_files.description",
+                "reze.cluster.settings.copy_mod_files.title",
+                "reze.cluster.settings.copy_mod_files.description",
             ),
         };
         settings_row(
@@ -548,14 +548,14 @@ impl Component for InstanceRow {
                     .small()
                     .secondary()
                     .on_press(move |_| editing.set(true))
-                    .text(t("oneclient.common.edit")),
+                    .text(t("reze.common.edit")),
             )
             .child(
                 Button::new()
                     .small()
                     .danger()
                     .on_press(move |_| deleting.set(true))
-                    .text(t("oneclient.common.delete")),
+                    .text(t("reze.common.delete")),
             );
 
         rect()
@@ -563,8 +563,8 @@ impl Component for InstanceRow {
             .width(Size::fill())
             .child(settings_row(
                 IconType::Pencil01,
-                t("oneclient.cluster.settings.instance.title"),
-                t("oneclient.cluster.settings.instance.description"),
+                t("reze.cluster.settings.instance.title"),
+                t("reze.cluster.settings.instance.description"),
                 buttons,
             ))
             .maybe_child(editing.read().then(|| {
@@ -605,21 +605,21 @@ impl Component for CheckUpdatesRow {
                 el.on_press(move |_| dispatch.check_cluster_updates(cluster_id))
             })
             .maybe(game.is_active(cluster_id), |el| {
-                el.tooltip(t("oneclient.cluster.settings.check_updates.game_running"))
+                el.tooltip(t("reze.cluster.settings.check_updates.game_running"))
             })
             .maybe(other_checking, |el| {
-                el.tooltip(t("oneclient.cluster.settings.check_updates.other_running"))
+                el.tooltip(t("reze.cluster.settings.check_updates.other_running"))
             })
             .text(if checking {
-                t("oneclient.cluster.settings.check_updates.running")
+                t("reze.cluster.settings.check_updates.running")
             } else {
-                t("oneclient.cluster.settings.check_updates.button")
+                t("reze.cluster.settings.check_updates.button")
             });
 
         settings_row(
             IconType::RefreshCw01,
-            t("oneclient.cluster.settings.check_updates.title"),
-            t("oneclient.cluster.settings.check_updates.description"),
+            t("reze.cluster.settings.check_updates.title"),
+            t("reze.cluster.settings.check_updates.description"),
             button,
         )
     }
@@ -639,12 +639,12 @@ impl Component for ShortcutRow {
             .small()
             .secondary()
             .on_press(move |_| dispatch.create_cluster_shortcut(cluster_id))
-            .text(t("oneclient.cluster.settings.shortcut.create"));
+            .text(t("reze.cluster.settings.shortcut.create"));
 
         settings_row(
             IconType::Rocket02,
-            t("oneclient.cluster.settings.shortcut.title"),
-            t("oneclient.cluster.settings.shortcut.description"),
+            t("reze.cluster.settings.shortcut.title"),
+            t("reze.cluster.settings.shortcut.description"),
             button,
         )
     }
@@ -673,9 +673,9 @@ impl Component for ExportRow {
             .secondary()
             .on_press(move |_| choosing.set(true))
             .text(if *shared.read() {
-                t("oneclient.cluster.settings.export.configure")
+                t("reze.cluster.settings.export.configure")
             } else {
-                t("oneclient.cluster.settings.export.share")
+                t("reze.cluster.settings.export.share")
             });
 
         rect()
@@ -683,8 +683,8 @@ impl Component for ExportRow {
             .width(Size::fill())
             .child(settings_row(
                 IconType::Users01,
-                t("oneclient.cluster.settings.export.title"),
-                t("oneclient.cluster.settings.export.description"),
+                t("reze.cluster.settings.export.title"),
+                t("reze.cluster.settings.export.description"),
                 button,
             ))
             .maybe_child(choosing.read().then(|| {
@@ -719,18 +719,18 @@ impl Component for VerifyFilesRow {
             .enabled(!running && !checking)
             .maybe(!running && !checking, |el| el.on_press(on_press))
             .maybe(checking, |el| {
-                el.tooltip(t("oneclient.cluster.settings.verify.update_check_running"))
+                el.tooltip(t("reze.cluster.settings.verify.update_check_running"))
             })
             .text(if running {
-                t("oneclient.cluster.settings.verify.running")
+                t("reze.cluster.settings.verify.running")
             } else {
-                t("oneclient.cluster.settings.verify.button")
+                t("reze.cluster.settings.verify.button")
             });
 
         settings_row(
             IconType::ClipboardCheck,
-            t("oneclient.cluster.settings.verify.title"),
-            t("oneclient.cluster.settings.verify.description"),
+            t("reze.cluster.settings.verify.title"),
+            t("reze.cluster.settings.verify.description"),
             button,
         )
     }
@@ -763,12 +763,12 @@ impl Component for TakeBundlesRow {
             .maybe(enabled, |el| {
                 el.on_press(move |_| dispatch.take_offered_bundles(cluster_id, name.clone()))
             })
-            .text(t("oneclient.cluster.settings.take_bundles.button"));
+            .text(t("reze.cluster.settings.take_bundles.button"));
 
         settings_row(
             IconType::LayersThree01,
-            t("oneclient.cluster.settings.take_bundles.title"),
-            t("oneclient.cluster.settings.take_bundles.description"),
+            t("reze.cluster.settings.take_bundles.title"),
+            t("reze.cluster.settings.take_bundles.description"),
             button,
         )
         .into_element()
@@ -799,15 +799,15 @@ impl Component for ResetInstanceRow {
             .danger()
             .enabled(!running)
             .maybe(!running, |el| el.on_press(move |_| confirming.set(true)))
-            .text(t("oneclient.common.reset"));
+            .text(t("reze.common.reset"));
 
         rect()
             .vertical()
             .width(Size::fill())
             .child(settings_row_danger(
                 IconType::RefreshCw01,
-                t("oneclient.cluster.settings.reset_instance.title"),
-                t("oneclient.cluster.settings.reset_instance.description"),
+                t("reze.cluster.settings.reset_instance.title"),
+                t("reze.cluster.settings.reset_instance.description"),
                 button,
             ))
             .maybe_child(confirming.read().then(|| {
@@ -863,8 +863,8 @@ impl Component for SharedPacksRow {
 
         settings_row(
             IconType::PaintPour,
-            t("oneclient.cluster.settings.shared_packs.title"),
-            t("oneclient.cluster.settings.shared_packs.description"),
+            t("reze.cluster.settings.shared_packs.title"),
+            t("reze.cluster.settings.shared_packs.description"),
             toggle_controlled(enabled, on_toggle),
         )
     }
@@ -898,7 +898,7 @@ impl Component for SyncSharedRow {
             .unwrap_or(first);
         let label = |source: &Option<String>| {
             source.clone().unwrap_or_else(|| {
-                t("oneclient.cluster.settings.dedicated_dir.option.shared").to_string()
+                t("reze.cluster.settings.dedicated_dir.option.shared").to_string()
             })
         };
 
@@ -921,15 +921,15 @@ impl Component for SyncSharedRow {
                 el.on_press(move |_| dispatch.sync_from_shared_dir(cluster_id, from.clone()))
             })
             .text(if syncing {
-                t("oneclient.cluster.settings.sync.running")
+                t("reze.cluster.settings.sync.running")
             } else {
-                t("oneclient.cluster.settings.sync.button")
+                t("reze.cluster.settings.sync.button")
             });
 
         settings_row(
             IconType::RefreshCcw02,
-            t("oneclient.cluster.settings.sync.title"),
-            t("oneclient.cluster.settings.sync.description"),
+            t("reze.cluster.settings.sync.title"),
+            t("reze.cluster.settings.sync.description"),
             rect()
                 .horizontal()
                 .cross_align(Alignment::Center)
@@ -961,14 +961,14 @@ impl Component for DirTargetRow {
         let mut naming = use_state(|| false);
         let mut name = use_state(String::new);
 
-        let dedicated = t("oneclient.cluster.settings.dedicated_dir.option.dedicated").to_string();
-        let shared = t("oneclient.cluster.settings.dedicated_dir.option.shared").to_string();
+        let dedicated = t("reze.cluster.settings.dedicated_dir.option.dedicated").to_string();
+        let shared = t("reze.cluster.settings.dedicated_dir.option.shared").to_string();
 
         if self.locked {
             return settings_row_disabled(
                 IconType::Folder,
-                t("oneclient.cluster.settings.dedicated_dir.title"),
-                t("oneclient.cluster.settings.dedicated_dir.locked"),
+                t("reze.cluster.settings.dedicated_dir.title"),
+                t("reze.cluster.settings.dedicated_dir.locked"),
                 Dropdown::new(dedicated.clone(), vec![dedicated])
                     .width(Size::px(220.))
                     .height(Size::px(34.)),
@@ -1025,7 +1025,7 @@ impl Component for DirTargetRow {
                 .spacing(8.)
                 .child(
                     TextInput::new(name)
-                        .placeholder(t("oneclient.cluster.settings.dedicated_dir.folder_name"))
+                        .placeholder(t("reze.cluster.settings.dedicated_dir.folder_name"))
                         .compact()
                         .auto_focus(true)
                         .width(Size::px(160.))
@@ -1036,7 +1036,7 @@ impl Component for DirTargetRow {
                         .small()
                         .secondary()
                         .on_press(move |_| naming.set(false))
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("reze.common.cancel")),
                 )
                 .into_element()
         } else {
@@ -1044,13 +1044,13 @@ impl Component for DirTargetRow {
                 DirTarget::Dedicated => dedicated.clone(),
                 DirTarget::Shared(None) => shared.clone(),
                 DirTarget::Shared(Some(group)) if missing => {
-                    tf("oneclient.cluster.settings.dedicated_dir.missing", &[group])
+                    tf("reze.cluster.settings.dedicated_dir.missing", &[group])
                 }
                 DirTarget::Shared(Some(group)) => group.clone(),
             };
             let mut options = vec![dedicated, shared];
             options.extend(groups.iter().cloned());
-            options.push(t("oneclient.cluster.settings.dedicated_dir.option.new").to_string());
+            options.push(t("reze.cluster.settings.dedicated_dir.option.new").to_string());
             let create = options.len() - 1;
             Dropdown::new(selected, options)
                 .width(Size::px(220.))
@@ -1070,8 +1070,8 @@ impl Component for DirTargetRow {
 
         settings_row(
             IconType::Folder,
-            t("oneclient.cluster.settings.dedicated_dir.title"),
-            t("oneclient.cluster.settings.dedicated_dir.description"),
+            t("reze.cluster.settings.dedicated_dir.title"),
+            t("reze.cluster.settings.dedicated_dir.description"),
             control,
         )
         .into_element()
@@ -1129,14 +1129,14 @@ impl Component for MemoryRow {
 
         let control = memory_field(
             memory,
-            t("oneclient.cluster.settings.memory.global"),
+            t("reze.cluster.settings.memory.global"),
             global,
         );
 
         settings_row(
             IconType::Database01,
-            t("oneclient.cluster.settings.memory.title"),
-            t("oneclient.cluster.settings.memory.description"),
+            t("reze.cluster.settings.memory.title"),
+            t("reze.cluster.settings.memory.description"),
             override_cell(control, overridden, on_reset),
         )
     }
@@ -1228,8 +1228,8 @@ impl Component for ResolutionRow {
 
         settings_row(
             IconType::LayoutTop,
-            t("oneclient.cluster.settings.resolution.title"),
-            t("oneclient.cluster.settings.resolution.description"),
+            t("reze.cluster.settings.resolution.title"),
+            t("reze.cluster.settings.resolution.description"),
             override_cell(control, overridden, on_reset),
         )
     }
@@ -1249,32 +1249,32 @@ impl TextField {
         match self {
             Self::JvmArgs => (
                 IconType::Terminal,
-                t("oneclient.cluster.settings.jvm_args.title"),
-                t("oneclient.cluster.settings.jvm_args.description"),
+                t("reze.cluster.settings.jvm_args.title"),
+                t("reze.cluster.settings.jvm_args.description"),
                 "-XX:+UseG1GC",
             ),
             Self::GameArgs => (
                 IconType::Play,
-                t("oneclient.cluster.settings.game_args.title"),
-                t("oneclient.cluster.settings.game_args.description"),
+                t("reze.cluster.settings.game_args.title"),
+                t("reze.cluster.settings.game_args.description"),
                 "--tracy --tracyNoImages",
             ),
             Self::Pre => (
                 IconType::FilePlus02,
-                t("oneclient.cluster.settings.pre_launch.title"),
-                t("oneclient.cluster.settings.pre_launch.description"),
+                t("reze.cluster.settings.pre_launch.title"),
+                t("reze.cluster.settings.pre_launch.description"),
                 "echo 'Game started'",
             ),
             Self::Wrapper => (
                 IconType::ParagraphWrap,
-                t("oneclient.cluster.settings.wrapper.title"),
-                t("oneclient.cluster.settings.wrapper.description"),
+                t("reze.cluster.settings.wrapper.title"),
+                t("reze.cluster.settings.wrapper.description"),
                 "gamescope",
             ),
             Self::Post => (
                 IconType::FileX02,
-                t("oneclient.cluster.settings.post_exit.title"),
-                t("oneclient.cluster.settings.post_exit.description"),
+                t("reze.cluster.settings.post_exit.title"),
+                t("reze.cluster.settings.post_exit.description"),
                 "echo 'Game exited'",
             ),
         }
@@ -1394,20 +1394,20 @@ impl Component for JavaRow {
 
         let control: Element = if runtimes.is_empty() {
             label()
-                .text(t("oneclient.cluster.settings.java.none"))
+                .text(t("reze.cluster.settings.java.none"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary())
                 .into_element()
         } else {
             let mut options: Vec<String> =
-                vec![t("oneclient.cluster.settings.java.automatic").into()];
+                vec![t("reze.cluster.settings.java.automatic").into()];
             options.extend(runtimes.iter().map(runtime_label));
 
             let selected = resolved
                 .as_ref()
                 .and_then(|path| runtimes.iter().find(|r| &r.absolute_path == path))
                 .map(runtime_label)
-                .unwrap_or_else(|| t("oneclient.cluster.settings.java.automatic").into());
+                .unwrap_or_else(|| t("reze.cluster.settings.java.automatic").into());
 
             let paths: Vec<String> = runtimes.iter().map(|r| r.absolute_path.clone()).collect();
 
@@ -1440,7 +1440,7 @@ impl Component for JavaRow {
             .small()
             .ghost()
             .icon()
-            .tooltip(t("oneclient.cluster.settings.java.manage"))
+            .tooltip(t("reze.cluster.settings.java.manage"))
             .corner_radius(rounded(7.))
             .on_press(|_| {
                 let _ = RouterContext::get().push(Route::SettingsJava {});
@@ -1453,8 +1453,8 @@ impl Component for JavaRow {
 
         settings_row(
             IconType::CodeSnippet02,
-            t("oneclient.cluster.settings.java.title"),
-            t("oneclient.cluster.settings.java.description"),
+            t("reze.cluster.settings.java.title"),
+            t("reze.cluster.settings.java.description"),
             override_cell(
                 rect()
                     .horizontal()
@@ -1513,8 +1513,8 @@ impl Component for BrowserUpdateModeRow {
 
         settings_row(
             IconType::RefreshCw01,
-            t("oneclient.cluster.settings.browser_updates.title"),
-            t("oneclient.cluster.settings.browser_updates.description"),
+            t("reze.cluster.settings.browser_updates.title"),
+            t("reze.cluster.settings.browser_updates.description"),
             override_cell(control, overridden, on_reset),
         )
     }
@@ -1551,11 +1551,11 @@ impl Component for GraphicsBackendRow {
 
         let locked = if running {
             Some(t(
-                "oneclient.cluster.settings.graphics_backend.locked_running",
+                "reze.cluster.settings.graphics_backend.locked_running",
             ))
         } else if current.is_none() {
             Some(t(
-                "oneclient.cluster.settings.graphics_backend.locked_never_started",
+                "reze.cluster.settings.graphics_backend.locked_never_started",
             ))
         } else {
             None
@@ -1563,7 +1563,7 @@ impl Component for GraphicsBackendRow {
         if let Some(reason) = locked {
             return settings_row_disabled(
                 IconType::PaintPour,
-                t("oneclient.cluster.settings.graphics_backend.title"),
+                t("reze.cluster.settings.graphics_backend.title"),
                 reason,
                 control,
             )
@@ -1572,8 +1572,8 @@ impl Component for GraphicsBackendRow {
 
         settings_row(
             IconType::PaintPour,
-            t("oneclient.cluster.settings.graphics_backend.title"),
-            t("oneclient.cluster.settings.graphics_backend.description"),
+            t("reze.cluster.settings.graphics_backend.title"),
+            t("reze.cluster.settings.graphics_backend.description"),
             control,
         )
         .into_element()
@@ -1626,23 +1626,23 @@ impl Component for MigrateFromRow {
         button = if checking {
             button
                 .child(Icon::new(IconType::Loading02).size(14.))
-                .text(t("oneclient.cluster.settings.migrate.checking"))
+                .text(t("reze.cluster.settings.migrate.checking"))
         } else {
             button
                 .child(Icon::new(IconType::Copy01).size(14.))
-                .text(t("oneclient.cluster.settings.migrate.button"))
+                .text(t("reze.cluster.settings.migrate.button"))
         };
         if running {
-            button = button.tooltip(t("oneclient.cluster.settings.migrate.game_running"));
+            button = button.tooltip(t("reze.cluster.settings.migrate.game_running"));
         }
         if updating {
-            button = button.tooltip(t("oneclient.cluster.settings.migrate.update_check_running"));
+            button = button.tooltip(t("reze.cluster.settings.migrate.update_check_running"));
         }
         if !can_migrate {
             button = button.tooltip(if has_partners {
-                t("oneclient.cluster.settings.migrate.nothing")
+                t("reze.cluster.settings.migrate.nothing")
             } else {
-                t("oneclient.cluster.settings.migrate.no_partners")
+                t("reze.cluster.settings.migrate.no_partners")
             });
         }
 
@@ -1650,7 +1650,7 @@ impl Component for MigrateFromRow {
             ContextMenu::new(x, y)
                 .action(
                     IconType::Plus,
-                    t("oneclient.cluster.settings.migrate.new_instance"),
+                    t("reze.cluster.settings.migrate.new_instance"),
                     move |()| creating.set(true),
                 )
                 .on_close(move |()| menu_at.set(None))
@@ -1662,8 +1662,8 @@ impl Component for MigrateFromRow {
             .width(Size::fill())
             .child(settings_row(
                 IconType::Copy01,
-                t("oneclient.cluster.settings.migrate.title"),
-                t("oneclient.cluster.settings.migrate.description"),
+                t("reze.cluster.settings.migrate.title"),
+                t("reze.cluster.settings.migrate.description"),
                 rect()
                     .horizontal()
                     .cross_align(Alignment::Center)
@@ -1703,7 +1703,7 @@ impl Component for LoaderRow {
 
         let control: Element = if versions.is_empty() {
             label()
-                .text(t("oneclient.cluster.settings.loader.none"))
+                .text(t("reze.cluster.settings.loader.none"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary())
                 .into_element()
@@ -1722,9 +1722,9 @@ impl Component for LoaderRow {
 
         settings_row(
             IconType::Rocket02,
-            t("oneclient.cluster.settings.loader.title"),
+            t("reze.cluster.settings.loader.title"),
             tf(
-                "oneclient.cluster.settings.loader.description",
+                "reze.cluster.settings.loader.description",
                 &[&self.loader],
             ),
             control,
@@ -1766,7 +1766,7 @@ impl Component for GameOptionsRow {
                     .on_press(move |_| {
                         dispatch.export_game_options(game_dir.clone(), HashMap::new())
                     })
-                    .text(t("oneclient.clusters.export.save_file_ellipsis")),
+                    .text(t("reze.clusters.export.save_file_ellipsis")),
             )
             .child(
                 Button::new()
@@ -1774,22 +1774,22 @@ impl Component for GameOptionsRow {
                     .secondary()
                     .enabled(!running)
                     .maybe(!running, |el| el.on_press(move |_| editing.set(true)))
-                    .text(t("oneclient.cluster.settings.game_options.button")),
+                    .text(t("reze.cluster.settings.game_options.button")),
             );
 
         let row = if running {
             settings_row_disabled(
                 IconType::Sliders04,
-                t("oneclient.cluster.settings.game_options.title"),
-                t("oneclient.cluster.settings.game_options.locked_running"),
+                t("reze.cluster.settings.game_options.title"),
+                t("reze.cluster.settings.game_options.locked_running"),
                 button,
             )
             .into_element()
         } else {
             settings_row(
                 IconType::Sliders04,
-                t("oneclient.cluster.settings.game_options.title"),
-                t("oneclient.cluster.settings.game_options.description"),
+                t("reze.cluster.settings.game_options.title"),
+                t("reze.cluster.settings.game_options.description"),
                 button,
             )
             .into_element()
@@ -1844,9 +1844,9 @@ impl Component for GameOptionsModal {
 
         let query = search.read().to_lowercase();
         let body = match &*options.read() {
-            None => centered_note(t("oneclient.cluster.settings.loading")).into_element(),
+            None => centered_note(t("reze.cluster.settings.loading")).into_element(),
             Some(None) => {
-                centered_note(t("oneclient.cluster.settings.game_options.missing")).into_element()
+                centered_note(t("reze.cluster.settings.game_options.missing")).into_element()
             }
             Some(Some(entries)) => {
                 let current = edits.peek();
@@ -1885,14 +1885,14 @@ impl Component for GameOptionsModal {
 
         let content = vec![
             label()
-                .text(t("oneclient.cluster.settings.game_options.title"))
+                .text(t("reze.cluster.settings.game_options.title"))
                 .font_size(text_size(18.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::fg_primary())
                 .into_element(),
             label()
                 .text(t(
-                    "oneclient.cluster.settings.game_options.modal_description",
+                    "reze.cluster.settings.game_options.modal_description",
                 ))
                 .font_size(text_size(13.))
                 .color(colors::fg_secondary())
@@ -1900,7 +1900,7 @@ impl Component for GameOptionsModal {
             TextInput::new(search)
                 .search()
                 .clearable()
-                .placeholder(t("oneclient.cluster.settings.game_options.search"))
+                .placeholder(t("reze.cluster.settings.game_options.search"))
                 .width(Size::fill())
                 .into_element(),
             body,
@@ -1918,14 +1918,14 @@ impl Component for GameOptionsModal {
                             let game_dir = game_dir.clone();
                             move |_| dispatch.export_game_options(game_dir.clone(), changes())
                         })
-                        .text(t("oneclient.clusters.export.save_file_ellipsis")),
+                        .text(t("reze.clusters.export.save_file_ellipsis")),
                 )
                 .child(rect().width(Size::flex(1.)))
                 .child(
                     Button::new()
                         .ghost()
                         .on_press(move |_| cancel.call(()))
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("reze.common.cancel")),
                 )
                 .child(
                     Button::new()
@@ -1934,7 +1934,7 @@ impl Component for GameOptionsModal {
                             dispatch.save_game_options(game_dir.clone(), changes());
                             save.call(());
                         })
-                        .text(t("oneclient.common.save")),
+                        .text(t("reze.common.save")),
                 )
                 .into_element(),
         ];

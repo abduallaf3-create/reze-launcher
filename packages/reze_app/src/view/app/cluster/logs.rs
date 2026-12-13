@@ -51,11 +51,11 @@ impl LevelFilter {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::All => t("oneclient.cluster.package_manager.tab.all"),
-            Self::Error => t("oneclient.cluster.logs.level.error"),
-            Self::Warn => t("oneclient.cluster.logs.level.warn"),
-            Self::Info => t("oneclient.cluster.logs.level.info"),
-            Self::Debug => t("oneclient.cluster.logs.level.debug"),
+            Self::All => t("reze.cluster.package_manager.tab.all"),
+            Self::Error => t("reze.cluster.logs.level.error"),
+            Self::Warn => t("reze.cluster.logs.level.warn"),
+            Self::Info => t("reze.cluster.logs.level.info"),
+            Self::Debug => t("reze.cluster.logs.level.debug"),
         }
     }
 }
@@ -84,32 +84,32 @@ impl Category {
 
     fn label(self) -> &'static str {
         match self {
-            Self::Logs => t("oneclient.cluster.logs.category.logs"),
-            Self::CrashReports => t("oneclient.cluster.logs.category.crash_reports"),
+            Self::Logs => t("reze.cluster.logs.category.logs"),
+            Self::CrashReports => t("reze.cluster.logs.category.crash_reports"),
         }
     }
 
     fn empty_label(self) -> &'static str {
         match self {
-            Self::Logs => t("oneclient.cluster.logs.category.logs.empty"),
-            Self::CrashReports => t("oneclient.cluster.logs.category.crash_reports.empty"),
+            Self::Logs => t("reze.cluster.logs.category.logs.empty"),
+            Self::CrashReports => t("reze.cluster.logs.category.crash_reports.empty"),
         }
     }
 
     fn empty_note(self) -> &'static str {
         match self {
-            Self::Logs => t("oneclient.cluster.logs.category.logs.empty_note"),
-            Self::CrashReports => t("oneclient.cluster.logs.category.crash_reports.empty_note"),
+            Self::Logs => t("reze.cluster.logs.category.logs.empty_note"),
+            Self::CrashReports => t("reze.cluster.logs.category.crash_reports.empty_note"),
         }
     }
 }
 
 fn kind_badge(kind: LogKind) -> &'static str {
     match kind {
-        LogKind::Game { .. } => t("oneclient.cluster.process_logs.title"),
+        LogKind::Game { .. } => t("reze.cluster.process_logs.title"),
         LogKind::Minecraft => "Minecraft",
-        LogKind::CrashReport => t("oneclient.cluster.logs.kind.crash_report"),
-        LogKind::Other => t("oneclient.cluster.logs.kind.other"),
+        LogKind::CrashReport => t("reze.cluster.logs.kind.crash_report"),
+        LogKind::Other => t("reze.cluster.logs.kind.other"),
     }
 }
 
@@ -210,7 +210,7 @@ impl Component for ClusterLogs {
             Button::new()
                 .secondary()
                 .enabled(!dumping())
-                .tooltip(t("oneclient.cluster.logs.thread_dump.tooltip"))
+                .tooltip(t("reze.cluster.logs.thread_dump.tooltip"))
                 .on_press(move |_| {
                     let dispatch = dispatch.clone();
                     dumping.set(true);
@@ -239,7 +239,7 @@ impl Component for ClusterLogs {
                                 }));
                             }
                             Err(err) => dispatch
-                                .notify(t("oneclient.cluster.logs.thread_dump.failed"))
+                                .notify(t("reze.cluster.logs.thread_dump.failed"))
                                 .body(err.to_string())
                                 .error()
                                 .send(),
@@ -247,7 +247,7 @@ impl Component for ClusterLogs {
                     });
                 })
                 .child(Icon::new(IconType::Terminal).size(15.))
-                .text(t("oneclient.cluster.logs.thread_dump"))
+                .text(t("reze.cluster.logs.thread_dump"))
                 .into_element()
         });
 
@@ -332,7 +332,7 @@ fn top_bar(
 
     let size_text = selected_info
         .as_ref()
-        .map(|i| tf("oneclient.cluster.logs.size", &[&format_size(i.size_bytes)]))
+        .map(|i| tf("reze.cluster.logs.size", &[&format_size(i.size_bytes)]))
         .unwrap_or_else(|| category.read().empty_note().to_string());
 
     rect()
@@ -364,7 +364,7 @@ fn top_bar(
                     }
                 })
                 .child(Icon::new(IconType::LinkExternal01).size(15.))
-                .text(t("oneclient.cluster.logs.open")),
+                .text(t("reze.cluster.logs.open")),
         )
         .child(
             label()
@@ -385,7 +385,7 @@ fn top_bar(
                     });
                 })
                 .child(Icon::new(IconType::RefreshCw01).size(15.))
-                .text(t("oneclient.common.refresh")),
+                .text(t("reze.common.refresh")),
         )
         .child(
             Button::new()
@@ -393,7 +393,7 @@ fn top_bar(
                 .enabled(has_log)
                 .on_press(move |_| confirm.set(Some(Confirm::Clear)))
                 .child(Icon::new(IconType::Trash01).size(15.))
-                .text(t("oneclient.cluster.logs.clear")),
+                .text(t("reze.cluster.logs.clear")),
         )
         .into_element()
 }
@@ -452,7 +452,7 @@ pub fn viewer_controls(
                     .into_element(),
             );
         if has_log {
-            base.placeholder(t("oneclient.cluster.logs.search"))
+            base.placeholder(t("reze.cluster.logs.search"))
         } else {
             base
         }
@@ -627,7 +627,7 @@ impl Component for LogPicker {
                                     .search()
                                     .clearable()
                                     .auto_focus(true)
-                                    .placeholder(t("oneclient.cluster.logs.picker.search"))
+                                    .placeholder(t("reze.cluster.logs.picker.search"))
                                     .leading(
                                         Icon::new(IconType::SearchMd)
                                             .size(14.)
@@ -640,7 +640,7 @@ impl Component for LogPicker {
                                     .text(if no_files {
                                         category.read().empty_note()
                                     } else {
-                                        t("oneclient.cluster.logs.picker.no_matches")
+                                        t("reze.cluster.logs.picker.no_matches")
                                     })
                                     .font_size(text_size(12.))
                                     .width(Size::fill())
@@ -735,21 +735,21 @@ pub fn confirm_overlay(
 ) -> impl IntoElement {
     let (title, body, confirm_label, danger) = match kind {
         Confirm::Clear => (
-            t("oneclient.cluster.logs.delete.title"),
-            t("oneclient.cluster.logs.delete.body").to_string(),
-            t("oneclient.common.delete"),
+            t("reze.cluster.logs.delete.title"),
+            t("reze.cluster.logs.delete.body").to_string(),
+            t("reze.common.delete"),
             true,
         ),
         Confirm::Upload => (
-            t("oneclient.cluster.logs.upload.title"),
-            t("oneclient.cluster.logs.upload.body").to_string(),
-            t("oneclient.cluster.logs.upload.confirm"),
+            t("reze.cluster.logs.upload.title"),
+            t("reze.cluster.logs.upload.body").to_string(),
+            t("reze.cluster.logs.upload.confirm"),
             false,
         ),
         Confirm::UploadTooLong => (
-            t("oneclient.cluster.logs.upload.too_long.title"),
-            t("oneclient.cluster.logs.upload.too_long.body").to_string(),
-            t("oneclient.cluster.logs.upload.too_long.keep_both"),
+            t("reze.cluster.logs.upload.too_long.title"),
+            t("reze.cluster.logs.upload.too_long.body").to_string(),
+            t("reze.cluster.logs.upload.too_long.keep_both"),
             false,
         ),
     };
@@ -765,7 +765,7 @@ pub fn confirm_overlay(
                 });
                 confirm.set(None);
             })
-            .text(t("oneclient.cluster.logs.upload.too_long.keep_start"))
+            .text(t("reze.cluster.logs.upload.too_long.keep_start"))
     });
 
     let run = move |_| {
@@ -782,7 +782,7 @@ pub fn confirm_overlay(
     let cancel_button = Button::new()
         .secondary()
         .on_press(move |_| confirm.set(None))
-        .text(t("oneclient.common.cancel"));
+        .text(t("reze.common.cancel"));
 
     let confirm_button = if danger {
         Button::new().danger()

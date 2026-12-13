@@ -115,14 +115,14 @@ impl Component for SettingsThemeEditor {
             ))
             .child(settings_row(
                 IconType::Moon01,
-                t("oneclient.settings.theme_editor.variant.title"),
-                t("oneclient.settings.theme_editor.variant.description"),
+                t("reze.settings.theme_editor.variant.title"),
+                t("reze.settings.theme_editor.variant.description"),
                 SegmentedControl::new(editing_light)
                     .segment(
-                        Segment::new(false).label(t("oneclient.settings.appearance.theme.dark")),
+                        Segment::new(false).label(t("reze.settings.appearance.theme.dark")),
                     )
                     .segment(
-                        Segment::new(true).label(t("oneclient.settings.appearance.theme.light")),
+                        Segment::new(true).label(t("reze.settings.appearance.theme.light")),
                     ),
             ))
             .child(section_header("Colors"))

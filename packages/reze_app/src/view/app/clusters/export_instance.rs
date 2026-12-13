@@ -48,20 +48,20 @@ const EXPORTED_TYPES: [(ContentType, IconType, &str, &str); 3] = [
     (
         ContentType::Mod,
         IconType::CodeSnippet02,
-        "oneclient.clusters.export.content.mods",
-        "oneclient.clusters.export.content.mods.blurb",
+        "reze.clusters.export.content.mods",
+        "reze.clusters.export.content.mods.blurb",
     ),
     (
         ContentType::ResourcePack,
         IconType::Colors,
-        "oneclient.clusters.export.content.resource_packs",
-        "oneclient.clusters.export.content.resource_packs.blurb",
+        "reze.clusters.export.content.resource_packs",
+        "reze.clusters.export.content.resource_packs.blurb",
     ),
     (
         ContentType::Shader,
         IconType::PaintPour,
-        "oneclient.clusters.export.content.shaders",
-        "oneclient.clusters.export.content.shaders.blurb",
+        "reze.clusters.export.content.shaders",
+        "reze.clusters.export.content.shaders.blurb",
     ),
 ];
 
@@ -118,18 +118,18 @@ impl Summary {
         let parts: Vec<String> = [
             (
                 mods,
-                t("oneclient.clusters.export.summary.mods.one"),
-                t("oneclient.clusters.export.summary.mods.other"),
+                t("reze.clusters.export.summary.mods.one"),
+                t("reze.clusters.export.summary.mods.other"),
             ),
             (
                 shaders,
-                t("oneclient.clusters.export.summary.shaders.one"),
-                t("oneclient.clusters.export.summary.shaders.other"),
+                t("reze.clusters.export.summary.shaders.one"),
+                t("reze.clusters.export.summary.shaders.other"),
             ),
             (
                 packs,
-                t("oneclient.clusters.export.summary.resource_packs.one"),
-                t("oneclient.clusters.export.summary.resource_packs.other"),
+                t("reze.clusters.export.summary.resource_packs.one"),
+                t("reze.clusters.export.summary.resource_packs.other"),
             ),
         ]
         .into_iter()
@@ -140,7 +140,7 @@ impl Summary {
         let content = if has_content {
             parts.join(" · ")
         } else {
-            t("oneclient.clusters.export.summary.no_content").to_string()
+            t("reze.clusters.export.summary.no_content").to_string()
         };
         let Some(cluster) = cluster else {
             return Self {
@@ -150,7 +150,7 @@ impl Summary {
             };
         };
         let minecraft = tf(
-            "oneclient.clusters.export.summary.minecraft",
+            "reze.clusters.export.summary.minecraft",
             &[&cluster.mc_version],
         );
         let (version, short_version) = match (&cluster.mc_loader, &cluster.mc_loader_version) {
@@ -645,7 +645,7 @@ fn code_box(ready: &ShareReady, copied: State<Option<Copied>>) -> Element {
             Copied::Link,
             copied,
             IconType::Link03,
-            t("oneclient.clusters.export.copy_link"),
+            t("reze.clusters.export.copy_link"),
         ))
         .child(copy_code_button(ready.code.clone(), copied))
         .into_element()
@@ -669,9 +669,9 @@ fn copy_code_button(code: String, mut copied: State<Option<Copied>>) -> Element 
             .size(16.),
         )
         .text(if done {
-            t("oneclient.clusters.export.copied")
+            t("reze.clusters.export.copied")
         } else {
-            t("oneclient.clusters.export.copy")
+            t("reze.clusters.export.copy")
         })
         .into_element()
 }
@@ -706,7 +706,7 @@ fn copy_icon(
 }
 
 fn expiry(date: &str, size: f32) -> Element {
-    let template = t("oneclient.clusters.export.works_until");
+    let template = t("reze.clusters.export.works_until");
     let (before, after) = template.split_once("%s").unwrap_or((template, ""));
     paragraph()
         .font_size(text_size(size))
@@ -796,7 +796,7 @@ fn fitted_settings(summary: &Summary, picks: Picks) -> Element {
                     IconType::AlertTriangle,
                     colors::danger(),
                     &tf(
-                        "oneclient.clusters.export.too_large",
+                        "reze.clusters.export.too_large",
                         &[&size_label(summary.size)],
                     ),
                 )
@@ -820,21 +820,21 @@ fn summary_card(summary: &Summary, picks: Picks) -> Element {
         picks.saved_left_out.read().len()
     };
     let change = match left_out {
-        0 => t("oneclient.clusters.export.files.change").to_string(),
-        count => tf("oneclient.clusters.export.files.left_out", &[&count]),
+        0 => t("reze.clusters.export.files.change").to_string(),
+        count => tf("reze.clusters.export.files.left_out", &[&count]),
     };
     rect()
         .vertical()
         .width(Size::fill())
         .spacing(10.)
-        .child(section_label(t("oneclient.clusters.export.summary.title")))
+        .child(section_label(t("reze.clusters.export.summary.title")))
         .child(
             card()
                 .spacing(16.)
                 .padding(Gaps::new(14., 14., 14., 14.))
                 .child(summary_row(
                     IconType::Cube01,
-                    t("oneclient.clusters.export.summary.version"),
+                    t("reze.clusters.export.summary.version"),
                     summary.version.clone(),
                     false,
                     false,
@@ -842,7 +842,7 @@ fn summary_card(summary: &Summary, picks: Picks) -> Element {
                 ))
                 .child(summary_row(
                     IconType::LayersThree01,
-                    t("oneclient.clusters.export.summary.content"),
+                    t("reze.clusters.export.summary.content"),
                     summary.content.clone(),
                     false,
                     false,
@@ -850,7 +850,7 @@ fn summary_card(summary: &Summary, picks: Picks) -> Element {
                 ))
                 .child(summary_row(
                     IconType::Database01,
-                    t("oneclient.clusters.export.summary.size"),
+                    t("reze.clusters.export.summary.size"),
                     size_label(summary.size),
                     summary.too_large(),
                     summary.size == Measure::Running,
@@ -889,12 +889,12 @@ fn settings_card(picks: Picks, fill: bool) -> Element {
                 .spacing(2.)
                 .child(
                     label()
-                        .text(t("oneclient.clusters.export.settings.include"))
+                        .text(t("reze.clusters.export.settings.include"))
                         .font_size(text_size(14.5))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_strong()),
                 )
-                .child(note(t("oneclient.clusters.export.settings.subtitle"), 13.)),
+                .child(note(t("reze.clusters.export.settings.subtitle"), 13.)),
         )
         .child(ExpandButton { open: picks.open });
 
@@ -928,7 +928,7 @@ fn settings_card(picks: Picks, fill: bool) -> Element {
                         )
                         .child(
                             label()
-                                .text(t("oneclient.clusters.export.settings.private"))
+                                .text(t("reze.clusters.export.settings.private"))
                                 .width(Size::flex(1.))
                                 .font_size(text_size(12.5))
                                 .color(colors::fg_secondary()),
@@ -955,8 +955,8 @@ fn options_view(
     let body = vec![
         dialog_header(
             share_tile(),
-            tf("oneclient.clusters.export.title", &[&name]),
-            Some(t("oneclient.clusters.export.content.description")),
+            tf("reze.clusters.export.title", &[&name]),
+            Some(t("reze.clusters.export.content.description")),
             None,
             close,
         ),
@@ -968,7 +968,7 @@ fn options_view(
             .primary()
             .on_press(move |_| saving.set(Some(SaveStep::Content)))
             .child(Icon::new(IconType::Download01).size(16.))
-            .text(t("oneclient.clusters.export.save_file"))
+            .text(t("reze.clusters.export.save_file"))
             .into_element(),
     ];
     (body, footer(None, right))
@@ -989,8 +989,8 @@ fn content_view(
                 colors::fg_primary(),
                 colors::component_bg(),
             ),
-            tf("oneclient.clusters.export.title", &[&name]),
-            Some(t("oneclient.clusters.export.content.description")),
+            tf("reze.clusters.export.title", &[&name]),
+            Some(t("reze.clusters.export.content.description")),
             None,
             close,
         ),
@@ -1021,7 +1021,7 @@ fn content_view(
                 .primary()
                 .enabled(any)
                 .on_press(move |_| saving.set(Some(SaveStep::Format)))
-                .text(t("oneclient.common.next"))
+                .text(t("reze.common.next"))
                 .into_element(),
         ],
     );
@@ -1050,15 +1050,15 @@ fn save_view(
             ExportMode::Reze,
             IconType::IconLogo,
             "Reze",
-            Some(t("oneclient.clusters.export.reze.badge")),
-            t("oneclient.clusters.export.reze.blurb"),
+            Some(t("reze.clusters.export.reze.badge")),
+            t("reze.clusters.export.reze.blurb"),
         ),
         (
             ExportMode::Compatibility,
             IconType::Globe01,
-            t("oneclient.clusters.export.compatibility.title"),
+            t("reze.clusters.export.compatibility.title"),
             None,
-            t("oneclient.clusters.export.compatibility.blurb"),
+            t("reze.clusters.export.compatibility.blurb"),
         ),
     ];
 
@@ -1072,7 +1072,7 @@ fn save_view(
             colors::fg_primary(),
             colors::component_bg(),
         ),
-        tf("oneclient.clusters.export.title", &[&name]),
+        tf("reze.clusters.export.title", &[&name]),
         None,
         None,
         close,
@@ -1103,7 +1103,7 @@ fn save_view(
     body.push(settings_card(picks, expanded));
     if !expanded && chosen == ExportMode::Reze {
         body.push(
-            checkbox_labeled(playtime, t("oneclient.clusters.export.playtime")).into_element(),
+            checkbox_labeled(playtime, t("reze.clusters.export.playtime")).into_element(),
         );
     }
     let footer = footer(
@@ -1126,7 +1126,7 @@ fn save_view(
                     export.export_cluster(cluster_id, options);
                     close_export.call(());
                 })
-                .text(t("oneclient.clusters.export.confirm"))
+                .text(t("reze.clusters.export.confirm"))
                 .into_element(),
         ],
     );
@@ -1136,15 +1136,15 @@ fn save_view(
 fn embeds_view(cluster_id: i64, picks: Picks) -> (Vec<Element>, Element) {
     let mut open = picks.embeds_open;
     let mut body = vec![title(
-        t("oneclient.clusters.export.files.title").to_string(),
+        t("reze.clusters.export.files.title").to_string(),
     )];
     let empty = picks.embeds.files.read().as_ref().map(Vec::is_empty);
     if empty != Some(true) {
-        body.push(note(t("oneclient.clusters.export.files.description"), 13.));
+        body.push(note(t("reze.clusters.export.files.description"), 13.));
     }
     match empty {
         None if *picks.embeds_failed.read() => {
-            body.push(note(t("oneclient.clusters.export.files.failed"), 12.5));
+            body.push(note(t("reze.clusters.export.files.failed"), 12.5));
         }
         None => body.push(
             rect()
@@ -1152,10 +1152,10 @@ fn embeds_view(cluster_id: i64, picks: Picks) -> (Vec<Element>, Element) {
                 .spacing(8.)
                 .cross_align(Alignment::Center)
                 .child(Spinner::new(14.))
-                .child(note(t("oneclient.clusters.export.files.loading"), 12.5))
+                .child(note(t("reze.clusters.export.files.loading"), 12.5))
                 .into_element(),
         ),
-        Some(true) => body.push(note(t("oneclient.clusters.export.files.empty"), 12.5)),
+        Some(true) => body.push(note(t("reze.clusters.export.files.empty"), 12.5)),
         Some(false) => body.push(EmbeddedFiles::new(cluster_id, picks.embeds).into_element()),
     }
     let footer = footer(
@@ -1164,7 +1164,7 @@ fn embeds_view(cluster_id: i64, picks: Picks) -> (Vec<Element>, Element) {
             Button::new()
                 .primary()
                 .on_press(move |_| open.set(false))
-                .text(t("oneclient.common.done"))
+                .text(t("reze.common.done"))
                 .into_element(),
         ],
     );
@@ -1176,7 +1176,7 @@ fn back_button(mut on_back: impl FnMut() + 'static) -> Element {
         .ghost()
         .on_press(move |_| on_back())
         .child(Icon::new(IconType::ArrowLeft).size(16.))
-        .text(t("oneclient.common.back"))
+        .text(t("reze.common.back"))
         .into_element()
 }
 
@@ -1198,7 +1198,7 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
                 .spacing(8.)
                 .cross_align(Alignment::Center)
                 .child(Spinner::new(14.))
-                .child(note(t("oneclient.clusters.export.team.loading"), 12.5))
+                .child(note(t("reze.clusters.export.team.loading"), 12.5))
                 .into_element(),
         ],
         Some(people) if people.is_empty() => vec![
@@ -1211,7 +1211,7 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
                         .size(28.)
                         .color(colors::fg_secondary()),
                 )
-                .child(note(t("oneclient.clusters.export.team.empty"), 13.))
+                .child(note(t("reze.clusters.export.team.empty"), 13.))
                 .into_element(),
         ],
         Some(people) => people
@@ -1245,7 +1245,7 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
                             .ghost()
                             .foreground(colors::danger())
                             .on_press(move |_| team.remove(code.clone(), removed.clone()))
-                            .text(t("oneclient.common.remove")),
+                            .text(t("reze.common.remove")),
                     )
                     .into_element()
             })
@@ -1266,8 +1266,8 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
     let add_code = code.clone();
     let submit_code = code;
     let mut body = vec![
-        title(t("oneclient.clusters.export.team.title").to_string()),
-        note(t("oneclient.clusters.export.team.description"), 13.),
+        title(t("reze.clusters.export.team.title").to_string()),
+        note(t("reze.clusters.export.team.description"), 13.),
         list.into_element(),
         rect()
             .horizontal()
@@ -1279,7 +1279,7 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
                 rect().width(Size::flex(1.)).child(
                     TextInput::new(team.username)
                         .width(Size::fill())
-                        .placeholder(t("oneclient.clusters.export.team.username"))
+                        .placeholder(t("reze.clusters.export.team.username"))
                         .on_submit(move |_| team.add(submit_code.clone())),
                 ),
             )
@@ -1288,9 +1288,9 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
                     .enabled(!busy)
                     .on_press(move |_| team.add(add_code.clone()))
                     .text(if busy {
-                        t("oneclient.clusters.export.team.adding")
+                        t("reze.clusters.export.team.adding")
                     } else {
-                        t("oneclient.common.add")
+                        t("reze.common.add")
                     }),
             )
             .into_element(),
@@ -1308,7 +1308,7 @@ fn team_view(team: Team, owner: &OwnerCheck) -> (Vec<Element>, Element) {
             Button::new()
                 .primary()
                 .on_press(move |_| open.set(false))
-                .text(t("oneclient.common.done"))
+                .text(t("reze.common.done"))
                 .into_element(),
         ],
     );
@@ -1330,7 +1330,7 @@ fn share_view(
     let header = |close| {
         dialog_header(
             share_tile(),
-            tf("oneclient.clusters.export.share_title", &[&name]),
+            tf("reze.clusters.export.share_title", &[&name]),
             None,
             None,
             close,
@@ -1352,13 +1352,13 @@ fn share_view(
             ],
             footer(
                 None,
-                vec![done_button(t("oneclient.clusters.export.hide"), close)],
+                vec![done_button(t("reze.clusters.export.hide"), close)],
             ),
         )
     };
     match progress {
-        ShareProgress::Working => busy(t("oneclient.clusters.export.uploading"), close),
-        ShareProgress::Stopping(_) => busy(t("oneclient.clusters.export.stopping"), close),
+        ShareProgress::Working => busy(t("reze.clusters.export.uploading"), close),
+        ShareProgress::Stopping(_) => busy(t("reze.clusters.export.stopping"), close),
         ShareProgress::Ready(ready) => ready_view(
             cluster_id, ready, picks, summary, owner, copied, dispatch, close,
         ),
@@ -1368,10 +1368,10 @@ fn share_view(
                 status_line(
                     IconType::CheckCircle,
                     colors::success(),
-                    t("oneclient.clusters.export.stopped"),
+                    t("reze.clusters.export.stopped"),
                 ),
             ],
-            footer(None, vec![done_button(t("oneclient.common.done"), close)]),
+            footer(None, vec![done_button(t("reze.common.done"), close)]),
         ),
         ShareProgress::Failed(reason) => {
             let retry = dispatch.clone();
@@ -1382,7 +1382,7 @@ fn share_view(
                     status_line(
                         IconType::AlertTriangle,
                         colors::danger(),
-                        t("oneclient.clusters.export.failed"),
+                        t("reze.clusters.export.failed"),
                     ),
                     note(reason, 13.),
                 ],
@@ -1392,12 +1392,12 @@ fn share_view(
                         Button::new()
                             .ghost()
                             .on_press(move |_| close_cancel.call(()))
-                            .text(t("oneclient.common.close"))
+                            .text(t("reze.common.close"))
                             .into_element(),
                         Button::new()
                             .primary()
                             .on_press(move |_| retry.share_cluster(cluster_id, picks.options()))
-                            .text(t("oneclient.common.try_again"))
+                            .text(t("reze.common.try_again"))
                             .into_element(),
                     ],
                 ),
@@ -1437,12 +1437,12 @@ fn ready_view(
         (!summary.short_version.is_empty()).then(|| summary.short_version.clone()),
         summary
             .has_content
-            .then(|| t("oneclient.clusters.export.ready.content").to_string()),
+            .then(|| t("reze.clusters.export.ready.content").to_string()),
         (settings > 0).then(|| {
             count_label(
                 settings,
-                t("oneclient.clusters.export.ready.settings.one"),
-                t("oneclient.clusters.export.ready.settings.other"),
+                t("reze.clusters.export.ready.settings.one"),
+                t("reze.clusters.export.ready.settings.other"),
             )
         }),
     ]
@@ -1459,8 +1459,8 @@ fn ready_view(
                 colors::success(),
                 colors::with_alpha(colors::success(), 32),
             ),
-            t("oneclient.clusters.export.ready.title").to_string(),
-            Some(t("oneclient.clusters.export.ready.subtitle")),
+            t("reze.clusters.export.ready.title").to_string(),
+            Some(t("reze.clusters.export.ready.subtitle")),
             None,
             close.clone(),
         ),
@@ -1470,7 +1470,7 @@ fn ready_view(
         body.push(status_line(
             IconType::AlertTriangle,
             colors::danger(),
-            t("oneclient.clusters.export.incomplete"),
+            t("reze.clusters.export.incomplete"),
         ));
     }
     if !chips.is_empty() {
@@ -1479,7 +1479,7 @@ fn ready_view(
                 .vertical()
                 .width(Size::fill())
                 .spacing(10.)
-                .child(section_label(t("oneclient.clusters.export.ready.contents")))
+                .child(section_label(t("reze.clusters.export.ready.contents")))
                 .child(
                     rect()
                         .horizontal()
@@ -1500,7 +1500,7 @@ fn ready_view(
             owner.set(OwnerCheck::Checking);
             check_owner(cluster_id, picks, owner);
         })),
-        vec![done_button(t("oneclient.common.done"), close)],
+        vec![done_button(t("reze.common.done"), close)],
     );
     (body, footer)
 }

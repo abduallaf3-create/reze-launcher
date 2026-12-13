@@ -56,12 +56,12 @@ impl Component for SettingsDeveloper {
 
         settings_page()
             .child(section_header(t(
-                "oneclient.settings.developer.section.browser",
+                "reze.settings.developer.section.browser",
             )))
             .child(settings_row(
                 IconType::SearchMd,
-                t("oneclient.settings.developer.compat_only.title"),
-                t("oneclient.settings.developer.compat_only.description"),
+                t("reze.settings.developer.compat_only.title"),
+                t("reze.settings.developer.compat_only.description"),
                 resettable(
                     toggle(browser_compat),
                     browser_compat,
@@ -69,18 +69,18 @@ impl Component for SettingsDeveloper {
                 ),
             ))
             .child(section_header(t(
-                "oneclient.settings.developer.section.dev_tools",
+                "reze.settings.developer.section.dev_tools",
             )))
             .child(settings_row(
                 IconType::Sliders04,
-                t("oneclient.settings.developer.log_debug.title"),
-                t("oneclient.settings.developer.log_debug.description"),
+                t("reze.settings.developer.log_debug.title"),
+                t("reze.settings.developer.log_debug.description"),
                 resettable(toggle(log_debug), log_debug, defaults.log_debug),
             ))
             .child(settings_row(
                 IconType::Sliders04,
-                t("oneclient.settings.developer.nightly_bundles.title"),
-                t("oneclient.settings.developer.nightly_bundles.description"),
+                t("reze.settings.developer.nightly_bundles.title"),
+                t("reze.settings.developer.nightly_bundles.description"),
                 resettable(
                     toggle(nightly_bundles),
                     nightly_bundles,
@@ -89,14 +89,14 @@ impl Component for SettingsDeveloper {
             ))
             .child(settings_row(
                 IconType::Terminal,
-                t("oneclient.settings.developer.log_console.title"),
-                t("oneclient.settings.developer.log_console.description"),
+                t("reze.settings.developer.log_console.title"),
+                t("reze.settings.developer.log_console.description"),
                 link_button().on_press(move |_| open_log_console()),
             ))
             .child(settings_row(
                 IconType::CodeSnippet02,
-                t("oneclient.settings.developer.debug_page.title"),
-                t("oneclient.settings.developer.debug_page.description"),
+                t("reze.settings.developer.debug_page.title"),
+                t("reze.settings.developer.debug_page.description"),
                 link_button().on_press(move |_| {
                     let _ = RouterContext::get().push(Route::Debug {});
                 }),
@@ -109,8 +109,8 @@ inventory::submit! {
     SearchItem {
         id: "developer.compat_only",
         icon: IconType::SearchMd,
-        title: "oneclient.settings.developer.compat_only.title",
-        description: "oneclient.layout.search.developer.compat_only.description",
+        title: "reze.settings.developer.compat_only.title",
+        description: "reze.layout.search.developer.compat_only.description",
         keywords: &["browser", "compat", "filter"],
         route: Route::SettingsDeveloper {},
     }
@@ -120,8 +120,8 @@ inventory::submit! {
     SearchItem {
         id: "developer.log_debug",
         icon: IconType::Terminal,
-        title: "oneclient.settings.developer.log_debug.title",
-        description: "oneclient.layout.search.developer.log_debug.description",
+        title: "reze.settings.developer.log_debug.title",
+        description: "reze.layout.search.developer.log_debug.description",
         keywords: &["debug", "logs", "logging"],
         route: Route::SettingsDeveloper {},
     }
@@ -131,8 +131,8 @@ inventory::submit! {
     SearchItem {
         id: "developer.nightly_bundles",
         icon: IconType::Sliders04,
-        title: "oneclient.settings.developer.nightly_bundles.title",
-        description: "oneclient.layout.search.developer.nightly_bundles.description",
+        title: "reze.settings.developer.nightly_bundles.title",
+        description: "reze.layout.search.developer.nightly_bundles.description",
         keywords: &["nightly", "stable", "bundles", "channel", "datastorage"],
         route: Route::SettingsDeveloper {},
     }
@@ -142,8 +142,8 @@ inventory::submit! {
     SearchItem {
         id: "developer.debug_page",
         icon: IconType::CodeSnippet02,
-        title: "oneclient.settings.developer.debug_page.title",
-        description: "oneclient.layout.search.developer.debug_page.description",
+        title: "reze.settings.developer.debug_page.title",
+        description: "reze.layout.search.developer.debug_page.description",
         keywords: &["debug", "page", "devtools", "developer"],
         route: Route::SettingsDeveloper {},
     }
@@ -153,8 +153,8 @@ inventory::submit! {
     SearchItem {
         id: "developer.log_console",
         icon: IconType::Terminal,
-        title: "oneclient.settings.developer.log_console.title",
-        description: "oneclient.settings.developer.log_console.description",
+        title: "reze.settings.developer.log_console.title",
+        description: "reze.settings.developer.log_console.description",
         keywords: &["log", "console", "logs", "output"],
         route: Route::SettingsDeveloper {},
     }

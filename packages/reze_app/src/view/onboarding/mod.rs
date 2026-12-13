@@ -243,7 +243,7 @@ pub(crate) fn onboarding_nav(
     next: Route,
     next_enabled: bool,
 ) -> impl IntoElement {
-    onboarding_nav_action(back, t("oneclient.common.next"), next_enabled, move |()| {
+    onboarding_nav_action(back, t("reze.common.next"), next_enabled, move |()| {
         let _ = RouterContext::get().replace(next.clone());
     })
 }
@@ -270,7 +270,7 @@ pub(crate) fn onboarding_nav_action(
                 .on_press(move |_| {
                     let _ = RouterContext::get().replace(route.clone());
                 })
-                .text(t("oneclient.common.back"))
+                .text(t("reze.common.back"))
                 .into_element()
         }))
         .child(

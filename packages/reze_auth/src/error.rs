@@ -54,6 +54,8 @@ pub enum MinecraftAuthError {
     DeviceAuthorizationFailed { error: String },
     #[error("failed to start the loopback redirect server: {0}")]
     LoopbackBind(String),
+    #[error("Microsoft sign-in is not set up in this build of Reze yet")]
+    LoginNotConfigured,
     #[error("browser sign-in was cancelled or timed out before completing")]
     BrowserAuthorizationExpired,
     #[error("this browser sign-in is no longer active")]

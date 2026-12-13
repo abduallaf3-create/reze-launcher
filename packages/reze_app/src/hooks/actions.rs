@@ -536,7 +536,7 @@ impl Actions {
                 Err(err) => state
                     .services
                     .events
-                    .notify(t("oneclient.actions.graphics_backend_failed"))
+                    .notify(t("reze.actions.graphics_backend_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -552,7 +552,7 @@ impl Actions {
                 Err(err) => state
                     .services
                     .events
-                    .notify(t("oneclient.actions.game_options_failed"))
+                    .notify(t("reze.actions.game_options_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -564,7 +564,7 @@ impl Actions {
         spawn_global(async move {
             let Ok(state) = launcher::state() else { return };
             let Some(file) = rfd::AsyncFileDialog::new()
-                .set_title(t("oneclient.clusters.export.save_file_ellipsis"))
+                .set_title(t("reze.clusters.export.save_file_ellipsis"))
                 .set_file_name("options.txt")
                 .add_filter("TXT", &["txt"])
                 .save_file()
@@ -578,7 +578,7 @@ impl Actions {
                 state
                     .services
                     .events
-                    .notify(t("oneclient.actions.game_options_failed"))
+                    .notify(t("reze.actions.game_options_failed"))
                     .body(err.to_string())
                     .error()
                     .send();
@@ -648,16 +648,16 @@ impl Actions {
             {
                 Ok(()) => {
                     events
-                        .notify(t("oneclient.actions.migration_import.title"))
+                        .notify(t("reze.actions.migration_import.title"))
                         .body(tf(
-                            "oneclient.actions.migration_import.body",
+                            "reze.actions.migration_import.body",
                             &[&source.display_name()],
                         ))
                         .send();
                     events.signal(reze_events::Signal::ClustersChanged);
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.import_failed"))
+                    .notify(t("reze.actions.import_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -680,7 +680,7 @@ impl Actions {
                     invalidate_java_queries().await
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.java.install_failed"))
+                    .notify(t("reze.actions.java.install_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -695,16 +695,16 @@ impl Actions {
             match state.java.add_custom_runtime(path).await {
                 Ok(runtime) => {
                     events
-                        .notify(t("oneclient.actions.java.added.title"))
+                        .notify(t("reze.actions.java.added.title"))
                         .body(tf(
-                            "oneclient.actions.java.added.body",
+                            "reze.actions.java.added.body",
                             &[&runtime.major, &runtime.vendor],
                         ))
                         .send();
                     events.signal(reze_events::Signal::JavaChanged);
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.java.add_failed"))
+                    .notify(t("reze.actions.java.add_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -727,9 +727,9 @@ impl Actions {
                     let pinned = clusters_pinned_to_java(&profiles, &clusters, &path);
                     if !pinned.is_empty() {
                         events
-                            .notify(t("oneclient.actions.java.remove_blocked.title"))
+                            .notify(t("reze.actions.java.remove_blocked.title"))
                             .body(tf(
-                                "oneclient.actions.java.remove_blocked.body",
+                                "reze.actions.java.remove_blocked.body",
                                 &[&pinned.join(", ")],
                             ))
                             .error()
@@ -916,10 +916,10 @@ impl Actions {
                 let content = state.services.content();
                 let session = reze_events::GroupedProgressSession::start(
                     &state.services.events,
-                    t("oneclient.actions.optional_mods.adding"),
+                    t("reze.actions.optional_mods.adding"),
                 );
                 let opt_in = session.child(
-                    t("oneclient.actions.optional_mods.enabling"),
+                    t("reze.actions.optional_mods.enabling"),
                     mods.len() as u64,
                     reze_events::TaskCategory::Packages,
                 );
@@ -1005,15 +1005,15 @@ impl Actions {
 
             if installed > 0 {
                 events
-                    .notify(t("oneclient.actions.optional_mods.added.title"))
+                    .notify(t("reze.actions.optional_mods.added.title"))
                     .body(if installed == 1 {
                         tf(
-                            "oneclient.actions.optional_mods.added.body.one",
+                            "reze.actions.optional_mods.added.body.one",
                             &[&installed],
                         )
                     } else {
                         tf(
-                            "oneclient.actions.optional_mods.added.body.other",
+                            "reze.actions.optional_mods.added.body.other",
                             &[&installed],
                         )
                     })
@@ -1021,15 +1021,15 @@ impl Actions {
             }
             if failed > 0 {
                 events
-                    .notify(t("oneclient.actions.optional_mods.failed.title"))
+                    .notify(t("reze.actions.optional_mods.failed.title"))
                     .body(if failed == 1 {
                         tf(
-                            "oneclient.actions.optional_mods.failed.body.one",
+                            "reze.actions.optional_mods.failed.body.one",
                             &[&failed],
                         )
                     } else {
                         tf(
-                            "oneclient.actions.optional_mods.failed.body.other",
+                            "reze.actions.optional_mods.failed.body.other",
                             &[&failed],
                         )
                     })
@@ -1111,7 +1111,7 @@ impl Actions {
         state
             .services
             .events
-            .progress(id, t("oneclient.actions.test_progress"), current, total);
+            .progress(id, t("reze.actions.test_progress"), current, total);
     }
 
     pub fn launch_cluster(&self, cluster_id: ClusterId) {
@@ -1125,8 +1125,8 @@ impl Actions {
             return;
         }
         if self.station.peek().game.is_checking_updates(cluster_id) {
-            self.notify(t("oneclient.actions.launch.checking_updates.title"))
-                .body(t("oneclient.actions.launch.checking_updates.body"))
+            self.notify(t("reze.actions.launch.checking_updates.title"))
+                .body(t("reze.actions.launch.checking_updates.body"))
                 .send();
             return;
         }
@@ -1169,16 +1169,16 @@ impl Actions {
             return None;
         }
         if exporting(cluster_id) {
-            self.notify(t("oneclient.actions.update_check.exporting.title"))
-                .body(t("oneclient.actions.update_check.exporting.body"))
+            self.notify(t("reze.actions.update_check.exporting.title"))
+                .body(t("reze.actions.update_check.exporting.body"))
                 .send();
             return None;
         }
         if self.station.peek().installs.cluster_installing(cluster_id)
             || cluster_writing(cluster_id)
         {
-            self.notify(t("oneclient.actions.update_check.installing.title"))
-                .body(t("oneclient.actions.update_check.installing.body"))
+            self.notify(t("reze.actions.update_check.installing.title"))
+                .body(t("reze.actions.update_check.installing.body"))
                 .send();
             return None;
         }
@@ -1208,13 +1208,13 @@ impl Actions {
                     };
                     match check {
                         Some(check) if check.failed => actions
-                            .notify(t("oneclient.actions.update_check.failed.title"))
-                            .body(t("oneclient.actions.update_check.failed.body"))
+                            .notify(t("reze.actions.update_check.failed.title"))
+                            .body(t("reze.actions.update_check.failed.body"))
                             .error()
                             .send(),
                         Some(check) if !check.found => actions
-                            .notify(t("oneclient.actions.update_check.none.title"))
-                            .body(t("oneclient.actions.update_check.none.body"))
+                            .notify(t("reze.actions.update_check.none.title"))
+                            .body(t("reze.actions.update_check.none.body"))
                             .send(),
                         _ => {}
                     }
@@ -1272,8 +1272,8 @@ impl Actions {
             Ok(check) => check,
             Err(err) => {
                 tracing::warn!(cluster_id, error = %err, "package update check failed");
-                self.notify(t("oneclient.actions.update_check.failed.title"))
-                    .body(t("oneclient.actions.update_check.failed.body"))
+                self.notify(t("reze.actions.update_check.failed.title"))
+                    .body(t("reze.actions.update_check.failed.body"))
                     .error()
                     .send();
                 return;
@@ -1289,20 +1289,20 @@ impl Actions {
             let body = match managed_package {
                 Some(package) => match &package.modpack {
                     Some(pack) => tf(
-                        "oneclient.actions.package_check.managed.body.one",
+                        "reze.actions.package_check.managed.body.one",
                         &[&package.name, pack],
                     ),
                     None => tf(
-                        "oneclient.actions.package_check.managed.body.bundle",
+                        "reze.actions.package_check.managed.body.bundle",
                         &[&package.name],
                     ),
                 },
                 None => tf(
-                    "oneclient.actions.package_check.managed.body.other",
+                    "reze.actions.package_check.managed.body.other",
                     &[&managed],
                 ),
             };
-            self.notify(t("oneclient.actions.package_check.managed.title"))
+            self.notify(t("reze.actions.package_check.managed.title"))
                 .body(body)
                 .send();
         }
@@ -1315,15 +1315,15 @@ impl Actions {
             };
             let body = match unchecked_package {
                 Some(package) => tf(
-                    "oneclient.actions.package_check.unchecked.body.one",
+                    "reze.actions.package_check.unchecked.body.one",
                     &[&package.name],
                 ),
                 None => tf(
-                    "oneclient.actions.package_check.unchecked.body.other",
+                    "reze.actions.package_check.unchecked.body.other",
                     &[&unchecked],
                 ),
             };
-            self.notify(t("oneclient.actions.package_check.unchecked.title"))
+            self.notify(t("reze.actions.package_check.unchecked.title"))
                 .body(body)
                 .send();
         }
@@ -1335,10 +1335,10 @@ impl Actions {
         let updates = check.updates;
         if updates.is_empty() {
             let body = match packages.as_slice() {
-                [package] => tf("oneclient.actions.package_check.none.one", &[&package.name]),
-                _ => tf("oneclient.actions.package_check.none.other", &[&checked]),
+                [package] => tf("reze.actions.package_check.none.one", &[&package.name]),
+                _ => tf("reze.actions.package_check.none.other", &[&checked]),
             };
-            self.notify(t("oneclient.actions.update_check.none.title"))
+            self.notify(t("reze.actions.update_check.none.title"))
                 .body(body)
                 .send();
             return;
@@ -1358,8 +1358,8 @@ impl Actions {
     pub(super) fn refuse_during_update_check(&self, cluster_id: ClusterId) -> bool {
         let checking = update_check_running(cluster_id);
         if checking {
-            self.notify(t("oneclient.actions.update_check.busy.title"))
-                .body(t("oneclient.actions.update_check.busy.body"))
+            self.notify(t("reze.actions.update_check.busy.title"))
+                .body(t("reze.actions.update_check.busy.body"))
                 .error()
                 .send();
         }
@@ -1469,18 +1469,18 @@ impl Actions {
                 Ok(None) => state
                     .services
                     .events
-                    .notify(tf("oneclient.actions.missing_mod.title", &[&name]))
+                    .notify(tf("reze.actions.missing_mod.title", &[&name]))
                     .body(if range.is_some() {
-                        tf("oneclient.actions.missing_mod.no_match_range", &[&name])
+                        tf("reze.actions.missing_mod.no_match_range", &[&name])
                     } else {
-                        tf("oneclient.actions.missing_mod.no_match", &[&name])
+                        tf("reze.actions.missing_mod.no_match", &[&name])
                     })
                     .error()
                     .send(),
                 Err(err) => state
                     .services
                     .events
-                    .notify(t("oneclient.actions.install_failed"))
+                    .notify(t("reze.actions.install_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -1575,7 +1575,7 @@ impl Actions {
                     }
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.import_failed"))
+                    .notify(t("reze.actions.import_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -1756,7 +1756,7 @@ impl Actions {
         // than arriving as a second one
         let spec = match &install.result {
             Ok(name) => NotificationSpec {
-                title: t("oneclient.actions.installed").to_string(),
+                title: t("reze.actions.installed").to_string(),
                 body: crate::install::install_body(
                     name,
                     &install.dependencies,
@@ -1770,7 +1770,7 @@ impl Actions {
                 toast_only: true,
             },
             Err(err) => NotificationSpec {
-                title: t("oneclient.actions.install_failed").to_string(),
+                title: t("reze.actions.install_failed").to_string(),
                 body: err.to_string(),
                 level: Level::Error,
                 icon: None,
@@ -1857,7 +1857,7 @@ impl Actions {
             {
                 Ok(()) => {
                     events
-                        .notify(t("oneclient.actions.removed"))
+                        .notify(t("reze.actions.removed"))
                         .body(display_name)
                         .send();
 
@@ -1867,7 +1867,7 @@ impl Actions {
                     events.signal(reze_events::Signal::ClustersChanged);
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.remove_failed"))
+                    .notify(t("reze.actions.remove_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -1910,13 +1910,13 @@ impl Actions {
             {
                 Ok(_) => {
                     events
-                        .notify(t("oneclient.actions.installed"))
-                        .body(tf("oneclient.actions.bundle_added", &[&bundle_name]))
+                        .notify(t("reze.actions.installed"))
+                        .body(tf("reze.actions.bundle_added", &[&bundle_name]))
                         .send();
                     events.signal(reze_events::Signal::ClustersChanged);
                 }
                 Err(err) => events
-                    .notify(t("oneclient.actions.install_failed"))
+                    .notify(t("reze.actions.install_failed"))
                     .body(err.to_string())
                     .error()
                     .send(),
@@ -1952,7 +1952,7 @@ impl Actions {
                     state
                         .services
                         .events
-                        .notify(t("oneclient.actions.update_failed"))
+                        .notify(t("reze.actions.update_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -1973,7 +1973,7 @@ impl Actions {
                 state
                     .services
                     .events
-                    .notify(t("oneclient.actions.bundle_update.some_failed"))
+                    .notify(t("reze.actions.bundle_update.some_failed"))
                     .body(failures.join("\n"))
                     .error()
                     .send();
@@ -2000,7 +2000,7 @@ impl Actions {
                 tracing::error!("move skipped, launcher not ready: {err:#}");
                 self.write_relocation(RelocationState {
                     plan: Some(plan),
-                    result: Some(Err(tf("oneclient.actions.relocate.not_ready", &[&err]))),
+                    result: Some(Err(tf("reze.actions.relocate.not_ready", &[&err]))),
                     ..RelocationState::default()
                 });
                 return;
@@ -2258,8 +2258,8 @@ impl Actions {
 
         if failures.is_empty() {
             if manual && changed {
-                self.notify(t("oneclient.actions.update_check.bundles_updated.title"))
-                    .body(t("oneclient.actions.update_check.bundles_updated.body"))
+                self.notify(t("reze.actions.update_check.bundles_updated.title"))
+                    .body(t("reze.actions.update_check.bundles_updated.body"))
                     .send();
             }
             return Some(UpdateCheck {
@@ -2272,17 +2272,17 @@ impl Actions {
         let details = failures.join("\n");
         let (title, body) = if manual {
             (
-                t("oneclient.actions.update_check.mods_failed.title"),
+                t("reze.actions.update_check.mods_failed.title"),
                 tf(
-                    "oneclient.actions.update_check.mods_failed.body",
+                    "reze.actions.update_check.mods_failed.body",
                     &[&failures.len(), &details],
                 ),
             )
         } else {
             (
-                t("oneclient.actions.launch_updates_failed.title"),
+                t("reze.actions.launch_updates_failed.title"),
                 tf(
-                    "oneclient.actions.launch_updates_failed.body",
+                    "reze.actions.launch_updates_failed.body",
                     &[&failures.len(), &details],
                 ),
             )
@@ -2420,7 +2420,7 @@ impl Actions {
             let content = state.services.content();
             let session = reze_events::GroupedProgressSession::start(
                 &state.services.events,
-                t("oneclient.actions.package_updates.updating"),
+                t("reze.actions.package_updates.updating"),
             );
             session.expect(
                 reze_events::TaskCategory::Packages,
@@ -2454,15 +2454,15 @@ impl Actions {
         })
         .await;
         let spec = (applied > 0).then(|| NotificationSpec {
-            title: t("oneclient.actions.package_updates.updated.title").to_string(),
+            title: t("reze.actions.package_updates.updated.title").to_string(),
             body: if applied == 1 {
                 tf(
-                    "oneclient.actions.package_updates.updated.body.one",
+                    "reze.actions.package_updates.updated.body.one",
                     &[&applied],
                 )
             } else {
                 tf(
-                    "oneclient.actions.package_updates.updated.body.other",
+                    "reze.actions.package_updates.updated.body.other",
                     &[&applied],
                 )
             },
@@ -2650,7 +2650,7 @@ impl Actions {
                     let session = reze_events::GroupedProgressSession::start(
                         &state.services.events,
                         tf(
-                            "oneclient.actions.package_update.updating",
+                            "reze.actions.package_update.updating",
                             &[&update.display_name],
                         ),
                     );
@@ -2675,9 +2675,9 @@ impl Actions {
 
             let spec = match &result {
                 Ok(_) => NotificationSpec {
-                    title: t("oneclient.actions.package_update.updated.title").to_string(),
+                    title: t("reze.actions.package_update.updated.title").to_string(),
                     body: tf(
-                        "oneclient.actions.package_update.updated.body",
+                        "reze.actions.package_update.updated.body",
                         &[&update.display_name, &update.latest_version_name],
                     ),
                     level: Level::Info,
@@ -2687,7 +2687,7 @@ impl Actions {
                     toast_only: true,
                 },
                 Err(err) => NotificationSpec {
-                    title: t("oneclient.actions.update_failed").to_string(),
+                    title: t("reze.actions.update_failed").to_string(),
                     body: err.to_string(),
                     level: Level::Error,
                     icon: None,
@@ -2758,20 +2758,20 @@ fn update_budget(manual: bool, launch_budget: Duration) -> Duration {
 fn cluster_busy(cluster_id: ClusterId) -> Option<(&'static str, &'static str)> {
     if modpack_job_running(cluster_id) {
         return Some((
-            t("oneclient.actions.launch.modpack_running.title"),
-            t("oneclient.actions.launch.modpack_running.body"),
+            t("reze.actions.launch.modpack_running.title"),
+            t("reze.actions.launch.modpack_running.body"),
         ));
     }
     if reze_core::clusters::is_resetting(cluster_id) {
         return Some((
-            t("oneclient.actions.launch.resetting.title"),
-            t("oneclient.actions.launch.resetting.body"),
+            t("reze.actions.launch.resetting.title"),
+            t("reze.actions.launch.resetting.body"),
         ));
     }
     if reze_core::verify::is_verifying(cluster_id) {
         return Some((
-            t("oneclient.actions.launch.verifying.title"),
-            t("oneclient.actions.launch.verifying.body"),
+            t("reze.actions.launch.verifying.title"),
+            t("reze.actions.launch.verifying.body"),
         ));
     }
     None
@@ -2779,13 +2779,13 @@ fn cluster_busy(cluster_id: ClusterId) -> Option<(&'static str, &'static str)> {
 
 async fn cluster_busy_elsewhere(cluster_id: ClusterId) -> Option<(&'static str, &'static str)> {
     if let Some(reason) = super::sync_actions::sync_launch_block(cluster_id).await {
-        return Some((t("oneclient.actions.launch.syncing"), reason));
+        return Some((t("reze.actions.launch.syncing"), reason));
     }
     modpacks::modpack_job_in_shared_dir(cluster_id)
         .await
         .then_some((
-            t("oneclient.actions.launch.shared_modpack.title"),
-            t("oneclient.actions.launch.shared_modpack.body"),
+            t("reze.actions.launch.shared_modpack.title"),
+            t("reze.actions.launch.shared_modpack.body"),
         ))
 }
 
@@ -2874,7 +2874,7 @@ async fn launch(actions: &Actions, cluster_id: ClusterId, extra_jvm_arg: Option<
         Ok(None) => {
             events.game_failed(
                 cluster_id,
-                t("oneclient.actions.launch.no_account").to_string(),
+                t("reze.actions.launch.no_account").to_string(),
             );
             return;
         }
@@ -2990,8 +2990,8 @@ async fn repair_and_relaunch(
         "launch failed on a missing file; repairing: {original:#}"
     );
     events
-        .notify(t("oneclient.actions.repair.started.title"))
-        .body(t("oneclient.actions.repair.started.body"))
+        .notify(t("reze.actions.repair.started.title"))
+        .body(t("reze.actions.repair.started.body"))
         .send();
 
     let report = match reze_core::verify_cluster_files(state, cluster_id).await {
@@ -3003,7 +3003,7 @@ async fn repair_and_relaunch(
             events.game_failed(
                 cluster_id,
                 tf(
-                    "oneclient.actions.repair.failed",
+                    "reze.actions.repair.failed",
                     &[&format!("{original:#}"), &format!("{repair_err:#}")],
                 ),
             );
@@ -3012,7 +3012,7 @@ async fn repair_and_relaunch(
     };
 
     events
-        .notify(t("oneclient.actions.repair.complete"))
+        .notify(t("reze.actions.repair.complete"))
         .body(report.summary())
         .send();
 
@@ -3031,21 +3031,21 @@ fn notify_import(events: &reze_events::EventBus, report: &LocalImportReport, def
     let Some(mut body) = (match report.imported.as_slice() {
         [] => None,
         [only] => Some(tf(
-            "oneclient.actions.local_import.added.one",
+            "reze.actions.local_import.added.one",
             &[&only.file_name],
         )),
         rows => Some(tf(
-            "oneclient.actions.local_import.added.other",
+            "reze.actions.local_import.added.other",
             &[&rows.len()],
         )),
     }) else {
         let reason = report.failed.first().map_or_else(
-            || t("oneclient.actions.local_import.nothing_read").to_string(),
+            || t("reze.actions.local_import.nothing_read").to_string(),
             |(_, err)| err.to_string(),
         );
 
         events
-            .notify(t("oneclient.actions.import_failed"))
+            .notify(t("reze.actions.import_failed"))
             .body(reason)
             .error()
             .send();
@@ -3054,25 +3054,25 @@ fn notify_import(events: &reze_events::EventBus, report: &LocalImportReport, def
 
     if failed > 0 {
         body = tf(
-            "oneclient.actions.local_import.with_failed",
+            "reze.actions.local_import.with_failed",
             &[&body, &failed],
         );
     }
 
     if deferred {
-        body = tf("oneclient.actions.local_import.deferred", &[&body]);
+        body = tf("reze.actions.local_import.deferred", &[&body]);
     }
 
     if failed == 0 {
         events
-            .notify(t("oneclient.actions.imported"))
+            .notify(t("reze.actions.imported"))
             .body(body)
             .send();
         return;
     }
 
     events
-        .notify(t("oneclient.actions.imported"))
+        .notify(t("reze.actions.imported"))
         .body(body)
         .error()
         .send();

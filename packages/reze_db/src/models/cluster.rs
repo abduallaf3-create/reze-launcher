@@ -7,9 +7,7 @@ pub type ClusterId = i64;
 #[serde(rename_all = "snake_case")]
 #[repr(i64)]
 pub enum ClusterKind {
-    // Keeps the original wire name so shares stay compatible with OneClient and Polyfrost's share server
     #[default]
-    #[serde(rename = "one_client")]
     Reze = 0,
     Vanilla = 1,
     Modded = 2,

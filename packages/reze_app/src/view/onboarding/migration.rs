@@ -70,13 +70,13 @@ impl Component for OnboardingMigration {
 
         let (title, subtitle) = if is_vanilla {
             (
-                t("oneclient.onboarding.migration.vanilla.title"),
-                t("oneclient.onboarding.migration.vanilla.subtitle").to_string(),
+                t("reze.onboarding.migration.vanilla.title"),
+                t("reze.onboarding.migration.vanilla.subtitle").to_string(),
             )
         } else {
             (
-                t("oneclient.onboarding.migration.title"),
-                tf("oneclient.onboarding.migration.subtitle", &[&source_name]),
+                t("reze.onboarding.migration.title"),
+                tf("reze.onboarding.migration.subtitle", &[&source_name]),
             )
         };
         let heading = step_heading(title, &subtitle);
@@ -89,11 +89,11 @@ impl Component for OnboardingMigration {
             // "Don't import files" is the default choice pinned above the list
             .maybe_child(any_importable.then(|| {
                 import_choice_card(
-                    t("oneclient.onboarding.migration.skip.title"),
+                    t("reze.onboarding.migration.skip.title"),
                     if is_vanilla {
-                        t("oneclient.onboarding.migration.skip.vanilla")
+                        t("reze.onboarding.migration.skip.vanilla")
                     } else {
-                        t("oneclient.onboarding.migration.skip.description")
+                        t("reze.onboarding.migration.skip.description")
                     },
                     None,
                     chosen_folder.is_none(),
@@ -169,8 +169,8 @@ fn import_body(
             .unwrap_or_default();
 
         return import_choice_card(
-            t("oneclient.onboarding.migration.vanilla.copy.title"),
-            t("oneclient.onboarding.migration.vanilla.copy.description"),
+            t("reze.onboarding.migration.vanilla.copy.title"),
+            t("reze.onboarding.migration.vanilla.copy.description"),
             None,
             chosen_folder.is_some(),
             move |_| import_folder.set(Some(folder.clone())),
@@ -201,7 +201,7 @@ fn import_body(
         .spacing(10.)
         .child(
             label()
-                .text(t("oneclient.onboarding.migration.detected_versions"))
+                .text(t("reze.onboarding.migration.detected_versions"))
                 .font_size(text_size(13.))
                 .font_weight(FontWeight::MEDIUM)
                 .color(colors::fg_secondary()),
@@ -229,7 +229,7 @@ fn version_card(
     let mut on_select = on_select;
 
     let categories = if instance.categories.is_empty() {
-        t("oneclient.onboarding.migration.no_categories").to_string()
+        t("reze.onboarding.migration.no_categories").to_string()
     } else {
         instance.categories.join(", ")
     };
@@ -293,7 +293,7 @@ fn version_card(
                     .into_element()
             } else {
                 label()
-                    .text(t("oneclient.onboarding.migration.import_files"))
+                    .text(t("reze.onboarding.migration.import_files"))
                     .font_size(text_size(12.))
                     .color(colors::fg_secondary())
                     .into_element()
@@ -324,13 +324,13 @@ fn version_card(
             .spacing(6.)
             .child(
                 label()
-                    .text(t("oneclient.onboarding.migration.target.title"))
+                    .text(t("reze.onboarding.migration.target.title"))
                     .font_size(text_size(12.))
                     .color(colors::on_brand()),
             )
             .child(choice_row_sized(
-                t("oneclient.onboarding.migration.target.shared.title"),
-                t("oneclient.onboarding.migration.target.shared.description"),
+                t("reze.onboarding.migration.target.shared.title"),
+                t("reze.onboarding.migration.target.shared.description"),
                 !dedicated,
                 Size::auto(),
                 colors::on_brand(),
@@ -339,8 +339,8 @@ fn version_card(
 
         if dedicated_available {
             targets = targets.child(choice_row_sized(
-                t("oneclient.onboarding.migration.target.dedicated.title"),
-                t("oneclient.onboarding.migration.target.dedicated.description"),
+                t("reze.onboarding.migration.target.dedicated.title"),
+                t("reze.onboarding.migration.target.dedicated.description"),
                 dedicated,
                 Size::auto(),
                 colors::on_brand(),
@@ -443,7 +443,7 @@ fn migration_nav(
                     let _ = RouterContext::get()
                         .replace(crate::view::onboarding::before_setup(picks_location));
                 })
-                .text(t("oneclient.common.back")),
+                .text(t("reze.common.back")),
         )
         .child(
             Button::new()
@@ -451,7 +451,7 @@ fn migration_nav(
                 .width(Size::px(140.))
                 .enabled(next_enabled)
                 .on_press(move |_| on_next())
-                .text(t("oneclient.common.next"))
+                .text(t("reze.common.next"))
                 .child(Icon::new(IconType::ArrowRight).size(16.)),
         )
         .into_element()

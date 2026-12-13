@@ -1,10 +1,15 @@
 pub const DUMMY_REPLACE_NEWLINE: &str = "\n";
 
-// Override at build time with your own Azure app id (REZE_MICROSOFT_CLIENT_ID)
+// Reze's own Azure app id, baked in at build time from REZE_MICROSOFT_CLIENT_ID once
+// Mojang approves it. Empty means Microsoft sign-in is not available in this build.
 pub const MICROSOFT_CLIENT_ID: &str = match option_env!("REZE_MICROSOFT_CLIENT_ID") {
-    Some(id) if !id.is_empty() => id,
-    _ => "9419b7ee-1448-4d1b-b52a-550d8f36ab56",
+    Some(id) => id,
+    None => "",
 };
+
+pub const fn microsoft_login_configured() -> bool {
+    !MICROSOFT_CLIENT_ID.is_empty()
+}
 pub const MINECRAFT_SCOPES: &str = "XboxLive.SignIn XboxLive.offline_access";
 // CurseForge needs an API key. Reze ships none: players can paste their own in
 // Settings > APIs, or a build can bake one in with REZE_CURSEFORGE_API_KEY.

@@ -124,34 +124,6 @@
         "lambdynamiclights",
         "sodium-extra"
       ]
-    },
-    {
-      "id": "polyfrost",
-      "category": "Polyfrost Mods",
-      "enabled": false,
-      "description": "Polyfrost's open-source mods from Modrinth, with permission. OneConfig opens with Right Shift; Reze Client moves to Right Ctrl when it is installed.",
-      "mods": [
-        "oneconfig",
-        "polysprint",
-        "chatting",
-        "vanillahud",
-        "polynametag",
-        "evergreenhud",
-        "crosshair",
-        "hitbox",
-        "damagetint",
-        "animations",
-        "overflowparticles",
-        "polyblur",
-        "polytime",
-        "polyweather",
-        "colorsaturation",
-        "behindyou",
-        "soundtweaks",
-        "crashpatch",
-        "redaction",
-        "chattweaks"
-      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 [package]
 name = "reze_content"
-description = "Mod providers, the artifact store, and Polyfrost bundles"
+description = "Mod providers, the artifact store, and Reze bundles"
 version.workspace = true
 license.workspace = true
 edition.workspace = true

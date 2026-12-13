@@ -300,7 +300,7 @@ pub(crate) fn style_picker(theme_id: &str, dense: bool, manage: bool) -> impl In
             width.set_if_modified(event.data().area.width());
         })
         .a11y_role(AccessibilityRole::RadioGroup)
-        .a11y_alt(t("oneclient.settings.appearance.style"))
+        .a11y_alt(t("reze.settings.appearance.style"))
         .spacing(gap)
         .children(rows)
 }
@@ -328,9 +328,9 @@ pub(crate) fn theme_mode_picker(theme_id: &str, dispatch: &Actions) -> impl Into
     };
 
     let segments = [
-        t("oneclient.settings.appearance.theme.light"),
-        t("oneclient.settings.appearance.theme.dark"),
-        t("oneclient.settings.appearance.theme.system"),
+        t("reze.settings.appearance.theme.light"),
+        t("reze.settings.appearance.theme.dark"),
+        t("reze.settings.appearance.theme.system"),
     ]
     .into_iter()
     .enumerate()
@@ -390,7 +390,7 @@ pub(crate) fn theme_mode_picker(theme_id: &str, dispatch: &Actions) -> impl Into
         .width(Size::fill())
         .content(Content::Flex)
         .a11y_role(AccessibilityRole::RadioGroup)
-        .a11y_alt(t("oneclient.settings.appearance.mode"))
+        .a11y_alt(t("reze.settings.appearance.mode"))
         .spacing(4.)
         .padding(4.)
         .corner_radius(rounded(10.))
@@ -440,11 +440,11 @@ impl Component for StyleCard {
 
         let pixel = theme.pixel_font_size.is_some_and(|step| step > 0.);
         let blurb = if !theme.is_builtin() {
-            t("oneclient.onboarding.preferences.style.custom")
+            t("reze.onboarding.preferences.style.custom")
         } else if pixel {
-            t("oneclient.onboarding.preferences.style.minecraft")
+            t("reze.onboarding.preferences.style.minecraft")
         } else {
-            t("oneclient.onboarding.preferences.style.polyglass")
+            t("reze.onboarding.preferences.style.polyglass")
         };
         let name = family_name(&theme.name);
 

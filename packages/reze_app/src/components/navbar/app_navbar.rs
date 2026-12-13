@@ -159,13 +159,13 @@ fn navbar_center(is_small: bool) -> impl IntoElement {
         .child(NavLink {
             active: over_art,
             target: NavTarget::Home,
-            nav_label: t("oneclient.components.navbar.home"),
+            nav_label: t("reze.components.navbar.home"),
             over_art,
         })
         .child(NavLink {
             active: on_versions,
             target: NavTarget::Versions,
-            nav_label: t("oneclient.components.navbar.versions"),
+            nav_label: t("reze.components.navbar.versions"),
             over_art,
         })
         .child(NavLink {
@@ -177,7 +177,7 @@ fn navbar_center(is_small: bool) -> impl IntoElement {
                 }
             ),
             target: NavTarget::Route(browse_target),
-            nav_label: t("oneclient.components.navbar.browse"),
+            nav_label: t("reze.components.navbar.browse"),
             over_art,
         })
 }
@@ -338,14 +338,14 @@ impl Component for NavbarRight {
             .spacing(8.)
             .child(
                 super::navbar_button(foreground)
-                    .tooltip(t("oneclient.components.navbar.notifications"))
+                    .tooltip(t("reze.components.navbar.notifications"))
                     .child(notification_bell(unread))
                     .on_press(open_notifications),
             )
             .child(
                 super::navbar_button(foreground)
                     .overflow(Overflow::None)
-                    .tooltip(t("oneclient.components.navbar.control_center"))
+                    .tooltip(t("reze.components.navbar.control_center"))
                     .padding(0.0)
                     .on_press(open_control_center)
                     .child(avatar_with_gear(account_uuid)),

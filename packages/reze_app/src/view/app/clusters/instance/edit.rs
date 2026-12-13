@@ -47,7 +47,7 @@ fn kind_label(kind: ClusterKind) -> &'static str {
     match kind {
         ClusterKind::Reze => "Reze",
         ClusterKind::Vanilla => "Vanilla",
-        ClusterKind::Modded => t("oneclient.clusters.instance.edit.kind.modded"),
+        ClusterKind::Modded => t("reze.clusters.instance.edit.kind.modded"),
     }
 }
 
@@ -110,20 +110,20 @@ impl Component for EditInstanceModal {
                 subtitle,
                 card: facts_card(vec![
                     (
-                        t("oneclient.clusters.instance.edit.facts.type"),
+                        t("reze.clusters.instance.edit.facts.type"),
                         kind_label(self.facts.kind).to_string(),
                     ),
                     (
-                        t("oneclient.clusters.instance.edit.facts.version"),
+                        t("reze.clusters.instance.edit.facts.version"),
                         self.facts.mc_version.clone(),
                     ),
-                    (t("oneclient.clusters.instance.edit.facts.loader"), loader),
+                    (t("reze.clusters.instance.edit.facts.loader"), loader),
                 ]),
                 tags,
             }),
-            eyebrow: Some(t("oneclient.clusters.instance.edit.eyebrow").to_string()),
-            title: t("oneclient.clusters.instance.edit.title").to_string(),
-            subtitle: t("oneclient.clusters.instance.edit.subtitle").to_string(),
+            eyebrow: Some(t("reze.clusters.instance.edit.eyebrow").to_string()),
+            title: t("reze.clusters.instance.edit.title").to_string(),
+            subtitle: t("reze.clusters.instance.edit.subtitle").to_string(),
             body: details_body(
                 state,
                 self.facts.name.clone(),
@@ -133,9 +133,9 @@ impl Component for EditInstanceModal {
                 name_limit(self.facts.modpack),
             ),
             scrolls_itself: false,
-            note: t("oneclient.clusters.instance.edit.note").to_string(),
-            secondary_label: t("oneclient.common.cancel").to_string(),
-            primary_label: t("oneclient.clusters.instance.edit.save").to_string(),
+            note: t("reze.clusters.instance.edit.note").to_string(),
+            secondary_label: t("reze.common.cancel").to_string(),
+            primary_label: t("reze.clusters.instance.edit.save").to_string(),
             primary_enabled: ready,
             primary_busy: false,
             on_close: (move |()| close_x.call(())).into(),

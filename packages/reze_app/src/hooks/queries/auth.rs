@@ -13,12 +13,12 @@ use crate::i18n::{t, tf};
 
 fn login_page_copy() -> LoginPageCopy {
     LoginPageCopy {
-        waiting_heading: t("oneclient.components.microsoft_login.page.waiting_heading").into(),
-        waiting_body: t("oneclient.components.microsoft_login.page.waiting_body").into(),
-        success_heading: t("oneclient.components.microsoft_login.page.success_heading").into(),
-        success_body: t("oneclient.components.microsoft_login.page.success_body").into(),
-        failed_heading: t("oneclient.components.microsoft_login.page.failed_heading").into(),
-        failed_body: t("oneclient.components.microsoft_login.page.failed_body").into(),
+        waiting_heading: t("reze.components.microsoft_login.page.waiting_heading").into(),
+        waiting_body: t("reze.components.microsoft_login.page.waiting_body").into(),
+        success_heading: t("reze.components.microsoft_login.page.success_heading").into(),
+        success_body: t("reze.components.microsoft_login.page.success_body").into(),
+        failed_heading: t("reze.components.microsoft_login.page.failed_heading").into(),
+        failed_body: t("reze.components.microsoft_login.page.failed_body").into(),
     }
 }
 
@@ -149,9 +149,9 @@ async fn notify_account_added(account: &MinecraftAccount) {
     state
         .services
         .events
-        .notify(t("oneclient.mutations.accounts.added.title"))
+        .notify(t("reze.mutations.accounts.added.title"))
         .body(tf(
-            "oneclient.mutations.accounts.added.body",
+            "reze.mutations.accounts.added.body",
             &[&account.username],
         ))
         .send();

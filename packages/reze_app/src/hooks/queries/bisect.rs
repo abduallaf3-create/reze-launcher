@@ -114,7 +114,7 @@ impl MutationCapability for BisectMutation {
                 BisectAction::Start { cluster_id } => {
                     let events = &state.services.events;
                     let progress_id = uuid::Uuid::new_v4();
-                    events.progress(progress_id, t("oneclient.bisect.starting"), 0, 0);
+                    events.progress(progress_id, t("reze.bisect.starting"), 0, 0);
                     let started =
                         reze_core::start_bisect(&state, cluster_id, |label, done, total| {
                             events.progress(progress_id, label, done, total)
@@ -123,12 +123,12 @@ impl MutationCapability for BisectMutation {
                     match &started {
                         Ok(_) => events.finish_progress(
                             progress_id,
-                            t("oneclient.bisect.started.title"),
-                            t("oneclient.bisect.started.body"),
+                            t("reze.bisect.started.title"),
+                            t("reze.bisect.started.body"),
                         ),
                         Err(err) => events.fail_progress(
                             progress_id,
-                            t("oneclient.bisect.start_failed"),
+                            t("reze.bisect.start_failed"),
                             err.to_string(),
                         ),
                     }
@@ -191,7 +191,7 @@ impl MutationCapability for BisectMutation {
                 BisectAction::FindHidden { cluster_id } => {
                     let events = &state.services.events;
                     let progress_id = uuid::Uuid::new_v4();
-                    events.progress(progress_id, t("oneclient.bisect.hidden.progress"), 0, 0);
+                    events.progress(progress_id, t("reze.bisect.hidden.progress"), 0, 0);
                     let found = reze_core::find_hidden_dependencies(
                         &state,
                         cluster_id,
@@ -201,12 +201,12 @@ impl MutationCapability for BisectMutation {
                     match &found {
                         Ok(_) => events.finish_progress(
                             progress_id,
-                            t("oneclient.bisect.hidden.done"),
+                            t("reze.bisect.hidden.done"),
                             String::new(),
                         ),
                         Err(err) => events.fail_progress(
                             progress_id,
-                            t("oneclient.bisect.hidden.failed"),
+                            t("reze.bisect.hidden.failed"),
                             err.to_string(),
                         ),
                     }
@@ -234,7 +234,7 @@ impl MutationCapability for BisectMutation {
             state
                 .services
                 .events
-                .notify(t("oneclient.bisect.title"))
+                .notify(t("reze.bisect.title"))
                 .body(err)
                 .error()
                 .send();

@@ -40,7 +40,7 @@ impl Component for SettingsChangelog {
             return settings_page()
                 .child(
                     label()
-                        .text(t("oneclient.settings.changelog.loading"))
+                        .text(t("reze.settings.changelog.loading"))
                         .font_size(text_size(14.))
                         .color(colors::fg_secondary()),
                 )
@@ -51,7 +51,7 @@ impl Component for SettingsChangelog {
             return settings_page()
                 .child(
                     label()
-                        .text(tf("oneclient.settings.changelog.load_failed", &[&error]))
+                        .text(tf("reze.settings.changelog.load_failed", &[&error]))
                         .font_size(text_size(14.))
                         .color(colors::fg_secondary()),
                 )
@@ -108,7 +108,7 @@ impl Component for ReleaseCard {
         let chevron_deg = swing.get().value();
 
         let title = if self.current {
-            tf("oneclient.settings.changelog.current", &[&self.version])
+            tf("reze.settings.changelog.current", &[&self.version])
         } else {
             self.version.clone()
         };
@@ -147,7 +147,7 @@ impl Component for ReleaseCard {
             .maybe_child(is_open.then(|| {
                 if self.body.trim().is_empty() {
                     label()
-                        .text(t("oneclient.settings.changelog.empty"))
+                        .text(t("reze.settings.changelog.empty"))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary())
                         .into_element()
@@ -178,8 +178,8 @@ inventory::submit! {
     SearchItem {
         id: "nav.changelog",
         icon: IconType::RefreshCcw02,
-        title: "oneclient.layout.settings.tab.changelog",
-        description: "oneclient.layout.search.nav.changelog.description",
+        title: "reze.layout.settings.tab.changelog",
+        description: "reze.layout.search.nav.changelog.description",
         keywords: &["changelog", "release notes", "updates"],
         route: Route::SettingsChangelog {},
     }

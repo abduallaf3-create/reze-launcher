@@ -455,17 +455,17 @@ pub mod tray {
 
     pub fn build() -> TrayIcon {
         let live_on_linux = cfg!(target_os = "linux");
-        let stop = MenuItem::with_id(STOP_ID, t("oneclient.tray.stop_game"), live_on_linux, None);
-        let logs = MenuItem::with_id(LOGS_ID, t("oneclient.tray.show_logs"), live_on_linux, None);
+        let stop = MenuItem::with_id(STOP_ID, t("reze.tray.stop_game"), live_on_linux, None);
+        let logs = MenuItem::with_id(LOGS_ID, t("reze.tray.show_logs"), live_on_linux, None);
 
         let menu = Menu::with_items(&[
-            &MenuItem::with_id(OPEN_ID, t("oneclient.tray.open"), true, None),
-            &MenuItem::with_id(PLAY_ID, t("oneclient.tray.play_last"), true, None),
+            &MenuItem::with_id(OPEN_ID, t("reze.tray.open"), true, None),
+            &MenuItem::with_id(PLAY_ID, t("reze.tray.play_last"), true, None),
             &PredefinedMenuItem::separator(),
             &stop,
             &logs,
             &PredefinedMenuItem::separator(),
-            &MenuItem::with_id(QUIT_ID, t("oneclient.tray.quit"), true, None),
+            &MenuItem::with_id(QUIT_ID, t("reze.tray.quit"), true, None),
         ])
         .expect("failed to build the tray menu");
 
@@ -533,13 +533,13 @@ pub mod tray {
             ],
         );
         let help_menu = Submenu::with_items(
-            t("oneclient.tray.menu_bar.help"),
+            t("reze.tray.menu_bar.help"),
             true,
             &[
-                &MenuItem::with_id(HELP_ID, t("oneclient.tray.menu_bar.get_help"), true, None),
+                &MenuItem::with_id(HELP_ID, t("reze.tray.menu_bar.get_help"), true, None),
                 &MenuItem::with_id(
                     REPORT_ID,
-                    t("oneclient.tray.menu_bar.report_issue"),
+                    t("reze.tray.menu_bar.report_issue"),
                     true,
                     None,
                 ),
@@ -839,7 +839,7 @@ mod tests {
     #[test]
     fn only_well_formed_links_with_an_allowed_scheme_open() {
         for url in [
-            "https://polyfrost.org",
+            "https://example.com",
             "HTTP://localhost:8000/icon.png",
             "mailto:someone@example.com",
         ] {
@@ -850,8 +850,8 @@ mod tests {
             "javascript:alert(1)",
             r"C:\Windows\System32",
             "https:",
-            " https://polyfrost.org",
-            "https://polyfrost.org\n--flag",
+            " https://example.com",
+            "https://example.com\n--flag",
             "http://example.com\u{0}",
         ] {
             assert!(!has_allowed_scheme(url), "{url:?}");

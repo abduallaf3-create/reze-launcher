@@ -42,17 +42,17 @@ pub enum ClusterViewShellTab {
 impl ClusterViewShellTab {
     fn label(&self) -> &'static str {
         match self {
-            Self::Overview => t("oneclient.layout.cluster.tab.overview"),
-            Self::Logs => t("oneclient.layout.cluster.tab.logs"),
-            Self::GameLog => t("oneclient.layout.cluster.tab.live_log"),
-            Self::Screenshots => t("oneclient.layout.cluster.tab.screenshots"),
-            Self::Mods => t("oneclient.layout.cluster.tab.mods"),
-            Self::Shaders => t("oneclient.layout.cluster.tab.shaders"),
-            Self::Textures => t("oneclient.layout.cluster.tab.textures"),
-            Self::Worlds => t("oneclient.layout.cluster.tab.worlds"),
-            Self::DataPacks => t("oneclient.layout.cluster.tab.data_packs"),
-            Self::Litematica => t("oneclient.layout.cluster.tab.litematica"),
-            Self::Settings => t("oneclient.layout.cluster.tab.settings"),
+            Self::Overview => t("reze.layout.cluster.tab.overview"),
+            Self::Logs => t("reze.layout.cluster.tab.logs"),
+            Self::GameLog => t("reze.layout.cluster.tab.live_log"),
+            Self::Screenshots => t("reze.layout.cluster.tab.screenshots"),
+            Self::Mods => t("reze.layout.cluster.tab.mods"),
+            Self::Shaders => t("reze.layout.cluster.tab.shaders"),
+            Self::Textures => t("reze.layout.cluster.tab.textures"),
+            Self::Worlds => t("reze.layout.cluster.tab.worlds"),
+            Self::DataPacks => t("reze.layout.cluster.tab.data_packs"),
+            Self::Litematica => t("reze.layout.cluster.tab.litematica"),
+            Self::Settings => t("reze.layout.cluster.tab.settings"),
         }
     }
 
@@ -380,7 +380,7 @@ fn cluster_header(
                         .icon()
                         .width(Size::px(ACTION_HEIGHT))
                         .height(Size::px(ACTION_HEIGHT))
-                        .tooltip(t("oneclient.layout.cluster.share"))
+                        .tooltip(t("reze.layout.cluster.share"))
                         .on_press(move |_| sharing.set(true))
                         .child(Icon::new(IconType::Share01).size(ACTION_ICON_SIZE)),
                 )
@@ -391,7 +391,7 @@ fn cluster_header(
                             .icon()
                             .width(Size::px(ACTION_HEIGHT))
                             .height(Size::px(ACTION_HEIGHT))
-                            .tooltip(t("oneclient.layout.cluster.stop_game"))
+                            .tooltip(t("reze.layout.cluster.stop_game"))
                             .on_press(move |_| kill_dispatch.kill_cluster(cluster_id))
                             .child(Icon::new(IconType::Square).size(ACTION_ICON_SIZE)),
                     )

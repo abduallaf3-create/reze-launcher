@@ -105,12 +105,12 @@ impl Component for SettingsMinecraft {
 
         let page = settings_page()
             .child(section_header(t(
-                "oneclient.settings.minecraft.section.game",
+                "reze.settings.minecraft.section.game",
             )))
             .child(settings_row(
                 IconType::Maximize01,
-                t("oneclient.settings.minecraft.force_fullscreen.title"),
-                t("oneclient.settings.minecraft.force_fullscreen.description"),
+                t("reze.settings.minecraft.force_fullscreen.title"),
+                t("reze.settings.minecraft.force_fullscreen.description"),
                 resettable(
                     toggle(fullscreen),
                     fullscreen,
@@ -119,8 +119,8 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::LayoutTop,
-                t("oneclient.settings.minecraft.resolution.title"),
-                t("oneclient.settings.minecraft.resolution.description"),
+                t("reze.settings.minecraft.resolution.title"),
+                t("reze.settings.minecraft.resolution.description"),
                 resettable_all(
                     resolution_field(width, height),
                     vec![
@@ -143,12 +143,12 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::Database01,
-                t("oneclient.settings.minecraft.memory.title"),
-                t("oneclient.settings.minecraft.memory.description"),
+                t("reze.settings.minecraft.memory.title"),
+                t("reze.settings.minecraft.memory.description"),
                 resettable(
                     memory_field(
                         memory,
-                        t("oneclient.common.default"),
+                        t("reze.common.default"),
                         reze_common::default_mem_max(),
                     ),
                     memory,
@@ -157,8 +157,8 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::Terminal,
-                t("oneclient.settings.minecraft.jvm_args.title"),
-                t("oneclient.settings.minecraft.jvm_args.description"),
+                t("reze.settings.minecraft.jvm_args.title"),
+                t("reze.settings.minecraft.jvm_args.description"),
                 resettable(
                     TextInput::new(jvm_args)
                         .placeholder("-XX:+UseG1GC")
@@ -170,8 +170,8 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::Play,
-                t("oneclient.settings.minecraft.game_args.title"),
-                t("oneclient.settings.minecraft.game_args.description"),
+                t("reze.settings.minecraft.game_args.title"),
+                t("reze.settings.minecraft.game_args.description"),
                 resettable(
                     TextInput::new(game_args)
                         .placeholder("--tracy --tracyNoImages")
@@ -182,12 +182,12 @@ impl Component for SettingsMinecraft {
                 ),
             ))
             .child(section_header(t(
-                "oneclient.settings.minecraft.section.content",
+                "reze.settings.minecraft.section.content",
             )))
             .child(settings_row(
                 IconType::RefreshCw01,
-                t("oneclient.settings.minecraft.browser_updates.title"),
-                t("oneclient.settings.minecraft.browser_updates.description"),
+                t("reze.settings.minecraft.browser_updates.title"),
+                t("reze.settings.minecraft.browser_updates.description"),
                 resettable(
                     update_mode_field(update_mode),
                     update_mode,
@@ -195,12 +195,12 @@ impl Component for SettingsMinecraft {
                 ),
             ))
             .child(section_header(t(
-                "oneclient.settings.minecraft.section.process",
+                "reze.settings.minecraft.section.process",
             )))
             .child(settings_row(
                 IconType::FilePlus02,
-                t("oneclient.settings.minecraft.pre_launch.title"),
-                t("oneclient.settings.minecraft.pre_launch.description"),
+                t("reze.settings.minecraft.pre_launch.title"),
+                t("reze.settings.minecraft.pre_launch.description"),
                 resettable(
                     TextInput::new(pre_launch_command)
                         .placeholder("echo 'Game started'")
@@ -212,8 +212,8 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::ParagraphWrap,
-                t("oneclient.settings.minecraft.wrapper.title"),
-                t("oneclient.settings.minecraft.wrapper.description"),
+                t("reze.settings.minecraft.wrapper.title"),
+                t("reze.settings.minecraft.wrapper.description"),
                 resettable(
                     TextInput::new(wrapper_command)
                         .placeholder("gamescope")
@@ -225,8 +225,8 @@ impl Component for SettingsMinecraft {
             ))
             .child(settings_row(
                 IconType::FileX02,
-                t("oneclient.settings.minecraft.post_exit.title"),
-                t("oneclient.settings.minecraft.post_exit.description"),
+                t("reze.settings.minecraft.post_exit.title"),
+                t("reze.settings.minecraft.post_exit.description"),
                 resettable(
                     TextInput::new(post_exit_command)
                         .placeholder("echo 'Game exited'")
@@ -241,12 +241,12 @@ impl Component for SettingsMinecraft {
             page
         } else {
             page.child(section_header(t(
-                "oneclient.settings.minecraft.section.graphics",
+                "reze.settings.minecraft.section.graphics",
             )))
             .child(settings_row(
                 IconType::Rocket02,
-                t("oneclient.settings.minecraft.gpu.title"),
-                t("oneclient.settings.minecraft.gpu.description"),
+                t("reze.settings.minecraft.gpu.title"),
+                t("reze.settings.minecraft.gpu.description"),
                 resettable(gpu_field(gpu, &gpus.read()), gpu, None),
             ))
         };
@@ -269,7 +269,7 @@ fn gpu_field(
     mut selected: State<Option<String>>,
     gpus: &[reze_core::game::gpu::Gpu],
 ) -> impl IntoElement {
-    let system_default = t("oneclient.settings.minecraft.gpu.system_default");
+    let system_default = t("reze.settings.minecraft.gpu.system_default");
 
     let default = reze_core::game::gpu::DEFAULT;
 
@@ -390,8 +390,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.force_fullscreen",
         icon: IconType::Maximize01,
-        title: "oneclient.settings.minecraft.force_fullscreen.title",
-        description: "oneclient.settings.minecraft.force_fullscreen.description",
+        title: "reze.settings.minecraft.force_fullscreen.title",
+        description: "reze.settings.minecraft.force_fullscreen.description",
         keywords: &["fullscreen", "window"],
         route: Route::SettingsMinecraft {},
     }
@@ -401,8 +401,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.resolution",
         icon: IconType::LayoutTop,
-        title: "oneclient.settings.minecraft.resolution.title",
-        description: "oneclient.settings.minecraft.resolution.description",
+        title: "reze.settings.minecraft.resolution.title",
+        description: "reze.settings.minecraft.resolution.description",
         keywords: &["width", "height", "window size", "resolution"],
         route: Route::SettingsMinecraft {},
     }
@@ -412,8 +412,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.memory",
         icon: IconType::Database01,
-        title: "oneclient.settings.minecraft.memory.title",
-        description: "oneclient.layout.search.minecraft.memory.description",
+        title: "reze.settings.minecraft.memory.title",
+        description: "reze.layout.search.minecraft.memory.description",
         keywords: &["ram", "memory", "heap", "xmx"],
         route: Route::SettingsMinecraft {},
     }
@@ -423,8 +423,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.pre_launch",
         icon: IconType::FilePlus02,
-        title: "oneclient.settings.minecraft.pre_launch.title",
-        description: "oneclient.settings.minecraft.pre_launch.description",
+        title: "reze.settings.minecraft.pre_launch.title",
+        description: "reze.settings.minecraft.pre_launch.description",
         keywords: &["hook", "command", "pre launch", "prelaunch"],
         route: Route::SettingsMinecraft {},
     }
@@ -434,8 +434,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.wrapper",
         icon: IconType::ParagraphWrap,
-        title: "oneclient.settings.minecraft.wrapper.title",
-        description: "oneclient.settings.minecraft.wrapper.description",
+        title: "reze.settings.minecraft.wrapper.title",
+        description: "reze.settings.minecraft.wrapper.description",
         keywords: &["hook", "command", "wrapper", "gamescope"],
         route: Route::SettingsMinecraft {},
     }
@@ -445,8 +445,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.post_exit",
         icon: IconType::FileX02,
-        title: "oneclient.settings.minecraft.post_exit.title",
-        description: "oneclient.settings.minecraft.post_exit.description",
+        title: "reze.settings.minecraft.post_exit.title",
+        description: "reze.settings.minecraft.post_exit.description",
         keywords: &["hook", "command", "post exit", "postexit"],
         route: Route::SettingsMinecraft {},
     }
@@ -456,8 +456,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.jvm_args",
         icon: IconType::Terminal,
-        title: "oneclient.settings.minecraft.jvm_args.title",
-        description: "oneclient.settings.minecraft.jvm_args.description",
+        title: "reze.settings.minecraft.jvm_args.title",
+        description: "reze.settings.minecraft.jvm_args.description",
         keywords: &["jvm", "java", "arguments", "args", "flags", "gc"],
         route: Route::SettingsMinecraft {},
     }
@@ -467,8 +467,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.game_args",
         icon: IconType::Play,
-        title: "oneclient.settings.minecraft.game_args.title",
-        description: "oneclient.settings.minecraft.game_args.description",
+        title: "reze.settings.minecraft.game_args.title",
+        description: "reze.settings.minecraft.game_args.description",
         keywords: &["game", "arguments", "args", "launch options"],
         route: Route::SettingsMinecraft {},
     }
@@ -478,8 +478,8 @@ inventory::submit! {
     SearchItem {
         id: "minecraft.browser_updates",
         icon: IconType::RefreshCw01,
-        title: "oneclient.settings.minecraft.browser_updates.title",
-        description: "oneclient.settings.minecraft.browser_updates.description",
+        title: "reze.settings.minecraft.browser_updates.title",
+        description: "reze.settings.minecraft.browser_updates.description",
         keywords: &["update", "mods", "auto update", "content"],
         route: Route::SettingsMinecraft {},
     }

@@ -312,23 +312,23 @@ fn localize_legacy_macos_prompt(request: &mut PromptRequest) {
         .iter()
         .any(|c| c.id == LEGACY_MACOS_CHOICE_DOWNGRADE);
 
-    request.title = t("oneclient.java.legacy_macos.title").to_string();
+    request.title = t("reze.java.legacy_macos.title").to_string();
     request.body = if can_downgrade {
         tf(
-            "oneclient.java.legacy_macos.body_downgrade",
+            "reze.java.legacy_macos.body_downgrade",
             &[&(newest + 1), &newest],
         )
     } else {
-        tf("oneclient.java.legacy_macos.body", &[&(newest + 1)])
+        tf("reze.java.legacy_macos.body", &[&(newest + 1)])
     };
     for choice in &mut request.choices {
         if choice.id == LEGACY_MACOS_CHOICE_DOWNGRADE {
-            choice.label = tf("oneclient.java.legacy_macos.downgrade", &[&newest]);
+            choice.label = tf("reze.java.legacy_macos.downgrade", &[&newest]);
         } else if choice.id == LEGACY_MACOS_CHOICE_KEEP {
-            choice.label = t("oneclient.java.legacy_macos.keep").to_string();
+            choice.label = t("reze.java.legacy_macos.keep").to_string();
         }
     }
-    request.dismiss = Some(t("oneclient.common.cancel").to_string());
+    request.dismiss = Some(t("reze.common.cancel").to_string());
 }
 
 #[derive(Clone, Debug)]
@@ -496,16 +496,16 @@ impl GroupedTasks {
                 .find(|phase| *phase != "Downloading")
                 .unwrap_or("Downloading");
             return Some(if minecraft {
-                tf("oneclient.notifications.phase.minecraft", &[&phase])
+                tf("reze.notifications.phase.minecraft", &[&phase])
             } else {
-                tf("oneclient.notifications.phase.packages", &[&phase])
+                tf("reze.notifications.phase.packages", &[&phase])
             });
         }
         if let Some(stage) = self.children.values().find(|c| c.phase == importing) {
             return Some(stage.label.clone());
         }
         if self.children.values().any(|c| c.phase == exporting) {
-            return Some(t("oneclient.notifications.exporting_instance").to_string());
+            return Some(t("reze.notifications.exporting_instance").to_string());
         }
         None
     }
@@ -744,7 +744,7 @@ impl NotificationState {
                 let actions = message
                     .link
                     .map(|url| NotificationAction {
-                        label: t("oneclient.notifications.open_link").to_string(),
+                        label: t("reze.notifications.open_link").to_string(),
                         kind: NotificationActionKind::OpenUrl(url),
                     })
                     .into_iter()
@@ -1102,7 +1102,7 @@ impl NotificationState {
                 let entry_id = self.push_inbox(
                     inbox,
                     title.clone(),
-                    t("oneclient.notifications.preparing").to_string(),
+                    t("reze.notifications.preparing").to_string(),
                     Level::Info,
                     None,
                     true,
@@ -1210,7 +1210,7 @@ impl NotificationState {
                     if !had_progress {
                         self.forget_entry(inbox, entry_id);
                     } else if let Some(entry) = inbox.iter_mut().find(|e| e.id == entry_id) {
-                        entry.body = t("oneclient.notifications.complete").to_string();
+                        entry.body = t("reze.notifications.complete").to_string();
                         entry.progress = Some((1, 1));
                         entry.is_loading = false;
                         entry.read = false;
@@ -1297,7 +1297,7 @@ impl NotificationState {
         let tasks = group.task_list();
         let body = group
             .active_body()
-            .unwrap_or_else(|| t("oneclient.notifications.preparing").to_string());
+            .unwrap_or_else(|| t("reze.notifications.preparing").to_string());
         let title = group.title.clone();
 
         let completed: u64 = tasks.iter().map(|t| t.current.min(t.total)).sum();
@@ -1348,13 +1348,13 @@ mod message_link_tests {
         let mut state = NotificationState::default();
         let mut inbox = Vec::new();
 
-        state.dispatch(&mut inbox, message(Some("https://polyfrost.org")));
+        state.dispatch(&mut inbox, message(Some("https://example.com")));
 
         let kinds: Vec<_> = inbox[0].actions.iter().map(|a| a.kind.clone()).collect();
         assert_eq!(
             kinds,
             vec![NotificationActionKind::OpenUrl(
-                "https://polyfrost.org".into()
+                "https://example.com".into()
             )]
         );
     }

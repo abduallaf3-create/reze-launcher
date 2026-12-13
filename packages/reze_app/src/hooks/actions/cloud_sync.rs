@@ -258,18 +258,18 @@ impl Actions {
 
         let created = names(&report.created).await;
         if !created.is_empty() {
-            self.notify(t("oneclient.actions.cloud_sync.added.title"))
+            self.notify(t("reze.actions.cloud_sync.added.title"))
                 .body(tf(
-                    "oneclient.actions.cloud_sync.added.body",
+                    "reze.actions.cloud_sync.added.body",
                     &[&listed(created.into_iter())],
                 ))
                 .send();
         }
         let conflicts = names(&report.conflicts).await;
         if !conflicts.is_empty() {
-            self.notify(t("oneclient.actions.cloud_sync.conflict.title"))
+            self.notify(t("reze.actions.cloud_sync.conflict.title"))
                 .body(tf(
-                    "oneclient.actions.cloud_sync.conflict.body",
+                    "reze.actions.cloud_sync.conflict.body",
                     &[&listed(conflicts.into_iter())],
                 ))
                 .error()
@@ -277,9 +277,9 @@ impl Actions {
         }
         let removed = names(&report.removed).await;
         if !removed.is_empty() {
-            self.notify(t("oneclient.actions.cloud_sync.removed.title"))
+            self.notify(t("reze.actions.cloud_sync.removed.title"))
                 .body(tf(
-                    "oneclient.actions.cloud_sync.removed.body",
+                    "reze.actions.cloud_sync.removed.body",
                     &[&listed(removed.into_iter())],
                 ))
                 .send();
@@ -289,7 +289,7 @@ impl Actions {
         }
         if !report.failed.is_empty() {
             tracing::warn!(failed = ?report.failed, "some instances could not sync");
-            self.notify(t("oneclient.actions.cloud_sync.some_failed"))
+            self.notify(t("reze.actions.cloud_sync.some_failed"))
                 .body(
                     report
                         .failed
@@ -309,16 +309,16 @@ impl Actions {
             .get(new)
             .await
             .map(|cluster| cluster.name)
-            .unwrap_or_else(|_| t("oneclient.actions.cloud_sync.replaced.unknown_new").into());
+            .unwrap_or_else(|_| t("reze.actions.cloud_sync.replaced.unknown_new").into());
         let old_name = state
             .clusters
             .get(old)
             .await
             .map(|cluster| cluster.name)
-            .unwrap_or_else(|_| t("oneclient.actions.cloud_sync.replaced.unknown_old").into());
-        self.notify(t("oneclient.actions.cloud_sync.replaced.title"))
+            .unwrap_or_else(|_| t("reze.actions.cloud_sync.replaced.unknown_old").into());
+        self.notify(t("reze.actions.cloud_sync.replaced.title"))
             .body(tf(
-                "oneclient.actions.cloud_sync.replaced.body",
+                "reze.actions.cloud_sync.replaced.body",
                 &[&name, &old_name],
             ))
             .send();
@@ -383,7 +383,7 @@ impl Actions {
             .get(cluster_id)
             .await
             .map(|cluster| cluster.name)
-            .unwrap_or_else(|_| t("oneclient.actions.cloud_sync.this_instance").into());
+            .unwrap_or_else(|_| t("reze.actions.cloud_sync.this_instance").into());
         match outcome {
             Ok(SyncOutcome::Pulled { .. } | SyncOutcome::Copied { .. }) => {
                 crate::hooks::invalidate_cluster_queries().await;
@@ -398,20 +398,20 @@ impl Actions {
                     .await;
             }
             Ok(SyncOutcome::Conflict { .. }) => {
-                self.notify(t("oneclient.actions.cloud_sync.conflict.title"))
-                    .body(tf("oneclient.actions.cloud_sync.conflict.one", &[&name]))
+                self.notify(t("reze.actions.cloud_sync.conflict.title"))
+                    .body(tf("reze.actions.cloud_sync.conflict.one", &[&name]))
                     .error()
                     .send();
             }
             Ok(SyncOutcome::RemovedFromCloud) => {
-                self.notify(t("oneclient.actions.cloud_sync.removed.title"))
-                    .body(tf("oneclient.actions.cloud_sync.removed.body", &[&name]))
+                self.notify(t("reze.actions.cloud_sync.removed.title"))
+                    .body(tf("reze.actions.cloud_sync.removed.body", &[&name]))
                     .send();
             }
             Ok(SyncOutcome::Unchanged | SyncOutcome::Pushed { .. } | SyncOutcome::Deferred) => {}
             Err(err @ LauncherError::SharingError(SharingError::Incomplete(_))) => {
                 crate::hooks::invalidate_cluster_queries().await;
-                self.notify(tf("oneclient.actions.cloud_sync.incomplete", &[&name]))
+                self.notify(tf("reze.actions.cloud_sync.incomplete", &[&name]))
                     .body(err.to_string())
                     .error()
                     .send();
@@ -487,7 +487,7 @@ impl Actions {
                 }
             };
             if state.games.is_active(cluster_id) {
-                actions.report_cloud_failure(t("oneclient.actions.cloud_sync.close_game_first"));
+                actions.report_cloud_failure(t("reze.actions.cloud_sync.close_game_first"));
                 return;
             }
             actions
@@ -512,8 +512,8 @@ impl Actions {
             }
             if let Ok(SyncOutcome::Copied { .. }) = &outcome {
                 actions
-                    .notify(t("oneclient.actions.cloud_sync.kept_both.title"))
-                    .body(tf("oneclient.actions.cloud_sync.kept_both.body", &[&name]))
+                    .notify(t("reze.actions.cloud_sync.kept_both.title"))
+                    .body(tf("reze.actions.cloud_sync.kept_both.body", &[&name]))
                     .send();
             }
             actions.finish_cloud_sync(&state, cluster_id, outcome).await;
@@ -549,8 +549,8 @@ impl Actions {
         };
         let hold = engine.hold(cluster_id).await;
         if let Ok(SyncOutcome::Conflict { .. }) = &outcome {
-            self.notify(t("oneclient.actions.cloud_sync.launch_local.title"))
-                .body(t("oneclient.actions.cloud_sync.launch_local.body"))
+            self.notify(t("reze.actions.cloud_sync.launch_local.title"))
+                .body(t("reze.actions.cloud_sync.launch_local.body"))
                 .send();
             self.refresh_cloud_sync().await;
         } else {
@@ -560,7 +560,7 @@ impl Actions {
     }
 
     fn report_cloud_failure(&self, message: &str) {
-        self.notify(t("oneclient.actions.cloud_sync.failed"))
+        self.notify(t("reze.actions.cloud_sync.failed"))
             .body(message.to_string())
             .error()
             .send();
@@ -569,29 +569,29 @@ impl Actions {
 
 fn conflict_prompt(name: &str) -> Prompt<Resolution> {
     Prompt::new(
-        tf("oneclient.actions.cloud_sync.prompt.title", &[&name]),
-        t("oneclient.actions.cloud_sync.prompt.body"),
+        tf("reze.actions.cloud_sync.prompt.title", &[&name]),
+        t("reze.actions.cloud_sync.prompt.body"),
     )
     .option(
         Choice::primary(
             "cloud_sync.keep_local",
-            t("oneclient.actions.cloud_sync.prompt.keep_local"),
+            t("reze.actions.cloud_sync.prompt.keep_local"),
         ),
         Resolution::KeepLocal,
     )
     .option(
         Choice::new(
             "cloud_sync.keep_cloud",
-            t("oneclient.actions.cloud_sync.prompt.keep_cloud"),
+            t("reze.actions.cloud_sync.prompt.keep_cloud"),
         ),
         Resolution::KeepCloud,
     )
     .option(
         Choice::new(
             "cloud_sync.keep_both",
-            t("oneclient.actions.cloud_sync.prompt.keep_both"),
+            t("reze.actions.cloud_sync.prompt.keep_both"),
         ),
         Resolution::KeepBoth,
     )
-    .dismiss(t("oneclient.actions.cloud_sync.prompt.later"))
+    .dismiss(t("reze.actions.cloud_sync.prompt.later"))
 }

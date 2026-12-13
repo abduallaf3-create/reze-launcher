@@ -80,11 +80,11 @@ impl Component for SettingsAppearance {
                     .spacing(20.)
                     .padding(Gaps::new(0., 0., 12., 0.))
                     .child(section(
-                        t("oneclient.settings.appearance.mode"),
+                        t("reze.settings.appearance.mode"),
                         theme_mode_picker(&settings.theme, &dispatch),
                     ))
                     .child(section_with_action(
-                        t("oneclient.settings.appearance.style"),
+                        t("reze.settings.appearance.style"),
                         Some(theme_actions(&dispatch)),
                         style_picker(&settings.theme, dense, true),
                     )),
@@ -105,7 +105,7 @@ impl Component for SettingsAppearance {
             .child(
                 rect().padding(Gaps::new(8., 0., 0., 0.)).child(
                     label()
-                        .text(t("oneclient.settings.appearance.language_hint"))
+                        .text(t("reze.settings.appearance.language_hint"))
                         .font_size(text_size(12.))
                         .color(colors::fg_primary()),
                 ),
@@ -134,14 +134,14 @@ fn create_theme(dispatch: &Actions) {
     // The window task below has no component context to find the router in
     let router = RouterContext::get();
     spawn_in_window(async move {
-        match copy_family("dark", t("oneclient.settings.appearance.theme.new_name")).await {
+        match copy_family("dark", t("reze.settings.appearance.theme.new_name")).await {
             Ok(id) => {
                 select_family(&dispatch, &id);
                 let _ = router.push(Route::SettingsThemeEditor { id });
             }
             Err(err) => notify_failure(
                 &dispatch,
-                t("oneclient.settings.appearance.theme.create_failed"),
+                t("reze.settings.appearance.theme.create_failed"),
                 err,
             ),
         }
@@ -151,7 +151,7 @@ fn create_theme(dispatch: &Actions) {
 /// New theme and Import, side by side at the right of the Style header
 fn theme_actions(dispatch: &Actions) -> Element {
     let create = dispatch.clone();
-    let text = t("oneclient.settings.appearance.theme.new");
+    let text = t("reze.settings.appearance.theme.new");
     rect()
         .horizontal()
         .spacing(8.)
@@ -170,7 +170,7 @@ fn theme_actions(dispatch: &Actions) -> Element {
 
 fn import_button(dispatch: &Actions) -> Element {
     let dispatch = dispatch.clone();
-    let text = t("oneclient.settings.appearance.theme.import");
+    let text = t("reze.settings.appearance.theme.import");
     Button::new()
         .secondary()
         .small()
@@ -179,7 +179,7 @@ fn import_button(dispatch: &Actions) -> Element {
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
                 let Some(file) = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.appearance.theme.import_title"))
+                    .set_title(t("reze.settings.appearance.theme.import_title"))
                     .add_filter("JSON", &["json"])
                     .pick_file()
                     .await
@@ -190,7 +190,7 @@ fn import_button(dispatch: &Actions) -> Element {
                     Ok(id) => select_family(&dispatch, &id),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.import_failed"),
+                        t("reze.settings.appearance.theme.import_failed"),
                         err,
                     ),
                 }
@@ -216,7 +216,7 @@ impl Component for ThemeFileMenu {
         let mut anchor = use_state(|| (0., 0.));
         let mut menu_at = self.menu_at;
         let dispatch = use_dispatch();
-        let alt = tf("oneclient.settings.appearance.theme.actions", &[&self.name]);
+        let alt = tf("reze.settings.appearance.theme.actions", &[&self.name]);
 
         rect()
             .position(Position::new_absolute().top(8.).right(8.))
@@ -241,7 +241,7 @@ impl Component for ThemeFileMenu {
                     let id = self.id.clone();
                     menu = menu.action(
                         IconType::Pencil01,
-                        t("oneclient.settings.appearance.theme.edit"),
+                        t("reze.settings.appearance.theme.edit"),
                         move |()| open_editor(id.clone()),
                     );
                 }
@@ -258,7 +258,7 @@ fn theme_delete_action(menu: ContextMenu, id: &str, dispatch: &Actions) -> Conte
     let id = id.to_owned();
     let dispatch = dispatch.clone();
     menu.separator()
-        .danger_action(IconType::Trash01, t("oneclient.common.delete"), move |()| {
+        .danger_action(IconType::Trash01, t("reze.common.delete"), move |()| {
             let id = id.clone();
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
@@ -273,7 +273,7 @@ fn theme_delete_action(menu: ContextMenu, id: &str, dispatch: &Actions) -> Conte
                     }),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.delete_failed"),
+                        t("reze.settings.appearance.theme.delete_failed"),
                         err,
                     ),
                 }
@@ -310,7 +310,7 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
                 if let Err(err) = duplicate_theme(&id).await {
                     notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.duplicate_failed"),
+                        t("reze.settings.appearance.theme.duplicate_failed"),
                         err,
                     );
                 }
@@ -325,7 +325,7 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
                 let Some(file) = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.appearance.theme.export_title"))
+                    .set_title(t("reze.settings.appearance.theme.export_title"))
                     .set_file_name(format!("{id}.json"))
                     .add_filter("JSON", &["json"])
                     .save_file()
@@ -335,13 +335,13 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
                 };
                 match export_theme(&id, file.path()).await {
                     Ok(()) => dispatch
-                        .notify(t("oneclient.settings.appearance.theme.exported"))
+                        .notify(t("reze.settings.appearance.theme.exported"))
                         .info()
                         .toast_only()
                         .send(),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.export_failed"),
+                        t("reze.settings.appearance.theme.export_failed"),
                         err,
                     ),
                 }
@@ -351,12 +351,12 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
 
     menu.action(
         IconType::Copy01,
-        t("oneclient.settings.appearance.theme.duplicate"),
+        t("reze.settings.appearance.theme.duplicate"),
         duplicate,
     )
     .action(
         IconType::Download01,
-        t("oneclient.settings.appearance.theme.export"),
+        t("reze.settings.appearance.theme.export"),
         export,
     )
 }
@@ -380,8 +380,8 @@ fn accent_color_row(accent: State<Option<String>>, default: Option<String>) -> i
 
     settings_row(
         IconType::PaintPour,
-        t("oneclient.settings.appearance.accent_color.title"),
-        t("oneclient.settings.appearance.accent_color.description"),
+        t("reze.settings.appearance.accent_color.title"),
+        t("reze.settings.appearance.accent_color.description"),
         resettable(
             ColorPicker::new(shown, move |picked: Color| {
                 let mut accent = accent;
@@ -397,8 +397,8 @@ fn accent_color_row(accent: State<Option<String>>, default: Option<String>) -> i
 fn dynamic_background_row(enabled: State<bool>, default: bool) -> impl IntoElement {
     settings_row(
         IconType::Eye,
-        t("oneclient.settings.appearance.parallax_background.title"),
-        t("oneclient.settings.appearance.parallax_background.description"),
+        t("reze.settings.appearance.parallax_background.title"),
+        t("reze.settings.appearance.parallax_background.description"),
         resettable(toggle(enabled), enabled, default),
     )
 }
@@ -406,8 +406,8 @@ fn dynamic_background_row(enabled: State<bool>, default: bool) -> impl IntoEleme
 fn animations_row(animations_on: State<bool>, default: bool) -> impl IntoElement {
     settings_row(
         IconType::Play,
-        t("oneclient.settings.appearance.animations.title"),
-        t("oneclient.settings.appearance.animations.description"),
+        t("reze.settings.appearance.animations.title"),
+        t("reze.settings.appearance.animations.description"),
         resettable(toggle(animations_on), animations_on, default),
     )
 }
@@ -416,8 +416,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.accent_color",
         icon: IconType::PaintPour,
-        title: "oneclient.settings.appearance.accent_color.title",
-        description: "oneclient.layout.search.appearance.accent_color.description",
+        title: "reze.settings.appearance.accent_color.title",
+        description: "reze.layout.search.appearance.accent_color.description",
         keywords: &["theme", "accent", "color", "brand"],
         route: Route::SettingsAppearance {},
     }
@@ -427,8 +427,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.parallax_background",
         icon: IconType::Eye,
-        title: "oneclient.settings.appearance.parallax_background.title",
-        description: "oneclient.layout.search.appearance.parallax_background.description",
+        title: "reze.settings.appearance.parallax_background.title",
+        description: "reze.layout.search.appearance.parallax_background.description",
         keywords: &["background", "parallax", "motion"],
         route: Route::SettingsAppearance {},
     }
@@ -438,8 +438,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.animations",
         icon: IconType::Play,
-        title: "oneclient.settings.appearance.animations.title",
-        description: "oneclient.layout.search.appearance.animations.description",
+        title: "reze.settings.appearance.animations.title",
+        description: "reze.layout.search.appearance.animations.description",
         keywords: &["reduce motion", "animations", "effects"],
         route: Route::SettingsAppearance {},
     }
@@ -449,8 +449,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.theme",
         icon: IconType::Colors,
-        title: "oneclient.onboarding.summary.accessibility.theme",
-        description: "oneclient.layout.search.appearance.theme.description",
+        title: "reze.onboarding.summary.accessibility.theme",
+        description: "reze.layout.search.appearance.theme.description",
         keywords: &["theme", "dark", "light", "mode", "colors", "custom", "import"],
         route: Route::SettingsAppearance {},
     }

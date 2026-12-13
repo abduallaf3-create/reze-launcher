@@ -7,7 +7,6 @@ resolver = "3"
 [workspace.package]
 authors = [
   "abduallaf3-create",
-  "Polyfrost (original OneClient authors)",
 ]
 documentation = "https://github.com/abduallaf3-create/reze-launcher"
 edition = "2024"

@@ -20,13 +20,6 @@ pub fn bind_revision(revision: State<u32>) {
 }
 
 pub fn install(table: Option<HashMap<String, String>>) {
-    // Hosted translations still carry the original product name
-    let table = table.map(|table| {
-        table
-            .into_iter()
-            .map(|(k, v)| (k, v.replace("OneClient", "Reze")))
-            .collect::<HashMap<_, _>>()
-    });
     let table = table.map(|table| &*Box::leak(Box::new(table)));
     *ACTIVE.write().unwrap_or_else(|e| e.into_inner()) = table;
 }
@@ -168,11 +161,11 @@ mod tests {
             &pattern,
             &mut used,
         );
-        used.retain(|key| key.starts_with("oneclient."));
+        used.retain(|key| key.starts_with("reze."));
         let defined: BTreeSet<String> = EN_US.keys().cloned().collect();
 
         // Keys kept in variables (e.g. `let title = "..."; t(title)`) still count as used
-        let literal = regex::Regex::new(r#""(oneclient\.[A-Za-z0-9_.]+)""#).unwrap();
+        let literal = regex::Regex::new(r#""(reze\.[A-Za-z0-9_.]+)""#).unwrap();
         let mut referenced = used.clone();
         collect_keys(
             &Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),

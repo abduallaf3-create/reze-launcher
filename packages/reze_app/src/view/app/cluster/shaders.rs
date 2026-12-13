@@ -51,8 +51,8 @@ impl Component for ClusterShaders {
             .child(PacksFolderWatch::new(&cluster, ContentType::Shader))
             .child(
                 PackageManager::new(
-                    t("oneclient.cluster.shaders.title"),
-                    t("oneclient.cluster.package_manager.noun.shader.other"),
+                    t("reze.cluster.shaders.title"),
+                    t("reze.cluster.package_manager.noun.shader.other"),
                     "shader",
                     ContentType::Shader,
                     self.cluster_id,

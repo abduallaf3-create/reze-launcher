@@ -162,7 +162,7 @@ fn header(
             Button::new()
                 .ghost()
                 .icon()
-                .alt(t("oneclient.common.close"))
+                .alt(t("reze.common.close"))
                 .on_press(move |_| on_close.call(()))
                 .child(Icon::new(IconType::XClose).size(16.)),
         )

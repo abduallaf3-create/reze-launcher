@@ -8,7 +8,7 @@ fn main() {
         res.set("CompanyName", "Reze");
         res.set("ProductName", "Reze");
         res.set("FileDescription", "Reze");
-        res.set("LegalCopyright", "© 2026 Reze contributors. Based on OneClient by Polyfrost (GPL-3.0).");
+        res.set("LegalCopyright", "© 2026 Reze contributors. Free software under GPL-3.0; see ATTRIBUTION.md for all authors.");
         res.set("OriginalFilename", "reze_app.exe");
         res.set("InternalName", "reze_app");
         res.set("FileVersion", version);

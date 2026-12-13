@@ -15,7 +15,6 @@ const PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 pub struct ServiceStatus {
     pub online: bool,
     pub mc_auth_up: bool,
-    pub polyfrost_up: bool,
 }
 
 impl Default for ServiceStatus {
@@ -23,7 +22,6 @@ impl Default for ServiceStatus {
         Self {
             online: true,
             mc_auth_up: true,
-            polyfrost_up: true,
         }
     }
 }
@@ -127,7 +125,5 @@ pub async fn check_service_status(requester: &RequestClient) -> ServiceStatus {
     ServiceStatus {
         online: connectivity_up || mc_auth_up,
         mc_auth_up,
-        // Reze depends on no service of its own; kept so the status bar logic stays simple
-        polyfrost_up: true,
     }
 }

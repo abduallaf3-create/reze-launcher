@@ -15,19 +15,19 @@ use crate::i18n::t;
 pub fn version_kinds() -> [(&'static str, GameVersionKind); 4] {
     [
         (
-            t("oneclient.clusters.instance.model.kind.releases"),
+            t("reze.clusters.instance.model.kind.releases"),
             GameVersionKind::Release,
         ),
         (
-            t("oneclient.clusters.instance.model.kind.snapshots"),
+            t("reze.clusters.instance.model.kind.snapshots"),
             GameVersionKind::Snapshot,
         ),
         (
-            t("oneclient.clusters.instance.model.kind.beta"),
+            t("reze.clusters.instance.model.kind.beta"),
             GameVersionKind::Beta,
         ),
         (
-            t("oneclient.clusters.instance.model.kind.alpha"),
+            t("reze.clusters.instance.model.kind.alpha"),
             GameVersionKind::Alpha,
         ),
     ]
@@ -141,10 +141,10 @@ impl LoaderChoice {
 
     pub fn blurb(self) -> &'static str {
         match self {
-            Self::Fabric => t("oneclient.clusters.instance.model.loader.fabric"),
-            Self::Forge => t("oneclient.clusters.instance.model.loader.forge"),
-            Self::NeoForge => t("oneclient.clusters.instance.model.loader.neoforge"),
-            Self::Vanilla => t("oneclient.clusters.instance.model.loader.vanilla"),
+            Self::Fabric => t("reze.clusters.instance.model.loader.fabric"),
+            Self::Forge => t("reze.clusters.instance.model.loader.forge"),
+            Self::NeoForge => t("reze.clusters.instance.model.loader.neoforge"),
+            Self::Vanilla => t("reze.clusters.instance.model.loader.vanilla"),
         }
     }
 
@@ -194,16 +194,16 @@ pub enum Step {
 impl Step {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Type => t("oneclient.clusters.instance.model.step.type"),
-            Self::Folder => t("oneclient.clusters.instance.model.step.folder"),
-            Self::Loader => t("oneclient.clusters.instance.model.step.loader"),
-            Self::Version => t("oneclient.clusters.instance.model.step.version"),
-            Self::Bundles => t("oneclient.clusters.instance.model.step.bundles"),
-            Self::Customize => t("oneclient.clusters.instance.model.step.customize"),
-            Self::Modpack => t("oneclient.clusters.instance.model.step.source"),
-            Self::ImportSource => t("oneclient.clusters.instance.model.step.source"),
-            Self::ImportMode => t("oneclient.clusters.instance.model.step.import_mode"),
-            Self::Import => t("oneclient.clusters.instance.model.step.import"),
+            Self::Type => t("reze.clusters.instance.model.step.type"),
+            Self::Folder => t("reze.clusters.instance.model.step.folder"),
+            Self::Loader => t("reze.clusters.instance.model.step.loader"),
+            Self::Version => t("reze.clusters.instance.model.step.version"),
+            Self::Bundles => t("reze.clusters.instance.model.step.bundles"),
+            Self::Customize => t("reze.clusters.instance.model.step.customize"),
+            Self::Modpack => t("reze.clusters.instance.model.step.source"),
+            Self::ImportSource => t("reze.clusters.instance.model.step.source"),
+            Self::ImportMode => t("reze.clusters.instance.model.step.import_mode"),
+            Self::Import => t("reze.clusters.instance.model.step.import"),
         }
     }
 }

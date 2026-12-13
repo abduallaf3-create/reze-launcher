@@ -58,12 +58,12 @@ impl SortMode {
 
     fn label(self) -> &'static str {
         match self {
-            SortMode::NameAsc => t("oneclient.cluster.package_manager.sort.name_asc"),
-            SortMode::NameDesc => t("oneclient.cluster.package_manager.sort.name_desc"),
-            SortMode::SizeAsc => t("oneclient.cluster.package_manager.sort.size_asc"),
-            SortMode::SizeDesc => t("oneclient.cluster.package_manager.sort.size_desc"),
-            SortMode::AddedDesc => t("oneclient.cluster.package_manager.sort.added_desc"),
-            SortMode::UpdatedDesc => t("oneclient.cluster.package_manager.sort.updated_desc"),
+            SortMode::NameAsc => t("reze.cluster.package_manager.sort.name_asc"),
+            SortMode::NameDesc => t("reze.cluster.package_manager.sort.name_desc"),
+            SortMode::SizeAsc => t("reze.cluster.package_manager.sort.size_asc"),
+            SortMode::SizeDesc => t("reze.cluster.package_manager.sort.size_desc"),
+            SortMode::AddedDesc => t("reze.cluster.package_manager.sort.added_desc"),
+            SortMode::UpdatedDesc => t("reze.cluster.package_manager.sort.updated_desc"),
         }
     }
 
@@ -116,9 +116,9 @@ impl EnabledFilter {
 
     fn label(self) -> &'static str {
         match self {
-            EnabledFilter::All => t("oneclient.cluster.package_manager.filter.show.all"),
-            EnabledFilter::Enabled => t("oneclient.cluster.package_manager.filter.show.enabled"),
-            EnabledFilter::Disabled => t("oneclient.cluster.package_manager.filter.show.disabled"),
+            EnabledFilter::All => t("reze.cluster.package_manager.filter.show.all"),
+            EnabledFilter::Enabled => t("reze.cluster.package_manager.filter.show.enabled"),
+            EnabledFilter::Disabled => t("reze.cluster.package_manager.filter.show.disabled"),
         }
     }
 
@@ -156,8 +156,8 @@ impl HiddenFilter {
 
     fn label(self) -> &'static str {
         match self {
-            HiddenFilter::Hide => t("oneclient.cluster.package_manager.filter.hidden.hide"),
-            HiddenFilter::Show => t("oneclient.cluster.package_manager.filter.hidden.show"),
+            HiddenFilter::Hide => t("reze.cluster.package_manager.filter.hidden.hide"),
+            HiddenFilter::Show => t("reze.cluster.package_manager.filter.hidden.show"),
         }
     }
 
@@ -194,12 +194,12 @@ impl Bulk {
         if self.all_selected() {
             (
                 IconType::XClose,
-                t("oneclient.cluster.package_manager.select.unselect_all"),
+                t("reze.cluster.package_manager.select.unselect_all"),
             )
         } else {
             (
                 IconType::Check,
-                t("oneclient.cluster.package_manager.select.select_all"),
+                t("reze.cluster.package_manager.select.select_all"),
             )
         }
     }
@@ -223,7 +223,7 @@ impl Bulk {
         vec![
             label()
                 .text(tf(
-                    "oneclient.cluster.package_manager.select.count",
+                    "reze.cluster.package_manager.select.count",
                     &[&self.count],
                 ))
                 .font_size(text_size(12.))
@@ -235,14 +235,14 @@ impl Bulk {
                 .into_element(),
             button(
                 IconType::CheckCircle,
-                t("oneclient.cluster.package_manager.select.enable").to_string(),
+                t("reze.cluster.package_manager.select.enable").to_string(),
             )
             .enabled(self.count > 0)
             .on_press(move |_| enable.call(true))
             .into_element(),
             button(
                 IconType::Minus,
-                t("oneclient.cluster.package_manager.select.disable").to_string(),
+                t("reze.cluster.package_manager.select.disable").to_string(),
             )
             .enabled(self.count > 0)
             .on_press(move |_| disable.call(false))
@@ -250,7 +250,7 @@ impl Bulk {
             button(
                 IconType::Trash01,
                 tf(
-                    "oneclient.cluster.package_manager.select.delete",
+                    "reze.cluster.package_manager.select.delete",
                     &[&self.deletable],
                 ),
             )
@@ -262,7 +262,7 @@ impl Bulk {
                 .ghost()
                 .icon()
                 .height(Size::px(34.))
-                .tooltip(t("oneclient.cluster.package_manager.select.exit"))
+                .tooltip(t("reze.cluster.package_manager.select.exit"))
                 .on_press(move |_| selection.exit())
                 .child(Icon::new(IconType::XClose).size(15.))
                 .into_element(),
@@ -281,18 +281,18 @@ impl Bulk {
         let (icon, text) = if selection.is_selected(&key) {
             (
                 IconType::XClose,
-                t("oneclient.cluster.package_manager.select.unselect"),
+                t("reze.cluster.package_manager.select.unselect"),
             )
         } else {
             (
                 IconType::Check,
-                t("oneclient.cluster.package_manager.select.select"),
+                t("reze.cluster.package_manager.select.select"),
             )
         };
 
         let mut menu = ContextMenu::new(x, y)
             .title(tf(
-                "oneclient.cluster.package_manager.select.count",
+                "reze.cluster.package_manager.select.count",
                 &[&self.count],
             ))
             .action(icon, text, move |()| selection.toggle(key.clone()))
@@ -301,19 +301,19 @@ impl Bulk {
             menu = menu
                 .action(
                     IconType::CheckCircle,
-                    t("oneclient.cluster.package_manager.select.enable_selected"),
+                    t("reze.cluster.package_manager.select.enable_selected"),
                     move |()| enable.call(true),
                 )
                 .action(
                     IconType::Minus,
-                    t("oneclient.cluster.package_manager.select.disable_selected"),
+                    t("reze.cluster.package_manager.select.disable_selected"),
                     move |()| disable.call(false),
                 );
             if self.checkable > 0 {
                 menu = menu.action(
                     IconType::RefreshCw01,
                     tf(
-                        "oneclient.cluster.package_manager.select.check_updates_selected",
+                        "reze.cluster.package_manager.select.check_updates_selected",
                         &[&self.checkable],
                     ),
                     move |()| check_updates.call(()),
@@ -327,7 +327,7 @@ impl Bulk {
         if self.count > 0 && !self.all_selected() {
             menu = menu.action(
                 IconType::XClose,
-                t("oneclient.cluster.package_manager.select.clear"),
+                t("reze.cluster.package_manager.select.clear"),
                 move |()| selection.clear(),
             );
         }
@@ -338,7 +338,7 @@ impl Bulk {
         menu.separator().danger_action(
             IconType::Trash01,
             tf(
-                "oneclient.cluster.package_manager.select.delete_count",
+                "reze.cluster.package_manager.select.delete_count",
                 &[&self.deletable],
             ),
             move |()| delete.call(()),
@@ -436,7 +436,7 @@ pub(super) fn toolbar_bar(
         TextInput::new(search)
             .search()
             .clearable()
-            .placeholder(t("oneclient.cluster.package_manager.search"))
+            .placeholder(t("reze.cluster.package_manager.search"))
             .width(Size::px(180.))
             .leading(
                 Icon::new(IconType::SearchMd)
@@ -487,9 +487,9 @@ pub(super) fn toolbar_bar(
                 .size(15.),
             )
             .text(if local_tab {
-                t("oneclient.cluster.package_manager.add_from_file")
+                t("reze.cluster.package_manager.add_from_file")
             } else {
-                t("oneclient.cluster.package_manager.add_content")
+                t("reze.cluster.package_manager.add_content")
             })
             .into_element(),
     );
@@ -568,18 +568,18 @@ pub(crate) fn copy_list_button(
             if let Err(err) = Clipboard::set(text()) {
                 tracing::warn!("clipboard copy failed: {err:?}");
                 dispatch
-                    .notify(t("oneclient.cluster.package_manager.copy.failed.title"))
+                    .notify(t("reze.cluster.package_manager.copy.failed.title"))
                     .body(tf(
-                        "oneclient.cluster.package_manager.copy.failed.body",
+                        "reze.cluster.package_manager.copy.failed.body",
                         &[&noun_plural],
                     ))
                     .error()
                     .send();
             } else {
                 dispatch
-                    .notify(t("oneclient.cluster.package_manager.copy.done.title"))
+                    .notify(t("reze.cluster.package_manager.copy.done.title"))
                     .body(tf(
-                        "oneclient.cluster.package_manager.copy.done.body",
+                        "reze.cluster.package_manager.copy.done.body",
                         &[&count, &noun],
                     ))
                     .info()
@@ -659,15 +659,15 @@ impl Component for CategoryChip {
 pub(super) fn running_notice(noun_plural: &'static str, content_type: ContentType) -> String {
     match content_type {
         ContentType::ResourcePack => tf(
-            "oneclient.cluster.package_manager.notice.running.resource_pack",
+            "reze.cluster.package_manager.notice.running.resource_pack",
             &[&noun_plural],
         ),
         ContentType::Shader => tf(
-            "oneclient.cluster.package_manager.notice.running.shader",
+            "reze.cluster.package_manager.notice.running.shader",
             &[&noun_plural],
         ),
         _ => tf(
-            "oneclient.cluster.package_manager.notice.running",
+            "reze.cluster.package_manager.notice.running",
             &[&noun_plural],
         ),
     }
@@ -675,21 +675,21 @@ pub(super) fn running_notice(noun_plural: &'static str, content_type: ContentTyp
 
 pub(super) fn bisect_notice(noun_plural: &'static str) -> String {
     tf(
-        "oneclient.cluster.package_manager.notice.bisect",
+        "reze.cluster.package_manager.notice.bisect",
         &[&noun_plural],
     )
 }
 
 pub(super) fn global_notice(noun_plural: &'static str) -> String {
     tf(
-        "oneclient.cluster.package_manager.notice.global",
+        "reze.cluster.package_manager.notice.global",
         &[&noun_plural],
     )
 }
 
 pub(super) fn instance_only_notice(noun_plural: &'static str) -> String {
     tf(
-        "oneclient.cluster.package_manager.notice.instance_only",
+        "reze.cluster.package_manager.notice.instance_only",
         &[&noun_plural],
     )
 }
@@ -697,11 +697,11 @@ pub(super) fn instance_only_notice(noun_plural: &'static str) -> String {
 pub(super) fn essential_notice(names: &[&'static str]) -> String {
     match names {
         [only] => tf(
-            "oneclient.cluster.package_manager.notice.essential.one",
+            "reze.cluster.package_manager.notice.essential.one",
             &[only],
         ),
         _ => tf(
-            "oneclient.cluster.package_manager.notice.essential.other",
+            "reze.cluster.package_manager.notice.essential.other",
             &[&names.join(", ")],
         ),
     }
@@ -748,7 +748,7 @@ fn filter_button(
 
     FilterMenu::new(active)
         .section(
-            t("oneclient.cluster.package_manager.filter.sort.title"),
+            t("reze.cluster.package_manager.filter.sort.title"),
             SortMode::ALL.map(|mode| {
                 FilterOption::new(mode.label(), mode == current_sort, move |()| {
                     sort.set(Some(mode.key().to_string()));
@@ -756,7 +756,7 @@ fn filter_button(
             }),
         )
         .section(
-            t("oneclient.cluster.package_manager.filter.show.title"),
+            t("reze.cluster.package_manager.filter.show.title"),
             EnabledFilter::ALL.map(|filter| {
                 FilterOption::new(filter.label(), filter == show, move |()| {
                     filters
@@ -766,7 +766,7 @@ fn filter_button(
             }),
         )
         .section(
-            t("oneclient.cluster.package_manager.filter.hidden.title"),
+            t("reze.cluster.package_manager.filter.hidden.title"),
             HiddenFilter::ALL.map(|filter| {
                 FilterOption::new(filter.label(), filter == hidden, move |()| {
                     filters
@@ -780,7 +780,7 @@ fn filter_button(
 fn import_from_file(cluster_id: i64, content_type: ContentType, dispatch: Actions) {
     spawn(async move {
         if let Some(handles) = rfd::AsyncFileDialog::new()
-            .set_title(t("oneclient.cluster.package_manager.import.picker_title"))
+            .set_title(t("reze.cluster.package_manager.import.picker_title"))
             .pick_files()
             .await
         {
@@ -804,7 +804,7 @@ fn add_from_file_button(
         .primary()
         .on_press(move |_| import_from_file(cluster_id, content_type, dispatch.clone()))
         .child(Icon::new(IconType::FilePlus02).size(14.))
-        .text(t("oneclient.cluster.package_manager.add_from_file"))
+        .text(t("reze.cluster.package_manager.add_from_file"))
 }
 
 fn open_browser(cluster_id: i64, package_type: &'static str) {
@@ -820,7 +820,7 @@ fn browse_button(cluster_id: i64, package_type: &'static str) -> impl IntoElemen
         .primary()
         .on_press(move |_| open_browser(cluster_id, package_type))
         .child(Icon::new(IconType::SearchMd).size(14.))
-        .text(t("oneclient.cluster.package_manager.browse_content"))
+        .text(t("reze.cluster.package_manager.browse_content"))
 }
 
 #[derive(Clone, PartialEq)]
@@ -1093,7 +1093,7 @@ impl Component for ContentBox {
                     row,
                     move |_| {
                         SectionHeader {
-                            label: t("oneclient.cluster.package_manager.advanced"),
+                            label: t("reze.cluster.package_manager.advanced"),
                             count: advanced_count,
                             section,
                         }
@@ -1165,7 +1165,7 @@ impl Component for ContentBox {
                                         .child(
                                             label()
                                                 .text(tf(
-                                                    "oneclient.cluster.package_manager.copies.title",
+                                                    "reze.cluster.package_manager.copies.title",
                                                     &[&(item.copies.len() + 1), &item.name],
                                                 ))
                                                 .width(Size::flex(1.0))
@@ -1177,14 +1177,14 @@ impl Component for ContentBox {
                                             Button::new()
                                                 .ghost()
                                                 .icon()
-                                                .tooltip(t("oneclient.common.close"))
+                                                .tooltip(t("reze.common.close"))
                                                 .on_press(move |_| copies_of.set(None))
                                                 .child(Icon::new(IconType::X).size(18.)),
                                         ),
                                 )
                                 .child(
                                     label()
-                                        .text(t("oneclient.cluster.package_manager.copies.body"))
+                                        .text(t("reze.cluster.package_manager.copies.body"))
                                         .font_size(text_size(12.))
                                         .color(colors::fg_secondary()),
                                 )
@@ -1319,11 +1319,11 @@ pub(crate) fn empty_hint(text: impl Into<String>) -> impl IntoElement {
 fn empty_state(noun_plural: &'static str) -> impl IntoElement {
     empty_shell(IconType::DotsGrid)
         .child(empty_title(tf(
-            "oneclient.cluster.package_manager.empty.title",
+            "reze.cluster.package_manager.empty.title",
             &[&noun_plural],
         )))
         .child(empty_hint(t(
-            "oneclient.cluster.package_manager.empty.hint",
+            "reze.cluster.package_manager.empty.hint",
         )))
         .into_element()
 }
@@ -1333,17 +1333,17 @@ fn search_empty(noun_plural: &'static str, scope: Option<&str>) -> impl IntoElem
     let (title, hint) = match scope {
         Some(tab) => (
             tf(
-                "oneclient.cluster.package_manager.search_empty.scoped.title",
+                "reze.cluster.package_manager.search_empty.scoped.title",
                 &[&noun_plural, &tab],
             ),
-            t("oneclient.cluster.package_manager.search_empty.scoped.hint"),
+            t("reze.cluster.package_manager.search_empty.scoped.hint"),
         ),
         None => (
             tf(
-                "oneclient.cluster.package_manager.search_empty.title",
+                "reze.cluster.package_manager.search_empty.title",
                 &[&noun_plural],
             ),
-            t("oneclient.cluster.package_manager.search_empty.hint"),
+            t("reze.cluster.package_manager.search_empty.hint"),
         ),
     };
 
@@ -1356,10 +1356,10 @@ fn search_empty(noun_plural: &'static str, scope: Option<&str>) -> impl IntoElem
 fn browser_empty(cluster_id: i64, package_type: &'static str) -> impl IntoElement {
     empty_shell(IconType::SearchMd)
         .child(empty_title(t(
-            "oneclient.cluster.package_manager.browser_empty.title",
+            "reze.cluster.package_manager.browser_empty.title",
         )))
         .child(empty_hint(t(
-            "oneclient.cluster.package_manager.browser_empty.hint",
+            "reze.cluster.package_manager.browser_empty.hint",
         )))
         .child(rect().height(Size::px(6.)))
         .child(browse_button(cluster_id, package_type))
@@ -1376,12 +1376,12 @@ fn local_empty(
 
     empty_shell(IconType::FilePlus02)
         .child(empty_title(tf(
-            "oneclient.cluster.package_manager.local_empty.title",
+            "reze.cluster.package_manager.local_empty.title",
             &[&noun_plural],
         )))
         .maybe(!is_wayland, |e| {
             e.child(empty_hint(t(
-                "oneclient.cluster.package_manager.local_empty.hint",
+                "reze.cluster.package_manager.local_empty.hint",
             )))
         })
         .child(rect().height(Size::px(6.)))

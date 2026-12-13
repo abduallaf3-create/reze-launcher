@@ -56,7 +56,7 @@ impl Component for NotificationPanel {
         if visible.is_empty() {
             rows.push(
                 label()
-                    .text(t("oneclient.components.notifications.empty"))
+                    .text(t("reze.components.notifications.empty"))
                     .font_size(text_size(13.))
                     .color(colors::fg_secondary())
                     .into_element(),
@@ -84,7 +84,7 @@ impl Component for NotificationPanel {
             .spacing(8.)
             .child(
                 label()
-                    .text(t("oneclient.components.notifications.title"))
+                    .text(t("reze.components.notifications.title"))
                     .font_size(text_size(18.))
                     .font_weight(FontWeight::MEDIUM)
                     .a11y_role(AccessibilityRole::TitleBar),
@@ -204,9 +204,9 @@ fn tasks_section(entry: &InboxEntry, mut expanded: State<bool>) -> impl IntoElem
                 .child(
                     label()
                         .text(if is_expanded {
-                            t("oneclient.components.notifications.hide_tasks").to_string()
+                            t("reze.components.notifications.hide_tasks").to_string()
                         } else {
-                            tf("oneclient.components.notifications.show_tasks", &[&count])
+                            tf("reze.components.notifications.show_tasks", &[&count])
                         })
                         .font_size(text_size(11.))
                         .color(colors::fg_secondary()),
@@ -222,7 +222,7 @@ fn tasks_section(entry: &InboxEntry, mut expanded: State<bool>) -> impl IntoElem
             list = list.child(
                 label()
                     .text(tf(
-                        "oneclient.components.notifications.more",
+                        "reze.components.notifications.more",
                         &[&(count - TASK_LIMIT)],
                     ))
                     .font_size(text_size(10.))
@@ -413,7 +413,7 @@ fn row_extra(
                     .small()
                     .secondary()
                     .width(Size::flex(1.0))
-                    .text(t("oneclient.common.dismiss"))
+                    .text(t("reze.common.dismiss"))
                     .on_press(move |_| dismiss_dispatch.dismiss_notification(id)),
             );
 
@@ -444,7 +444,7 @@ fn transfer_footer(stats: TransferStats) -> Element {
     let speed = format!("{}/s", format_size(stats.speed_bps as u64));
     let eta = stats.eta_secs.map(|secs| {
         tf(
-            "oneclient.components.notifications.time_left",
+            "reze.components.notifications.time_left",
             &[&format_durations(secs as i64)],
         )
     });
@@ -517,7 +517,7 @@ impl Component for Footer {
                     } else {
                         colors::fg_primary()
                     }))
-                    .text(t("oneclient.components.notifications.clear_all")),
+                    .text(t("reze.components.notifications.clear_all")),
             )
     }
 }
