@@ -44,7 +44,7 @@ public final class RezeClient implements ClientModInitializer {
 		manager.load();
 
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
-		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.reze-client.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, category));
+		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.reze-client.menu", InputConstants.Type.KEYBOARD, net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("oneconfig") ? InputConstants.KEY_RCONTROL : InputConstants.KEY_RSHIFT, category));
 		zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.reze-client.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
 
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "hud"), RezeClient::renderHud);

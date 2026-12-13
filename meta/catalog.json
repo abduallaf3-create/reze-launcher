@@ -1,129 +1,157 @@
 {
-    "_comment": "Edit this file to change which Minecraft versions and mod bundles Reze offers, then run the 'Update Reze catalog' workflow. Mods are Modrinth project slugs; required dependencies (like Fabric API) are added automatically.",
-    "loader": "fabric",
-    "versions": [
-        {
-            "id": "1.21.1",
-            "name": "Tricky Trials",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        },
-        {
-            "id": "1.21.11",
-            "name": "Mounts of Mayhem",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        },
-        {
-            "id": "26.1.2",
-            "name": "Tiny Takeover",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        },
-        {
-            "id": "26.2",
-            "name": "Chaos Cubed",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        },
-        {
-            "id": "26.3",
-            "name": "Wilderness Bound",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        },
-        {
-            "id": "26.4",
-            "name": "Deep Freeze",
-            "tags": [
-                "PvP",
-                "Survival"
-            ]
-        }
-    ],
-    "majors": {
-        "21": {
-            "name": "Tricky Trials",
-            "description": "The 1.21 line: trial chambers, the breeze and the mace. A favourite for PvP and survival servers."
-        },
-        "26": {
-            "name": "Minecraft 26",
-            "description": "The yearly-numbered releases that began in 2026, with the newest features and fixes."
-        }
+  "_comment": "Edit this file to change which Minecraft versions and mod bundles Reze offers, then run the 'Update Reze catalog' workflow. Mods are Modrinth project slugs; required dependencies (like Fabric API) are added automatically.",
+  "loader": "fabric",
+  "versions": [
+    {
+      "id": "1.21.1",
+      "name": "Tricky Trials",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
     },
-    "bundles": [
+    {
+      "id": "1.21.11",
+      "name": "Mounts of Mayhem",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
+    },
+    {
+      "id": "26.1.2",
+      "name": "Tiny Takeover",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
+    },
+    {
+      "id": "26.2",
+      "name": "Chaos Cubed",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
+    },
+    {
+      "id": "26.3",
+      "name": "Wilderness Bound",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
+    },
+    {
+      "id": "26.4",
+      "name": "Deep Freeze",
+      "tags": [
+        "PvP",
+        "Survival"
+      ]
+    }
+  ],
+  "majors": {
+    "21": {
+      "name": "Tricky Trials",
+      "description": "The 1.21 line: trial chambers, the breeze and the mace. A favourite for PvP and survival servers."
+    },
+    "26": {
+      "name": "Minecraft 26",
+      "description": "The yearly-numbered releases that began in 2026, with the newest features and fixes."
+    }
+  },
+  "bundles": [
+    {
+      "id": "reze-client",
+      "category": "Reze Client",
+      "enabled": true,
+      "mods": [],
+      "hidden_mods": [
+        "fabric-api"
+      ],
+      "local": [
         {
-            "id": "reze-client",
-            "category": "Reze Client",
-            "enabled": true,
-            "mods": [],
-            "hidden_mods": [
-                "fabric-api"
-            ],
-            "local": [
-                {
-                    "versions": [
-                        "26.4"
-                    ],
-                    "path": "reze/mods/reze-client-{mc}.jar",
-                    "name": "Reze Client",
-                    "description": "Press Right Shift in game for HUD, PvP, camera and performance options."
-                }
-            ]
-        },
-        {
-            "id": "performance",
-            "category": "Performance",
-            "enabled": true,
-            "mods": [
-                "sodium",
-                "lithium",
-                "ferrite-core",
-                "entityculling",
-                "immediatelyfast"
-            ]
-        },
-        {
-            "id": "utility",
-            "category": "Utility",
-            "enabled": true,
-            "mods": [
-                "modmenu",
-                "appleskin",
-                "mouse-tweaks",
-                "betterf3"
-            ]
-        },
-        {
-            "id": "hud",
-            "category": "HUD",
-            "enabled": false,
-            "mods": [
-                "jade",
-                "xaeros-minimap",
-                "durability-viewer"
-            ]
-        },
-        {
-            "id": "visuals",
-            "category": "Visuals",
-            "enabled": false,
-            "mods": [
-                "iris",
-                "continuity",
-                "lambdynamiclights",
-                "sodium-extra"
-            ]
+          "versions": [
+            "26.4"
+          ],
+          "path": "reze/mods/reze-client-{mc}.jar",
+          "name": "Reze Client",
+          "description": "Press Right Shift in game for HUD, PvP, camera and performance options."
         }
-    ]
+      ]
+    },
+    {
+      "id": "performance",
+      "category": "Performance",
+      "enabled": true,
+      "mods": [
+        "sodium",
+        "lithium",
+        "ferrite-core",
+        "entityculling",
+        "immediatelyfast"
+      ]
+    },
+    {
+      "id": "utility",
+      "category": "Utility",
+      "enabled": true,
+      "mods": [
+        "modmenu",
+        "appleskin",
+        "mouse-tweaks",
+        "betterf3"
+      ]
+    },
+    {
+      "id": "hud",
+      "category": "HUD",
+      "enabled": false,
+      "mods": [
+        "jade",
+        "xaeros-minimap",
+        "durability-viewer"
+      ]
+    },
+    {
+      "id": "visuals",
+      "category": "Visuals",
+      "enabled": false,
+      "mods": [
+        "iris",
+        "continuity",
+        "lambdynamiclights",
+        "sodium-extra"
+      ]
+    },
+    {
+      "id": "polyfrost",
+      "category": "Polyfrost Mods",
+      "enabled": false,
+      "description": "Polyfrost's open-source mods from Modrinth, with permission. OneConfig opens with Right Shift; Reze Client moves to Right Ctrl when it is installed.",
+      "mods": [
+        "oneconfig",
+        "polysprint",
+        "chatting",
+        "vanillahud",
+        "polynametag",
+        "evergreenhud",
+        "crosshair",
+        "hitbox",
+        "damagetint",
+        "animations",
+        "overflowparticles",
+        "polyblur",
+        "polytime",
+        "polyweather",
+        "colorsaturation",
+        "behindyou",
+        "soundtweaks",
+        "crashpatch",
+        "redaction",
+        "chattweaks"
+      ]
+    }
+  ]
 }
