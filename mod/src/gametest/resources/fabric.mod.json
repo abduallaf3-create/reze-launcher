@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "reze-client-test",
+	"version": "1.0.0",
+	"name": "Reze Client screenshot test",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.reze.client.test.ScreenshotTest"]
+	}
+}

@@ -36,3 +36,14 @@ java {
 jar {
 	version = "${project.version}+${project.minecraft_version}"
 }
+
+// Headless in-game test with screenshots: ./gradlew runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "reze-client-test"
+		eula = true
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
