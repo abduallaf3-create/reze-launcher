@@ -14,6 +14,7 @@ jobs:
   test:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -28,13 +29,18 @@ jobs:
             mod/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install virtual display
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb mesa-utils libgl1-mesa-dri
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb mesa-utils libgl1-mesa-dri libglx-mesa0 libegl-mesa0 mesa-vulkan-drivers
 
       - name: Run in-game test
         working-directory: mod
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GALLIUM_DRIVER: llvmpipe
+          MESA_GL_VERSION_OVERRIDE: '4.6'
         run: |
           chmod +x gradlew
-          xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --no-daemon --stacktrace
+          xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX +render -noreset" glxinfo -B | head -20 || true
+          xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX +render -noreset" timeout 20m ./gradlew runClientGameTest --no-daemon --stacktrace
 
       - name: Publish screenshots
         if: always()
