@@ -24,7 +24,13 @@ fi
 # to an arch-unique name before upload, and point the manifest at that name.
 unique="Reze_${VERSION}_${OS_KEY}_${ARCH}.${ext}"
 cp "$updater_file" "$OUT_DIR/$unique"
-cp "$updater_file.sig" "$OUT_DIR/$unique.sig"
+signed=1
+if [ -e "$updater_file.sig" ]; then
+  cp "$updater_file.sig" "$OUT_DIR/$unique.sig"
+else
+  echo "::warning::No updater signature for $updater_file; this platform will not auto-update to $VERSION"
+  signed=0
+fi
 
 # cargo-packager names the .deb after the binary (reze_app_<ver>_amd64.deb).
 # Rename it to the same Reze_<ver>_<os>_<arch> scheme as the other assets so
@@ -52,8 +58,12 @@ for f in "$OUT_DIR"/*.dmg ${deb_unique:+"$OUT_DIR/$deb_unique"} ${rpm_unique:+"$
   gh release upload "$TAG" "$f" --clobber
 done
 
-base="$unique"
 mkdir -p fragments
+if [ "$signed" = 0 ]; then
+  exit 0
+fi
+
+base="$unique"
 PYTHON=python
 python3 -c "" 2>/dev/null && PYTHON=python3
 case "$OS_KEY" in

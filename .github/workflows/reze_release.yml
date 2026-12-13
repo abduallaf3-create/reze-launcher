@@ -275,6 +275,11 @@ jobs:
           # Secrets pasted with a stray newline or space would break base64 decoding
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
+          # A missing or damaged key still ships installers, just without auto-update signatures
+          if ! printf %s "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" | base64 -d 2>/dev/null | grep -q "untrusted comment"; then
+            echo "::warning::CARGO_PACKAGER_SIGN_PRIVATE_KEY is missing or invalid; building without update signatures"
+            unset CARGO_PACKAGER_SIGN_PRIVATE_KEY CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD
+          fi
           cargo packager --release --formats ${{ matrix.formats }} --verbose
 
       - name: Resolve packager output dir
@@ -476,6 +481,11 @@ jobs:
           # Secrets pasted with a stray newline or space would break base64 decoding
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
+          # A missing or damaged key still ships installers, just without auto-update signatures
+          if ! printf %s "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" | base64 -d 2>/dev/null | grep -q "untrusted comment"; then
+            echo "::warning::CARGO_PACKAGER_SIGN_PRIVATE_KEY is missing or invalid; building without update signatures"
+            unset CARGO_PACKAGER_SIGN_PRIVATE_KEY CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD
+          fi
           cargo packager --release --formats nsis ${{ matrix.target != '' && format('--target {0}', matrix.target) || '' }} --verbose
 
       - name: (Windows) Locate installer
@@ -541,14 +551,21 @@ jobs:
           # Secrets pasted with a stray newline or space would break base64 decoding
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
+          # A missing or damaged key still ships installers, just without auto-update signatures
+          if ! printf %s "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" | base64 -d 2>/dev/null | grep -q "untrusted comment"; then
+            echo "::warning::CARGO_PACKAGER_SIGN_PRIVATE_KEY is missing or invalid; building without update signatures"
+            unset CARGO_PACKAGER_SIGN_PRIVATE_KEY CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD
+          fi
           signed="$(ls signed/*-setup.exe | head -n1)"
           # Overwrite the unsigned installer in the packager out dir with the signed exe.
           cp "$signed" "${{ steps.win_installer.outputs.path }}"
           # Recompute the updater signature over the SIGNED exe.
-          cargo packager signer sign \
-            --private-key "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" \
-            --password "$CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD" \
-            "${{ steps.win_installer.outputs.path }}"
+          if [ -n "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" ]; then
+            cargo packager signer sign \
+              --private-key "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" \
+              --password "$CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD" \
+              "${{ steps.win_installer.outputs.path }}"
+          fi
 
       - name: Upload installer and build manifest fragment
         shell: bash
@@ -670,6 +687,11 @@ jobs:
           # Secrets pasted with a stray newline or space would break base64 decoding
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
           export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
+          # A missing or damaged key still ships installers, just without auto-update signatures
+          if ! printf %s "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" | base64 -d 2>/dev/null | grep -q "untrusted comment"; then
+            echo "::warning::CARGO_PACKAGER_SIGN_PRIVATE_KEY is missing or invalid; building without update signatures"
+            unset CARGO_PACKAGER_SIGN_PRIVATE_KEY CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD
+          fi
           cargo packager --release --formats app,dmg --target ${{ matrix.target }} --verbose
 
       - name: Upload installers and build manifest fragment
