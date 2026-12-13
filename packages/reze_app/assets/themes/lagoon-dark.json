@@ -1,0 +1,15 @@
+{
+  "name": "Lagoon Dark",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": false,
+    "page": "#0B1418",
+    "page_elevated": "#0F1B21",
+    "card": "#14232B",
+    "component": "#182B35",
+    "border": "#FFFFFF17",
+    "text": "#E0F3F8",
+    "text_secondary": "#7D97A2",
+    "accent": "#06B6D4"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Midnight Light",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": true,
+    "page": "#EEEFFB",
+    "page_elevated": "#F5F5FE",
+    "card": "#FFFFFF",
+    "component": "#E6E7FA",
+    "border": "#5B5F9433",
+    "text": "#151730",
+    "text_secondary": "#5C6080",
+    "accent": "#7C3AED"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Forest Dark",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": false,
+    "page": "#0D1410",
+    "page_elevated": "#111B15",
+    "card": "#16231B",
+    "component": "#1B2B21",
+    "border": "#FFFFFF17",
+    "text": "#E3F2E8",
+    "text_secondary": "#80978A",
+    "accent": "#22C55E"
+  }
+}

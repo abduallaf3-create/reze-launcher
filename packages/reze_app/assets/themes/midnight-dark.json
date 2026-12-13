@@ -1,0 +1,15 @@
+{
+  "name": "Midnight Dark",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": false,
+    "page": "#0D0F1A",
+    "page_elevated": "#121527",
+    "card": "#181C33",
+    "component": "#1D223D",
+    "border": "#FFFFFF17",
+    "text": "#E4E6FF",
+    "text_secondary": "#8288A8",
+    "accent": "#8B5CF6"
+  }
+}

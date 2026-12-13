@@ -1,14 +1,15 @@
 {
-  "name": "PolyGlass Dark",
+  "name": "Reze Crimson Dark",
+  "radius_scale": 1.25,
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#151C22",
-    "card": "#1A2229",
-    "component": "#1A2229",
-    "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "page": "#120E11",
+    "page_elevated": "#181216",
+    "card": "#1F171C",
+    "component": "#241B21",
+    "border": "#FFFFFF17",
+    "text": "#F4E7EC",
+    "text_secondary": "#9A8790",
+    "accent": "#E11D48"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Forest Light",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": true,
+    "page": "#EDF5F0",
+    "page_elevated": "#F4FAF6",
+    "card": "#FFFFFF",
+    "component": "#E2EFE7",
+    "border": "#4F7A6033",
+    "text": "#122019",
+    "text_secondary": "#556B5E",
+    "accent": "#16A34A"
+  }
+}

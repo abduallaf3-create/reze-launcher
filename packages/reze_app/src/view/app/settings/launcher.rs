@@ -92,22 +92,28 @@ impl Component for SettingsLauncher {
             .child(section_header(t(
                 "oneclient.settings.launcher.section.general",
             )))
-            .child(settings_row(
-                IconType::Link03,
-                t("oneclient.settings.launcher.discord_rpc.title"),
-                t("oneclient.settings.launcher.discord_rpc.description"),
-                resettable(toggle(discord_rpc), discord_rpc, defaults.discord_enabled),
-            ))
-            .child(settings_row(
-                IconType::AlertTriangle,
-                t("oneclient.settings.launcher.crash_reporting.title"),
-                t("oneclient.settings.launcher.crash_reporting.description"),
-                resettable(
-                    toggle(crash_reporting),
-                    crash_reporting,
-                    defaults.crash_reporting,
-                ),
-            ))
+            // Only builds made with a Discord app id can show Rich Presence
+            .maybe_child((!reze_common::constants::DISCORD_CLIENT_ID.is_empty()).then(|| {
+                settings_row(
+                    IconType::Link03,
+                    t("oneclient.settings.launcher.discord_rpc.title"),
+                    t("oneclient.settings.launcher.discord_rpc.description"),
+                    resettable(toggle(discord_rpc), discord_rpc, defaults.discord_enabled),
+                )
+            }))
+            // Only builds made with a Sentry DSN can send crash reports
+            .maybe_child((!reze_common::constants::SENTRY_DSN.is_empty()).then(|| {
+                settings_row(
+                    IconType::AlertTriangle,
+                    t("oneclient.settings.launcher.crash_reporting.title"),
+                    t("oneclient.settings.launcher.crash_reporting.description"),
+                    resettable(
+                        toggle(crash_reporting),
+                        crash_reporting,
+                        defaults.crash_reporting,
+                    ),
+                )
+            }))
             .child(settings_row(
                 IconType::Maximize01,
                 t("oneclient.settings.launcher.start_maximized.title"),

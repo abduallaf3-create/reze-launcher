@@ -1,0 +1,15 @@
+{
+  "name": "Lagoon Light",
+  "radius_scale": 1.25,
+  "colors": {
+    "light": true,
+    "page": "#ECF6F9",
+    "page_elevated": "#F4FAFC",
+    "card": "#FFFFFF",
+    "component": "#E0EFF4",
+    "border": "#4A788733",
+    "text": "#0F1E24",
+    "text_secondary": "#516A74",
+    "accent": "#0891B2"
+  }
+}
