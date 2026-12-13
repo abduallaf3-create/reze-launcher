@@ -53,7 +53,7 @@ public abstract class HudModule extends Module {
 
 	/** Whether this element joins the automatic stack in its top corner. */
 	public boolean autoStack() {
-		return !placed && fy < 0.3f;
+		return !placed && fy < 0.5f;
 	}
 
 	public boolean rightSide() {
