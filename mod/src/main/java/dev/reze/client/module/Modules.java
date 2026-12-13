@@ -3,6 +3,8 @@ package dev.reze.client.module;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.reze.client.Features;
+
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
@@ -16,6 +18,11 @@ public final class Modules {
 		List<Module> list = new ArrayList<>();
 		list.add(new ToggleSprint());
 		list.add(new ToggleSneak());
+		list.add(new LowFire());
+		list.add(new TotemPop());
+		list.add(new NoHurtShake());
+		list.add(new Fullbright());
+		list.add(new Crosshair());
 		list.add(new Zoom());
 		list.add(new FpsMode());
 		list.add(new ParticleLimit());
@@ -64,6 +71,128 @@ public final class Modules {
 		@Override
 		protected void onDisable() {
 			mc().options.toggleCrouch().set(false);
+		}
+	}
+
+	public static final class Fullbright extends Module {
+		Fullbright() {
+			super("fullbright", "Fullbright", "See clearly in the dark", Category.VISUALS, "B", false);
+		}
+
+		@Override
+		protected void onEnable() {
+			Features.fullbright = true;
+		}
+
+		@Override
+		protected void onDisable() {
+			Features.fullbright = false;
+		}
+	}
+
+	public static final class LowFire extends Module {
+		private final Setting.Number height = add(new Setting.Number("height", "Lower by", 60, 10, 100, "%"));
+
+		LowFire() {
+			super("low_fire", "Low Fire", "The fire overlay sits lower on screen", Category.PVP, "^", false);
+		}
+
+		@Override
+		public void tick() {
+			Features.lowFire = height.get() / 100f;
+		}
+
+		@Override
+		protected void onDisable() {
+			Features.lowFire = 0f;
+		}
+	}
+
+	public static final class TotemPop extends Module {
+		private final Setting.Number size = add(new Setting.Number("size", "Animation size", 50, 0, 100, "%"));
+
+		TotemPop() {
+			super("totem_pop", "Totem Pop", "Smaller totem animation, or none at all (0%)", Category.PVP, "T", false);
+		}
+
+		@Override
+		public void tick() {
+			Features.totemScale = size.get() / 100f;
+		}
+
+		@Override
+		protected void onDisable() {
+			Features.totemScale = 1f;
+		}
+	}
+
+	public static final class NoHurtShake extends Module {
+		NoHurtShake() {
+			super("no_hurt_shake", "No Hurt Shake", "The camera stays steady when you get hit", Category.PVP, "~", false);
+		}
+
+		@Override
+		protected void onEnable() {
+			Features.noHurtShake = true;
+		}
+
+		@Override
+		protected void onDisable() {
+			Features.noHurtShake = false;
+		}
+	}
+
+	/** Drawn in place of the vanilla crosshair (see RezeClient). */
+	public static final class Crosshair extends Module {
+		public final Setting.Choice style = add(new Setting.Choice("style", "Style", 0, "Cross", "Dot", "Cross + dot", "Square", "Arrow"));
+		public final Setting.Color color = add(new Setting.Color("color", "Colour", 0xFFFFFFFF));
+		public final Setting.Number size = add(new Setting.Number("size", "Size", 5, 2, 12, "px"));
+		public final Setting.Number gap = add(new Setting.Number("gap", "Gap", 2, 0, 8, "px"));
+		public final Setting.Number thickness = add(new Setting.Number("thickness", "Thickness", 1, 1, 3, "px"));
+		public final Setting.Bool outline = add(new Setting.Bool("outline", "Dark outline", true));
+
+		Crosshair() {
+			super("crosshair", "Crosshair", "A clean crosshair in any colour", Category.VISUALS, "+", false);
+		}
+
+		public void draw(net.minecraft.client.gui.GuiGraphicsExtractor g) {
+			int cx = g.guiWidth() / 2;
+			int cy = g.guiHeight() / 2;
+			int sz = size.get();
+			int gp = gap.get();
+			int t = thickness.get();
+			int c = color.get();
+			int o = 0xAA000000;
+			java.util.List<int[]> rects = new java.util.ArrayList<>();
+			int h0 = t / 2;
+			int h1 = t - h0;
+			switch (style.get()) {
+				case 1 -> rects.add(new int[]{cx - h0 - 1, cy - h0 - 1, cx + h1 + 1, cy + h1 + 1});
+				case 3 -> {
+					int r = sz;
+					rects.add(new int[]{cx - r, cy - r, cx + r, cy - r + t});
+					rects.add(new int[]{cx - r, cy + r - t, cx + r, cy + r});
+					rects.add(new int[]{cx - r, cy - r, cx - r + t, cy + r});
+					rects.add(new int[]{cx + r - t, cy - r, cx + r, cy + r});
+				}
+				case 4 -> {
+					for (int i = 0; i < sz; i++) {
+						rects.add(new int[]{cx - i - h0, cy + gp + i, cx - i - h0 + t, cy + gp + i + t});
+						rects.add(new int[]{cx + i - h0, cy + gp + i, cx + i - h0 + t, cy + gp + i + t});
+					}
+				}
+				default -> {
+					rects.add(new int[]{cx - gp - sz, cy - h0, cx - gp, cy + h1});
+					rects.add(new int[]{cx + gp + 1, cy - h0, cx + gp + 1 + sz, cy + h1});
+					rects.add(new int[]{cx - h0, cy - gp - sz, cx + h1, cy - gp});
+					rects.add(new int[]{cx - h0, cy + gp + 1, cx + h1, cy + gp + 1 + sz});
+					if (style.get() == 2) rects.add(new int[]{cx - h0, cy - h0, cx + h1, cy + h1});
+				}
+			}
+			if (outline.get()) {
+				for (int[] r : rects) g.fill(r[0] - 1, r[1] - 1, r[2] + 1, r[3] + 1, o);
+			}
+			for (int[] r : rects) g.fill(r[0], r[1], r[2], r[3], c);
 		}
 	}
 

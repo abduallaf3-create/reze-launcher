@@ -4,7 +4,9 @@
 	"version": "${version}",
 	"name": "Reze Client",
 	"description": "Reze's in-game menu: press Right Shift for HUD, PvP, camera and performance options.",
-	"authors": ["abduallaf3-create"],
+	"authors": [
+		"abduallaf3-create"
+	],
 	"contact": {
 		"homepage": "https://github.com/abduallaf3-create/reze-launcher",
 		"sources": "https://github.com/abduallaf3-create/reze-launcher"
@@ -13,12 +15,17 @@
 	"icon": "assets/reze-client/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["dev.reze.client.RezeClient"]
+		"client": [
+			"dev.reze.client.RezeClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~${mc}",
 		"java": ">=25",
 		"fabric-api": "*"
-	}
+	},
+	"mixins": [
+		"reze-client.mixins.json"
+	]
 }

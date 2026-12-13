@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "dev.reze.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"LightmapExtractorMixin",
+		"ScreenEffectRendererMixin",
+		"GameRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

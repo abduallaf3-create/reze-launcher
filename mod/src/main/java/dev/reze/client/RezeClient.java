@@ -48,6 +48,11 @@ public final class RezeClient implements ClientModInitializer {
 		zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.reze-client.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_C, category));
 
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(MOD_ID, "hud"), RezeClient::renderHud);
+		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, original -> graphics -> {
+			Modules.Crosshair crosshair = manager.get(Modules.Crosshair.class);
+			if (crosshair.isEnabled()) crosshair.draw(graphics);
+			else original.extractRenderState(graphics);
+		});
 
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (player == Minecraft.getInstance().player) Stats.recordHit(entity);
