@@ -44,19 +44,19 @@
             "fabric": [
                 {
                     "path": "/reze/bundles/stable/performance-26.1.2-fabric.mrpack",
-                    "sha1": "13f2ba2bb79126f012f701febd14d755588b8e39"
+                    "sha1": "287e2f92f731cf19f76be4b08b495b73fa042bef"
                 },
                 {
                     "path": "/reze/bundles/stable/utility-26.1.2-fabric.mrpack",
-                    "sha1": "27ea6001be8c35d18ca3e6bc05664f1426ae1d00"
+                    "sha1": "d1c012ce2d772e703cf9e192eeee4fc56b242b20"
                 },
                 {
                     "path": "/reze/bundles/stable/hud-26.1.2-fabric.mrpack",
-                    "sha1": "d663abab410fb1ac68dc925fa4d086ae2a7bb274"
+                    "sha1": "fde438bfa01227952124551608299a86edf1f9d3"
                 },
                 {
                     "path": "/reze/bundles/stable/visuals-26.1.2-fabric.mrpack",
-                    "sha1": "ea624688d35a3082990bfa7653d9167e853b0980"
+                    "sha1": "b7ed3c9d8b7906c335e34cb181963cd051f5bb1a"
                 }
             ]
         },
@@ -64,19 +64,19 @@
             "fabric": [
                 {
                     "path": "/reze/bundles/stable/performance-26.2-fabric.mrpack",
-                    "sha1": "463b6c0351d19b6facb403e589707aced084e37f"
+                    "sha1": "658484fbb661ca43623635c0bddd92bf3011e2c9"
                 },
                 {
                     "path": "/reze/bundles/stable/utility-26.2-fabric.mrpack",
-                    "sha1": "2206e798d843d46263692650342e9cce0a670c3c"
+                    "sha1": "9213463871c98bd7a1e47015cdfc9957f63175fb"
                 },
                 {
                     "path": "/reze/bundles/stable/hud-26.2-fabric.mrpack",
-                    "sha1": "70f3cfcb0abd1c9ab293272d91d7efe87ae6868e"
+                    "sha1": "99450c657257527df31073d121b8fed8261d17b6"
                 },
                 {
                     "path": "/reze/bundles/stable/visuals-26.2-fabric.mrpack",
-                    "sha1": "6150d1653ff55f6d3df1284a645e29d7c8fd2f83"
+                    "sha1": "2473624c1a535de261c752cc1eb150c31d385be5"
                 }
             ]
         },
@@ -84,19 +84,19 @@
             "fabric": [
                 {
                     "path": "/reze/bundles/stable/performance-26.3-fabric.mrpack",
-                    "sha1": "346460f937f957b7a07323cfe8d22aac429e1d83"
+                    "sha1": "a1c5f8055b336de796a15e515a2f104332f01b00"
                 },
                 {
                     "path": "/reze/bundles/stable/utility-26.3-fabric.mrpack",
-                    "sha1": "d622bddf6a64aa631874b06086f3695762f3b047"
+                    "sha1": "64b83e2a987a01a4d0fb8c94a90aaaac1999327e"
                 },
                 {
                     "path": "/reze/bundles/stable/hud-26.3-fabric.mrpack",
-                    "sha1": "3df7827256ea564bd018d66435d285a84fed82a6"
+                    "sha1": "05c02906df817ee42fe9ee42e41b69ba9669cf3c"
                 },
                 {
                     "path": "/reze/bundles/stable/visuals-26.3-fabric.mrpack",
-                    "sha1": "a74e65d7788661112cd246ab3c12aea4943bea72"
+                    "sha1": "2b678aacf6b6362854ea3f006932500fecd82f6e"
                 }
             ]
         },
@@ -104,19 +104,19 @@
             "fabric": [
                 {
                     "path": "/reze/bundles/stable/performance-26.4-fabric.mrpack",
-                    "sha1": "b6d98cefbd1b0acdea1da49008232999e851246b"
+                    "sha1": "4d38715f84893b72bcc0b5012f6cf91ab4a6a93a"
                 },
                 {
                     "path": "/reze/bundles/stable/utility-26.4-fabric.mrpack",
-                    "sha1": "c9d0e9e8bd370e3e81e6cf39726531ef548483f8"
+                    "sha1": "d3efa9de82f45315e1bddd09cf542d72aeda6004"
                 },
                 {
                     "path": "/reze/bundles/stable/hud-26.4-fabric.mrpack",
-                    "sha1": "f546a6c048b63df3f813999bb2a2ccf2b0708be1"
+                    "sha1": "20d7172525410d7aded42ef7d43dff5792676a42"
                 },
                 {
                     "path": "/reze/bundles/stable/visuals-26.4-fabric.mrpack",
-                    "sha1": "55ad6f831805c19f23ab7045845dcba5d2e7ee49"
+                    "sha1": "d1c4cf1a2f1d89dc3fac2f43ae3d96ebadb3d86a"
                 }
             ]
         }
