@@ -1,0 +1,76 @@
+{
+    "clusters": [
+        {
+            "major_version": 21,
+            "name": "Tricky Trials",
+            "long_description": "The 1.21 line: trial chambers, the breeze and the mace. A favourite for PvP and survival servers.",
+            "tags": [],
+            "entries": [
+                {
+                    "minor_version": 1,
+                    "loader": "fabric",
+                    "name": "Tricky Trials",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ]
+                },
+                {
+                    "minor_version": 11,
+                    "loader": "fabric",
+                    "name": "Mounts of Mayhem",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ]
+                }
+            ]
+        },
+        {
+            "major_version": 26,
+            "name": "Minecraft 26",
+            "long_description": "The yearly-numbered releases that began in 2026, with the newest features and fixes.",
+            "tags": [],
+            "entries": [
+                {
+                    "minor_version": 1,
+                    "loader": "fabric",
+                    "name": "Tiny Takeover",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ],
+                    "patch_version": 2
+                },
+                {
+                    "minor_version": 2,
+                    "loader": "fabric",
+                    "name": "Chaos Cubed",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ]
+                },
+                {
+                    "minor_version": 3,
+                    "loader": "fabric",
+                    "name": "Wilderness Bound",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ]
+                },
+                {
+                    "minor_version": 4,
+                    "loader": "fabric",
+                    "name": "Deep Freeze",
+                    "tags": [
+                        "PvP",
+                        "Survival"
+                    ]
+                }
+            ]
+        }
+    ],
+    "migrations": []
+}
