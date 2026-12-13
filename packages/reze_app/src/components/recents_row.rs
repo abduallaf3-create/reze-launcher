@@ -21,8 +21,8 @@ use crate::theme::{colors, rounded, text_size};
 use crate::ui::{border_all, border_all_color};
 use crate::utils::sort_clusters_for_home;
 
-const ROW_HEIGHT_PX: f32 = 208.0;
-const CARD_GAP_PX: f32 = 24.0;
+const ROW_HEIGHT_PX: f32 = 172.0;
+const CARD_GAP_PX: f32 = 18.0;
 const MORE_TILE_WIDTH_PX: f32 = 96.0;
 const MIN_CARD_WIDTH_PX: f32 = 300.0;
 const MAX_CARD_WIDTH_PX: f32 = 480.0;
@@ -195,14 +195,14 @@ impl Component for ClusterCard {
             .width(Size::flex(1.0))
             .max_width(Size::px(MAX_CARD_WIDTH_PX))
             .height(Size::fill())
-            .offset_y(rise)
+            .offset_y(rise - if *hovering.read() { 4. } else { 0. })
             .opacity(eased)
             .child(
                 rect()
                     .width(Size::fill())
                     .height(Size::fill())
                     .position(Position::new_absolute())
-                    .corner_radius(rounded(12.))
+                    .corner_radius(rounded(18.))
                     .overflow(Overflow::Clip)
                     .border(
                         if active || focused {
@@ -293,6 +293,21 @@ impl Component for ClusterCard {
                                             .stop((Color::from_argb(0, 25, 25, 25), 24.519))
                                             .stop((Color::from_af32rgb(0.75, 17, 17, 21), 65.)),
                                     )
+                                    .maybe_child(active.then(|| {
+                                        rect()
+                                            .position(Position::new_absolute().top(12.).left(14.))
+                                            .padding(Gaps::new_symmetric(3., 9.))
+                                            .corner_radius(rounded(999.))
+                                            .background(colors::brand())
+                                            .child(
+                                                label()
+                                                    .text(crate::i18n::t("reze.components.recents_row.selected"))
+                                                    .font_size(text_size(11.))
+                                                    .font_weight(FontWeight::SEMI_BOLD)
+                                                    .color(colors::on_brand()),
+                                            )
+                                            .into_element()
+                                    }))
                                     .child(if modpack {
                                         MarqueeTitle {
                                             text: title,
@@ -328,8 +343,8 @@ impl Component for ClusterCard {
 fn title_label(text: String) -> Label {
     label()
         .text(text)
-        .font_size(text_size(32.))
-        .font_weight(FontWeight::SEMI_BOLD)
+        .font_size(text_size(26.))
+        .font_weight(FontWeight::BOLD)
         .max_lines(1)
         .color(colors::on_media())
 }
@@ -518,7 +533,7 @@ impl Component for OtherVersionsTile {
             .height(Size::fill())
             .offset_y(rise)
             .opacity(eased)
-            .corner_radius(rounded(12.))
+            .corner_radius(rounded(18.))
             .border(
                 if focused {
                     border_all_color(2., colors::brand())

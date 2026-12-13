@@ -1,3 +1,18 @@
+## 1.2.0 (2026-12-13)
+
+### Features
+
+- Brand-new look: a navigation sidebar on the left (Home, Versions, Browse, Stats, Settings) with your account at the bottom
+- Redesigned home screen with a bigger Play button, a "Manage" button and modern version cards
+- New original onboarding art and a fresh welcome screen
+- RezeConfig: Reze Client's own in-game settings menu (Right Shift) with Mods, Keybinds, Themes and Preferences pages, seven colour themes and key rebinding
+- HUD elements now stack neatly in the corners until you move them
+
+### Changes
+
+- Reze is fully independent of OneClient: its own translation keys, no OneClient data import, no Polyfrost services or mods
+- Microsoft sign-in waits for Reze's own approval from Mojang; until then you can finish setup and sign in later
+
 ## 1.1.0 (2026-12-13)
 
 ### Features

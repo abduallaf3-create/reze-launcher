@@ -41,7 +41,6 @@ pub fn diagnose_auth_error(err: &MinecraftAuthError) -> Option<AuthErrorGuidance
             &[
                 "Reze is waiting for Mojang to approve its own Minecraft sign-in",
                 "Update Reze when a new version is out; sign-in turns on automatically",
-                "You can still play offline with an offline account",
             ],
         )),
 

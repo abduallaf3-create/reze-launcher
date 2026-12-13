@@ -115,7 +115,7 @@ pub use microsoft_java_prompt::MicrosoftJavaPromptOverlay;
 pub(crate) use microsoft_login::login_dialog;
 pub use microsoft_login::{MicrosoftLogin, use_microsoft_login};
 pub use modpack_confirm_popup::ModpackConfirmPopup;
-pub use navbar::{AppNavbar, OnboardingNavbar};
+pub use navbar::{AppNavbar, AppSidebar, OnboardingNavbar, brand_badge};
 pub(crate) use navbar::window_controls;
 pub use notifications::{ChevronToggle, NotificationCenter};
 pub(crate) use optional_mods_popup::OptionalModCard;

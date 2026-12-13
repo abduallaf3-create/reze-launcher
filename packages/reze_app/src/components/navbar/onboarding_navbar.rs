@@ -1,6 +1,6 @@
 use freya::prelude::*;
 
-use crate::components::{Icon, IconType, window_controls};
+use crate::components::window_controls;
 use crate::theme::{self, colors};
 
 #[derive(PartialEq)]
@@ -37,11 +37,13 @@ fn logo() -> impl IntoElement {
     rect()
         .horizontal()
         .cross_align(Alignment::Center)
-        .spacing(18.)
+        .spacing(12.)
+        .child(super::brand_badge(36.))
         .child(
-            Icon::new(IconType::IconLogo)
-                .size(32.)
+            label()
+                .text("Reze")
+                .font_size(theme::text_size(22.))
+                .font_weight(FontWeight::BOLD)
                 .color(colors::fg_primary()),
         )
-        .child(theme::wordmark(170., 36., colors::fg_primary()))
 }

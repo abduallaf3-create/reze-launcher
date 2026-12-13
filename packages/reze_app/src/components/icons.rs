@@ -135,6 +135,7 @@ pub enum IconType {
     Github,
     Globe01,
     HelpCircle,
+    Home01,
     IconLogo,
     InfoCircle,
     Key01,

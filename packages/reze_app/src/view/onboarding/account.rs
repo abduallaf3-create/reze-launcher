@@ -20,6 +20,8 @@ impl Component for OnboardingAccount {
 
         let account = try_default_account(&account_query);
         let has_account = account.is_some();
+        // Until Reze's own Microsoft sign-in is approved, players can finish setup and sign in later
+        let sign_in_ready = reze_common::constants::microsoft_login_configured();
 
         let content = rect()
             .vertical()
@@ -31,6 +33,7 @@ impl Component for OnboardingAccount {
             ))
             .child(match &account {
                 Some(account) => account_preview(account).into_element(),
+                None if !sign_in_ready => sign_in_later().into_element(),
                 None => {
                     let start = msa.clone();
                     sign_in_card(msa.pending, msa.error.clone(), move |_| start.start())
@@ -45,7 +48,7 @@ impl Component for OnboardingAccount {
             onboarding_nav(
                 Some(Route::OnboardingLanguage {}),
                 Route::OnboardingBundlePicker {},
-                has_account,
+                has_account || !sign_in_ready,
             ),
         );
 
@@ -90,6 +93,27 @@ fn account_preview(account: &MinecraftAccount) -> impl IntoElement {
                                 .color(colors::fg_secondary()),
                         ),
                 ),
+        )
+        .into_element()
+}
+
+fn sign_in_later() -> impl IntoElement {
+    rect()
+        .horizontal()
+        .content(Content::Flex)
+        .width(Size::fill())
+        .cross_align(Alignment::Center)
+        .spacing(12.)
+        .padding(14.)
+        .corner_radius(10.)
+        .background(colors::component_bg())
+        .child(Icon::new(IconType::InfoCircle).size(18.).color(colors::brand()))
+        .child(
+            label()
+                .width(Size::flex(1.))
+                .text(t("reze.onboarding.account.later"))
+                .font_size(text_size(13.))
+                .color(colors::fg_secondary()),
         )
         .into_element()
 }

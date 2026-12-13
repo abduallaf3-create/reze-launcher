@@ -12,7 +12,7 @@ use crate::hooks::{
 };
 use crate::i18n::t;
 use crate::routes::Route;
-use crate::theme::{colors, text_size};
+use crate::theme::{colors, rounded, text_size};
 use crate::utils::sort_clusters_for_home;
 use crate::view::app::{launch_button_state, launch_syncing, shared_dir_taken};
 
@@ -100,32 +100,27 @@ impl Component for ActiveClusterPanel {
             .width(Size::fill())
             .main_align(Alignment::Center)
             .cross_align(Alignment::Start)
+            .spacing(10.)
             .offset_x(slide_x)
             .opacity(p)
+            .child(ready_pill(subtitle))
             .child(
                 label()
                     .text(title)
                     .width(Size::fill())
                     .max_lines(1)
                     .text_overflow(TextOverflow::Ellipsis)
-                    .font_size(text_size(56.))
-                    .line_height(1.1)
+                    .font_size(text_size(60.))
+                    .line_height(1.05)
                     .font_weight(FontWeight::BOLD)
                     .color(colors::on_art()),
             )
             .child(
-                label()
-                    .text(subtitle)
-                    .font_size(text_size(16.))
-                    .font_weight(FontWeight::SEMI_BOLD)
-                    .color(colors::on_art_secondary()),
-            )
-            .child(
                 rect()
                     .horizontal()
-                    .spacing(8.)
+                    .spacing(10.)
                     .cross_align(Alignment::Center)
-                    .margin(Gaps::new(8., 0., 0., 0.))
+                    .margin(Gaps::new(10., 0., 0., 0.))
                     .child(launch_button(
                         cluster_id,
                         dispatch,
@@ -137,35 +132,85 @@ impl Component for ActiveClusterPanel {
     }
 }
 
+/// Glassy tag above the title with the pack and version details
+fn ready_pill(text: String) -> impl IntoElement {
+    rect()
+        .horizontal()
+        .cross_align(Alignment::Center)
+        .spacing(8.)
+        .padding(Gaps::new_symmetric(6., 12.))
+        .corner_radius(rounded(999.))
+        .background(Color::from_argb(70, 0, 0, 0))
+        .border(
+            Border::new()
+                .fill(Color::from_argb(40, 255, 255, 255))
+                .width(1.)
+                .alignment(BorderAlignment::Inner),
+        )
+        .child(
+            rect()
+                .width(Size::px(8.))
+                .height(Size::px(8.))
+                .corner_radius(rounded(4.))
+                .background(colors::brand()),
+        )
+        .child(
+            label()
+                .text(text)
+                .font_size(text_size(13.))
+                .font_weight(FontWeight::SEMI_BOLD)
+                .color(colors::on_art()),
+        )
+}
+
 fn launch_button(
     cluster_id: i64,
     dispatch: crate::Actions,
     state: (&'static str, bool),
 ) -> impl IntoElement {
     let (label, enabled) = state;
-    Button::new()
-        .primary()
-        .medium()
-        .font_size(text_size(16.))
-        .font_weight(FontWeight::from(450))
-        .enabled(enabled)
-        .padding(Gaps::new_symmetric(8., 24.))
-        .on_press(move |_| {
-            if enabled {
-                dispatch.launch_cluster(cluster_id);
-            }
-        })
-        .text(label)
+    rect()
+        .corner_radius(rounded(14.))
+        .shadow(Shadow::from((0., 10., 30., 0., colors::brand().with_a(if enabled { 110 } else { 0 }))))
+        .child(
+            Button::new()
+                .primary()
+                .large()
+                .font_size(text_size(17.))
+                .font_weight(FontWeight::SEMI_BOLD)
+                .enabled(enabled)
+                .padding(Gaps::new_symmetric(14., 34.))
+                .on_press(move |_| {
+                    if enabled {
+                        dispatch.launch_cluster(cluster_id);
+                    }
+                })
+                .child(Icon::new(IconType::Play).size(18.).color(colors::on_brand()))
+                .text(label),
+        )
 }
 
 fn cluster_settings_button(cluster_id: i64) -> impl IntoElement {
-    Button::new()
-        .ghost()
-        .icon()
-        .foreground(colors::on_art())
-        .tooltip(t("reze.components.active_cluster_panel.settings"))
-        .on_press(move |_| {
-            let _ = RouterContext::get().push(Route::ClusterOverview { cluster_id });
-        })
-        .child(Icon::new(IconType::Settings04).size(20.))
+    rect()
+        .corner_radius(rounded(14.))
+        .background(Color::from_argb(70, 0, 0, 0))
+        .border(
+            Border::new()
+                .fill(Color::from_argb(45, 255, 255, 255))
+                .width(1.)
+                .alignment(BorderAlignment::Inner),
+        )
+        .child(
+            Button::new()
+                .ghost()
+                .large()
+                .foreground(colors::on_art())
+                .padding(Gaps::new_symmetric(14., 20.))
+                .tooltip(t("reze.components.active_cluster_panel.settings"))
+                .on_press(move |_| {
+                    let _ = RouterContext::get().push(Route::ClusterOverview { cluster_id });
+                })
+                .child(Icon::new(IconType::Settings04).size(18.).color(colors::on_art()))
+                .text(t("reze.components.active_cluster_panel.manage")),
+        )
 }

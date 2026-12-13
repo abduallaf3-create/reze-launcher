@@ -1539,7 +1539,6 @@
   "reze.components.modpack_confirm.unverified.title.other": "%s files not from Modrinth or CurseForge",
   "reze.components.modpack_confirm.version_unknown": "Not stated by the pack",
   "reze.components.navbar.browse": "Browse",
-  "reze.components.navbar.control_center": "Control Center",
   "reze.components.navbar.home": "Home",
   "reze.components.navbar.maximize": "Maximize",
   "reze.components.navbar.minimize": "Minimize",
@@ -2275,5 +2274,10 @@
   "reze.utils.month.may": "May",
   "reze.utils.month.nov": "Nov",
   "reze.utils.month.oct": "Oct",
-  "reze.utils.month.sep": "Sep"
+  "reze.utils.month.sep": "Sep",
+  "reze.onboarding.account.later": "Microsoft sign-in is coming in a Reze update. You can finish setting up now and sign in from Settings once it's ready.",
+  "reze.components.navbar.stats": "Stats",
+  "reze.components.navbar.settings": "Settings",
+  "reze.components.active_cluster_panel.manage": "Manage",
+  "reze.components.recents_row.selected": "Selected"
 }

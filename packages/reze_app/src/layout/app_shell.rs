@@ -10,7 +10,7 @@ use skia_safe::sampling_options::CubicResampler;
 use crate::Route;
 use crate::components::Button;
 use crate::components::{
-    ART_PREVIEW_EDGE, AppNavbar, CodeBlock, CrashDialog, DynamicArt, FileDropOverlay, Icon,
+    ART_PREVIEW_EDGE, AppNavbar, AppSidebar, CodeBlock, CrashDialog, DynamicArt, FileDropOverlay, Icon,
     IconType, OverlayPopup, accept_drop, copy_button, use_provide_home_stack,
 };
 use crate::i18n::{t, tf};
@@ -98,13 +98,20 @@ impl Component for AppShell {
                 drop_hovering.set(false);
                 accept_drop(&e.file_paths, drop_pending, dropped_modpacks);
             })
-            .child(AppNavbar)
             .child(AppHomeBackground)
             .child(
                 rect()
+                    .horizontal()
                     .width(Size::fill())
                     .height(Size::fill())
-                    .child(AnimatedRouter::<Route>::new(AnimatedAppOutlet)),
+                    .child(AppSidebar)
+                    .child(
+                        rect()
+                            .width(Size::flex(1.))
+                            .height(Size::fill())
+                            .child(AppNavbar)
+                            .child(AnimatedRouter::<Route>::new(AnimatedAppOutlet)),
+                    ),
             )
             .child(FileDropOverlay {
                 hovering: drop_hovering,

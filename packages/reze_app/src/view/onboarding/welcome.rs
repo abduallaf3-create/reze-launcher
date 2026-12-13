@@ -51,6 +51,13 @@ impl Component for OnboardingWelcome {
                     .center()
                     .spacing(16.)
                     .child(
+                        rect()
+                            .margin(Gaps::new(0., 0., 12., 0.))
+                            .opacity(written)
+                            .offset_y((1. - written) * 16.)
+                            .child(crate::components::brand_badge(88.)),
+                    )
+                    .child(
                         label()
                             .text(t("reze.onboarding.welcome.title"))
                             .font_size(text_size(56.))

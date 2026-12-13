@@ -1,17 +1,25 @@
-<svg width="300" height="270" viewBox="0 0 300 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="8" y="16" width="160" height="182" rx="30" fill="url(#migrate_old)"/>
-<rect x="32" y="50" width="82" height="12" rx="6" fill="#2B4BFF" fill-opacity="0.35"/>
-<rect x="32" y="74" width="110" height="10" rx="5" fill="#2B4BFF" fill-opacity="0.2"/>
-<rect x="32" y="94" width="92" height="10" rx="5" fill="#2B4BFF" fill-opacity="0.2"/>
-<rect x="126" y="70" width="166" height="190" rx="32" fill="url(#migrate_new)"/>
-<rect x="126.75" y="70.75" width="164.5" height="188.5" rx="31.25" stroke="white" stroke-opacity="0.1" stroke-width="1.5"/>
-<path d="M209 118C212 148 223 159 253 162C223 165 212 176 209 206C206 176 195 165 165 162C195 159 206 148 209 118Z" fill="white" fill-opacity="0.92"/>
-<circle cx="112" cy="200" r="46" fill="url(#migrate_badge)"/>
-<circle cx="112" cy="200" r="45.25" stroke="white" stroke-opacity="0.1" stroke-width="1.5"/>
-<path d="M90 200H134M118 184L134 200L118 216" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="100%" height="100%" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="migrate_old" x1="50" y1="16" x2="120" y2="198" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF6FF"/><stop offset="1" stop-color="#C6E1F5"/></linearGradient>
-<linearGradient id="migrate_new" x1="150" y1="70" x2="280" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#7A64FF"/><stop offset="0.637" stop-color="#415EFF"/><stop offset="1" stop-color="#2B4BFF"/></linearGradient>
-<linearGradient id="migrate_badge" x1="70" y1="154" x2="154" y2="246" gradientUnits="userSpaceOnUse"><stop stop-color="#FF94C2"/><stop offset="1" stop-color="#EE5C56"/></linearGradient>
+ <linearGradient id="tile" x1="40" y1="30" x2="200" y2="210" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#FB7185"/><stop offset="0.55" stop-color="#E11D48"/><stop offset="1" stop-color="#9F1239"/>
+ </linearGradient>
+ <linearGradient id="glass" x1="120" y1="110" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE4EA" stop-opacity="0.85"/>
+ </linearGradient>
+ <radialGradient id="glow" cx="120" cy="120" r="120" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#E11D48" stop-opacity="0.35"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>
+<circle cx="120" cy="120" r="118" fill="url(#glow)"/>
+<rect x="38" y="38" width="140" height="140" rx="36" fill="#E11D48" opacity="0.45" filter="url(#soft)" transform="translate(4 10)"/>
+<rect x="38" y="38" width="140" height="140" rx="36" fill="url(#tile)"/>
+<rect x="38.5" y="38.5" width="139" height="139" rx="35.5" stroke="#FFFFFF" stroke-opacity="0.25"/>
+<path d="M52 70C52 59 61 50 72 50H150" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+<rect x="66" y="80" width="44" height="44" rx="10" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="100" width="34" height="34" rx="8" stroke="#FFFFFF" stroke-width="7" opacity="0.8"/><path d="M78 150H140" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g>
+<rect x="136" y="136" width="76" height="76" rx="22" fill="#1F171C" opacity="0.35" filter="url(#soft)" transform="translate(0 6)"/>
+<rect x="136" y="136" width="76" height="76" rx="22" fill="url(#glass)"/>
+<path d="M156 166H190M180 156L190 166L180 176M192 184H158M168 174L158 184L168 194" stroke="#E11D48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>

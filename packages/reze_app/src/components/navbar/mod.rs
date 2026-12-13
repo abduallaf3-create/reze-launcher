@@ -1,7 +1,9 @@
 mod app_navbar;
+mod app_sidebar;
 mod onboarding_navbar;
 
 pub use app_navbar::Navbar as AppNavbar;
+pub use app_sidebar::{AppSidebar, brand_badge};
 pub use onboarding_navbar::OnboardingNavbar;
 
 use freya::prelude::*;

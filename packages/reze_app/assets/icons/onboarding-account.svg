@@ -1,38 +1,25 @@
-
-<svg width="311" height="269" viewBox="0 0 311 269" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="User login">
-  <rect x="8" y="24" width="222" height="222" rx="52" fill="url(#login_tile)"></rect>
-  <circle cx="119" cy="103" r="31" fill="url(#login_avatar)"></circle>
-  <path d="M67 200 C67 166 90 149 119 149 C148 149 171 166 171 200 Z" fill="url(#login_avatar)"></path>
-  <g filter="url(#login_shadow)">
-    <rect x="150" y="108" width="155" height="155" rx="42" fill="url(#login_badge)"></rect>
-    <rect x="150.5" y="108.5" width="154" height="154" rx="41.5" stroke="white" stroke-opacity="0.5"></rect>
-  </g>
-  <g fill="white" fill-opacity="0.95">
-    <path d="M188 179 H214 V169 L233 186 L214 203 V193 H188 Z"></path>
-    <path d="M239 151 H259 V220 H239 V209 H249 V162 H239 Z"></path>
-  </g>
-  <defs>
-    <filter id="login_shadow" x="142" y="100" width="171" height="171" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
-      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
-      <feOffset dx="-2" dy="-2"></feOffset>
-      <feGaussianBlur stdDeviation="3"></feGaussianBlur>
-      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.078 0"></feColorMatrix>
-      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"></feBlend>
-      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"></feBlend>
-    </filter>
-    <linearGradient id="login_tile" x1="60" y1="24" x2="185" y2="246" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7A64FF"></stop>
-      <stop offset="0.481" stop-color="#415EFF"></stop>
-      <stop offset="1" stop-color="#2B4BFF"></stop>
-    </linearGradient>
-    <linearGradient id="login_avatar" x1="100" y1="72" x2="130" y2="200" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#EAF6FF"></stop>
-      <stop offset="1" stop-color="#C6E1F5"></stop>
-    </linearGradient>
-    <linearGradient id="login_badge" x1="193" y1="105" x2="257" y2="263" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF94C2"></stop>
-      <stop offset="1" stop-color="#EE5C56"></stop>
-    </linearGradient>
-  </defs>
+<svg width="100%" height="100%" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="tile" x1="40" y1="30" x2="200" y2="210" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#FB7185"/><stop offset="0.55" stop-color="#E11D48"/><stop offset="1" stop-color="#9F1239"/>
+ </linearGradient>
+ <linearGradient id="glass" x1="120" y1="110" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE4EA" stop-opacity="0.85"/>
+ </linearGradient>
+ <radialGradient id="glow" cx="120" cy="120" r="120" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#E11D48" stop-opacity="0.35"/><stop offset="1" stop-color="#E11D48" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<circle cx="120" cy="120" r="118" fill="url(#glow)"/>
+<rect x="38" y="38" width="140" height="140" rx="36" fill="#E11D48" opacity="0.45" filter="url(#soft)" transform="translate(4 10)"/>
+<rect x="38" y="38" width="140" height="140" rx="36" fill="url(#tile)"/>
+<rect x="38.5" y="38.5" width="139" height="139" rx="35.5" stroke="#FFFFFF" stroke-opacity="0.25"/>
+<path d="M52 70C52 59 61 50 72 50H150" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+<circle cx="108" cy="92" r="20" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 150C76 128 90 120 108 120C126 120 140 128 144 150" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g>
+<rect x="136" y="136" width="76" height="76" rx="22" fill="#1F171C" opacity="0.35" filter="url(#soft)" transform="translate(0 6)"/>
+<rect x="136" y="136" width="76" height="76" rx="22" fill="url(#glass)"/>
+<path d="M158 174H186M176 162L188 174L176 186" stroke="#E11D48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>
