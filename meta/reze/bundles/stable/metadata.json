@@ -17,6 +17,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-1.21.1-fabric.mrpack",
                     "sha1": "5a4f36f0febf3a0d959cbcf61c6fd8459f97ab2a"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-1.21.1-fabric.mrpack",
+                    "sha1": "0e28cd207cae495e4f6980e4019e4f251fe20d1a"
                 }
             ]
         },
@@ -37,6 +41,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-1.21.11-fabric.mrpack",
                     "sha1": "1cd01a2298b3f1531b9f90ec917005b9af27c539"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-1.21.11-fabric.mrpack",
+                    "sha1": "8ccf7a6895c05980993735a01a4bb24ac6997b30"
                 }
             ]
         },
@@ -57,6 +65,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-26.1.2-fabric.mrpack",
                     "sha1": "b7ed3c9d8b7906c335e34cb181963cd051f5bb1a"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-26.1.2-fabric.mrpack",
+                    "sha1": "3f9f00588a3869958da7fe4b439de070b0fb81c2"
                 }
             ]
         },
@@ -77,6 +89,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-26.2-fabric.mrpack",
                     "sha1": "2473624c1a535de261c752cc1eb150c31d385be5"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-26.2-fabric.mrpack",
+                    "sha1": "ac719c2a1fa61cd572a178348383da2d0be66af3"
                 }
             ]
         },
@@ -97,6 +113,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-26.3-fabric.mrpack",
                     "sha1": "2b678aacf6b6362854ea3f006932500fecd82f6e"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-26.3-fabric.mrpack",
+                    "sha1": "ba12d77d8a4a78e7f9972636137f5aefc6694d38"
                 }
             ]
         },
@@ -121,6 +141,10 @@
                 {
                     "path": "/reze/bundles/stable/visuals-26.4-fabric.mrpack",
                     "sha1": "d1c4cf1a2f1d89dc3fac2f43ae3d96ebadb3d86a"
+                },
+                {
+                    "path": "/reze/bundles/stable/polyfrost-26.4-fabric.mrpack",
+                    "sha1": "3d928fa1078435ecc95cb508a0a12781877413f3"
                 }
             ]
         }
