@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -384,22 +384,22 @@ public final class RezeMenuScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		int key = event.key();
 		if (searchFocused) {
-			if (key == GLFW.GLFW_KEY_BACKSPACE && !query.isEmpty()) {
+			if (key == InputConstants.KEY_BACKSPACE && !query.isEmpty()) {
 				query = query.substring(0, query.length() - 1);
 				scrollTarget = 0;
 				return true;
 			}
-			if (key == GLFW.GLFW_KEY_ESCAPE) {
+			if (key == InputConstants.KEY_ESCAPE) {
 				if (!query.isEmpty()) query = "";
 				else searchFocused = false;
 				return true;
 			}
 		}
-		if (key == GLFW.GLFW_KEY_ESCAPE && open != null) {
+		if (key == InputConstants.KEY_ESCAPE && open != null) {
 			open = null;
 			return true;
 		}
-		if (key == GLFW.GLFW_KEY_RIGHT_SHIFT && !searchFocused) {
+		if (key == InputConstants.KEY_RSHIFT && !searchFocused) {
 			onClose();
 			return true;
 		}

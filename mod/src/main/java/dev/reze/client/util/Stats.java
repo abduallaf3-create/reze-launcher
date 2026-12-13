@@ -3,8 +3,6 @@ package dev.reze.client.util;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-import org.lwjgl.glfw.GLFW;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +21,7 @@ public final class Stats {
 	private static double lastX = Double.NaN;
 	private static double lastZ;
 
-	/** Counts mouse clicks by sampling the buttons every frame. */
+	/** Counts clicks by sampling the attack and use keys every frame. */
 	public static final class Clicks {
 		private final Deque<Long> left = new ArrayDeque<>();
 		private final Deque<Long> right = new ArrayDeque<>();
@@ -31,10 +29,9 @@ public final class Stats {
 		private boolean rightWas;
 
 		public void sample() {
-			long window = GLFW.glfwGetCurrentContext();
-			if (window == 0) return;
-			boolean l = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
-			boolean r = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
+			var options = Minecraft.getInstance().options;
+			boolean l = options.keyAttack.isDown();
+			boolean r = options.keyUse.isDown();
 			long now = System.currentTimeMillis();
 			if (l && !leftWas) left.addLast(now);
 			if (r && !rightWas) right.addLast(now);
