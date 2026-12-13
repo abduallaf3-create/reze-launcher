@@ -104,7 +104,7 @@
             "fabric": [
                 {
                     "path": "/reze/bundles/stable/reze-client-26.4-fabric.mrpack",
-                    "sha1": "6fce93267215afa7157bee4c422669f1e49909a1"
+                    "sha1": "bde5f614bea925148f9008cfb4f1a4da864d3c12"
                 },
                 {
                     "path": "/reze/bundles/stable/performance-26.4-fabric.mrpack",
