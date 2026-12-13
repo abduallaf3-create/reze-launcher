@@ -72,10 +72,8 @@ fn links_carry_the_code() {
         ShareCode::parse(&code.app_link("reze")),
         Some(code.clone())
     );
-    assert_eq!(
-        ShareCode::parse("https://share.polyfrost.org/ABCD-EFGH/"),
-        Some(code.clone())
-    );
+    // Reze has no share website, so Polyfrost's links are no longer codes
+    assert_eq!(ShareCode::parse("https://share.polyfrost.org/ABCD-EFGH/"), None);
     assert_eq!(ShareCode::parse("REZE://share/abcdefgh"), Some(code));
 }
 
