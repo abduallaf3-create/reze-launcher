@@ -1,4 +1,4 @@
-name: Reze Release Build
+name: Reze Release Build (Windows)
 
 
 on:
@@ -132,22 +132,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest
-            target: aarch64-apple-darwin
-            os_key: darwin
-            arch: aarch64
-            formats: app,dmg
-          - platform: macos-latest
-            target: x86_64-apple-darwin
-            os_key: darwin
-            arch: x86_64
-            formats: app,dmg
-            macos_deployment_target: '10.14'
-          - platform: ubuntu-22.04
-            target: ''
-            os_key: linux
-            arch: x86_64
-            formats: deb,appimage
           - platform: windows-latest
             target: ''
             os_key: windows
@@ -211,6 +195,9 @@ jobs:
 
       - name: Build release binary
         shell: bash
+        env:
+          # Your own Azure app id once Mojang approves it (Settings > Secrets and variables > Actions > Variables)
+          REZE_MICROSOFT_CLIENT_ID: ${{ vars.REZE_MICROSOFT_CLIENT_ID }}
         run: |
           if [ "${{ matrix.platform }}" = windows-11-arm ]; then
             subst T: "$(cygpath -w "$GITHUB_WORKSPACE")"
@@ -585,135 +572,8 @@ jobs:
           path: fragments/*.json
           overwrite: true
 
-  # ---------------------------------------------------------------------------
-  macos-sign:
-    needs: [prepare, package]
-    runs-on: macos-latest
-    permissions:
-      contents: write
-    env:
-      # Apple signing/notarization is optional: without the secrets the app ships unsigned
-      HAS_APPLE: ${{ secrets.APPLE_CERTIFICATE != '' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: aarch64-apple-darwin
-            arch: aarch64
-          - target: x86_64-apple-darwin
-            arch: x86_64
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          ref: ${{ needs.prepare.outputs.sha }}
-
-      - name: Download app binary
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: reze-macos-${{ matrix.arch }}-binary
-          path: target/${{ matrix.target }}/release
-
-      - name: Restore executable bit
-        run: chmod +x target/${{ matrix.target }}/release/reze_app
-
-      - name: Install cargo-packager
-        uses: ./.github/actions/install-cargo-tool
-        with:
-          tool: cargo-packager
-          version: 0.11.8
-
-      - name: Import Apple Developer certificate
-        if: env.HAS_APPLE == 'true'
-        env:
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-        run: |
-          echo "$APPLE_CERTIFICATE" | base64 --decode > certificate.p12
-          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-          security default-keychain -s build.keychain
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-          security set-keychain-settings -t 3600 -u build.keychain
-          security import certificate.p12 -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
-          CERT_ID=$(security find-identity -v -p codesigning build.keychain | awk -F'"' '/Developer ID Application/ {print $2; exit}')
-          if [ -z "$CERT_ID" ]; then
-            echo "::error::No Developer ID Application certificate found in keychain."
-            exit 1
-          fi
-          echo "APPLE_SIGNING_IDENTITY=$CERT_ID" >> "$GITHUB_ENV"
-          # cargo-packager only codesigns when `signing-identity` is present in the
-          # packager config; it does NOT read APPLE_SIGNING_IDENTITY. Inject it into
-          # the macOS metadata so signing + notarization actually run.
-          CERT_ID="$CERT_ID" python3 - <<'PY'
-          import os, re
-          p = "packages/reze_app/Cargo.toml"
-          s = open(p).read()
-          ident = os.environ["CERT_ID"]
-          hdr = "[package.metadata.packager.macos]"
-          assert hdr in s, "macos packager section not found"
-          if "signing-identity" not in s:
-              s = s.replace(hdr, f'{hdr}\nsigning-identity = "{ident}"', 1)
-              open(p, "w").write(s)
-          print(f"signing-identity set to: {ident}")
-          PY
-
-      - name: (macOS) Compile app icon catalog
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="packages/reze_app/icons/generated"
-          mkdir -p "$out"
-          xcrun actool packages/reze_app/icons/Reze.icon \
-            --compile "$out" \
-            --app-icon Reze \
-            --output-partial-info-plist "$out/partial.plist" \
-            --platform macosx \
-            --minimum-deployment-target 26.0 \
-            --errors --warnings --notices
-          rm -f "$out/Reze.icns"
-          test -f "$out/Assets.car" || { echo "::error::actool produced no Assets.car"; exit 1; }
-
-      - name: Package
-        shell: bash
-        env:
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          CI: 'false'
-          CARGO_PACKAGER_SIGN_PRIVATE_KEY: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY }}
-          CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
-        run: |
-          # Secrets pasted with a stray newline or space would break base64 decoding
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:-}" | tr -cd 'A-Za-z0-9+/=')"
-          export CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD="$(printf %s "${CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD:-}" | tr -d '\r\n')"
-          # A missing or damaged key still ships installers, just without auto-update signatures
-          if ! printf %s "$CARGO_PACKAGER_SIGN_PRIVATE_KEY" | base64 -d 2>/dev/null | grep -q "untrusted comment"; then
-            echo "::warning::CARGO_PACKAGER_SIGN_PRIVATE_KEY is missing or invalid; building without update signatures"
-            unset CARGO_PACKAGER_SIGN_PRIVATE_KEY CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD
-          fi
-          cargo packager --release --formats app,dmg --target ${{ matrix.target }} --verbose
-
-      - name: Upload installers and build manifest fragment
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ needs.prepare.outputs.tag }}
-          OUT_DIR: target/${{ matrix.target }}/release
-          OS_KEY: darwin
-          ARCH: ${{ matrix.arch }}
-          VERSION: ${{ needs.prepare.outputs.version }}
-        run: bash .github/scripts/upload-release-assets.sh
-
-      - name: Upload manifest fragment
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: manifest-darwin-${{ matrix.arch }}
-          path: fragments/*.json
-          overwrite: true
-
   manifest:
-    needs: [prepare, package, windows-sign, macos-sign]
+    needs: [prepare, package, windows-sign]
     runs-on: ubuntu-latest
     permissions:
       contents: write

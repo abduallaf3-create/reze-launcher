@@ -17,12 +17,11 @@ pub const NAVBAR_HEIGHT_PX: f32 = 80.;
 pub const HOME_PADDING_PX: f32 = 48.;
 pub const DEFAULT_FONT: &str = "Poppins";
 pub const MONO_FONT: &str = "JetBrains Mono";
-pub const MINECRAFT_FONT: &str = "Minecraft";
 const PIXEL_BOOST_MAX: f32 = 2.5;
 const PIXEL_BOOST_END: f32 = 17.;
 const PIXEL_BOOST_RANGE: f32 = 8.;
 
-const BUILTIN_THEMES: [&str; 10] = [
+const BUILTIN_THEMES: [&str; 8] = [
     "dark",
     "light",
     "midnight-dark",
@@ -31,8 +30,6 @@ const BUILTIN_THEMES: [&str; 10] = [
     "forest-light",
     "lagoon-dark",
     "lagoon-light",
-    "minecraft-dark",
-    "minecraft-light",
 ];
 
 thread_local! {
@@ -337,7 +334,7 @@ pub fn pixel_font_size_of(family: &str) -> Option<f32> {
 }
 
 pub fn font_families() -> Vec<String> {
-    let mut families: Vec<String> = [DEFAULT_FONT, MONO_FONT, MINECRAFT_FONT]
+    let mut families: Vec<String> = [DEFAULT_FONT, MONO_FONT]
         .into_iter()
         .map(str::to_string)
         .chain(
@@ -518,7 +515,7 @@ pub fn rounded(radius: f32) -> CornerRadius {
 }
 
 pub fn load_fonts() -> Vec<(Cow<'static, str>, Bytes)> {
-    const FONTS: [(&str, &str); 13] = [
+    const FONTS: [(&str, &str); 11] = [
         (DEFAULT_FONT, "fonts/Poppins/Poppins-Bold.ttf"),
         (DEFAULT_FONT, "fonts/Poppins/Poppins-BoldItalic.ttf"),
         (DEFAULT_FONT, "fonts/Poppins/Poppins-SemiBold.ttf"),
@@ -530,8 +527,6 @@ pub fn load_fonts() -> Vec<(Cow<'static, str>, Bytes)> {
         (DEFAULT_FONT, "fonts/Poppins/Poppins-Light.ttf"),
         (DEFAULT_FONT, "fonts/Poppins/Poppins-LightItalic.ttf"),
         (MONO_FONT, "fonts/JetBrainsMono/JetBrainsMonoVariable.ttf"),
-        (MINECRAFT_FONT, "fonts/Minecraft/Minecraft-Regular.otf"),
-        (MINECRAFT_FONT, "fonts/Minecraft/Minecraft-Bold.otf"),
     ];
 
     let mut fonts: Vec<(Cow<'static, str>, Bytes)> = FONTS

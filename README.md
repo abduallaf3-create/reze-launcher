@@ -12,11 +12,9 @@ A Minecraft launcher with pre-configured mods in one click.
 
 ## Download
 
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64) |
-|--------------------------|-------------------------------|----------------|
-| Installer 🔄             | DMG 🔄                        | AppImage 🔄    |
-|                          |                               | DEB            |
-|                          |                               | RPM            |
+| Windows (x86_64 & ARM64) |
+|--------------------------|
+| Installer 🔄             |
 
 > 🔄 = updates itself automatically
 
@@ -28,8 +26,7 @@ You need Rust 1.97 or newer.
 cargo run --bin reze_app
 ```
 
-On Linux you also need the system libraries listed in
-[`.github/workflows/reze_release.yml`](.github/workflows/reze_release.yml) (step "Install system dependencies").
+Reze supports Windows only.
 
 ## Releasing
 

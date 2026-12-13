@@ -103,7 +103,7 @@ publisher = "abduallaf3-create"
 copyright = "© 2026 Reze contributors. Based on OneClient by Polyfrost (GPL-3.0)."
 homepage = "https://github.com/abduallaf3-create/reze-launcher"
 long-description = "Next-generation open source Minecraft launcher"
-formats = ["nsis", "app", "dmg", "deb", "appimage"]
+formats = ["nsis"]
 binaries = [{ path = "reze_app", main = true }]
 icons = [
   "icons/32x32.png",

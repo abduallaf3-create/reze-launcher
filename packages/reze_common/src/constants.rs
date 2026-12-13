@@ -2,21 +2,21 @@ pub const DUMMY_REPLACE_NEWLINE: &str = "\n";
 
 // Override at build time with your own Azure app id (REZE_MICROSOFT_CLIENT_ID)
 pub const MICROSOFT_CLIENT_ID: &str = match option_env!("REZE_MICROSOFT_CLIENT_ID") {
-    Some(id) => id,
-    None => "9419b7ee-1448-4d1b-b52a-550d8f36ab56",
+    Some(id) if !id.is_empty() => id,
+    _ => "9419b7ee-1448-4d1b-b52a-550d8f36ab56",
 };
 pub const MINECRAFT_SCOPES: &str = "XboxLive.SignIn XboxLive.offline_access";
 // CurseForge needs an API key. Reze ships none: players can paste their own in
 // Settings > APIs, or a build can bake one in with REZE_CURSEFORGE_API_KEY.
 // Modrinth needs no key.
 pub const CURSEFORGE_API_KEY: &str = match option_env!("REZE_CURSEFORGE_API_KEY") {
-    Some(key) => key,
-    None => "",
+    Some(key) if !key.is_empty() => key,
+    _ => "",
 };
 // Discord Rich Presence is off unless built with REZE_DISCORD_CLIENT_ID set
 pub const DISCORD_CLIENT_ID: &str = match option_env!("REZE_DISCORD_CLIENT_ID") {
-    Some(id) => id,
-    None => "",
+    Some(id) if !id.is_empty() => id,
+    _ => "",
 };
 
 pub const MODRINTH_API_URL: &str = "https://api.modrinth.com";

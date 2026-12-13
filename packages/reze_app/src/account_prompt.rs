@@ -8,7 +8,7 @@ use uuid::Uuid;
 
 use crate::hooks::{Actions, invalidate_auth_queries};
 use crate::i18n::{t, tf};
-use crate::theme::MINECRAFT_FONT;
+use crate::theme::MONO_FONT;
 
 pub const ACCOUNT_CHOICE_SWITCH: &str = "account.switch";
 
@@ -85,7 +85,7 @@ pub fn nick_paragraph(text: &str) -> Paragraph {
     nick_parts(text).fold(paragraph(), |text, (part, is_nick)| {
         let span = Span::new(part.to_string());
         text.span(if is_nick {
-            span.font_family(MINECRAFT_FONT)
+            span.font_family(MONO_FONT)
                 .font_weight(FontWeight::BOLD)
         } else {
             span
