@@ -3,7 +3,7 @@
 	"id": "reze-client",
 	"version": "${version}",
 	"name": "Reze Client",
-	"description": "Reze's in-game menu: press Right Shift for HUD, PvP, camera and performance options.",
+	"description": "RezeConfig: press Right Shift for every Reze Client option.",
 	"authors": [
 		"abduallaf3-create"
 	],
