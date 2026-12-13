@@ -404,45 +404,7 @@ impl Actions {
         }
     }
 
-    pub fn accept_tos(&self, terms_version: u32, privacy_version: u32) {
-        let mut was_declined = false;
 
-        if self
-            .mutate_settings(|settings| {
-                was_declined = settings.declined_tos;
-                settings.accepted_tos_version = terms_version;
-                settings.accepted_privacy_version = privacy_version;
-                settings.declined_tos = false;
-            })
-            .is_none()
-        {
-            return;
-        }
-
-        self.persist();
-
-        if was_declined {
-            self.notify(t("oneclient.actions.tos_accepted.title"))
-                .body(t("oneclient.actions.tos_accepted.body"))
-                .icon(IconType::RefreshCw01)
-                .send();
-        }
-    }
-
-    pub fn decline_tos(&self) {
-        reze_common::consent::decline();
-
-        if self
-            .mutate_settings(|settings| {
-                settings.declined_tos = true;
-                settings.accepted_tos_version = 0;
-                settings.accepted_privacy_version = 0;
-            })
-            .is_some()
-        {
-            self.persist();
-        }
-    }
 
     pub fn save_global_profile(&self, profile: GameSettingsProfile) {
         let actions = self.clone();

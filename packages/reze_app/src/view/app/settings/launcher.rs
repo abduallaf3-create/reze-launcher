@@ -88,20 +88,6 @@ impl Component for SettingsLauncher {
             });
         });
 
-        // The only way back for someone who declined during onboarding
-        let consent_summary = if settings.declined_tos {
-            t("oneclient.settings.launcher.terms.declined")
-        } else {
-            t("oneclient.settings.launcher.terms.accepted")
-        };
-        let review_terms = Button::new()
-            .secondary()
-            .small()
-            .on_press(|_| {
-                let _ = RouterContext::get().replace(Route::OnboardingTerms {});
-            })
-            .text(t("oneclient.settings.launcher.terms.review"));
-
         settings_page()
             .child(section_header(t(
                 "oneclient.settings.launcher.section.general",
@@ -131,12 +117,6 @@ impl Component for SettingsLauncher {
                     start_maximized,
                     defaults.start_maximized,
                 ),
-            ))
-            .child(settings_row(
-                IconType::File02,
-                t("oneclient.settings.launcher.terms.title"),
-                consent_summary,
-                review_terms,
             ))
             .child(section_header(t(
                 "oneclient.settings.launcher.section.system",

@@ -8,7 +8,6 @@ mod parallax_grid;
 mod preferences;
 mod selection;
 mod summary;
-mod terms;
 #[cfg(test)]
 pub(crate) mod test_support;
 mod welcome;
@@ -27,7 +26,6 @@ pub use migration::OnboardingMigration;
 pub(crate) use migration::matching_new_cluster_id;
 pub use preferences::OnboardingPreferences;
 pub use summary::OnboardingSummary;
-pub use terms::OnboardingTerms;
 pub use welcome::OnboardingWelcome;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -43,8 +41,26 @@ use crate::i18n::t;
 use crate::theme::{colors, rounded, text_size};
 use crate::ui::{border_all_color, entrance_motion_layer};
 
+/// The step after welcome and the data-folder picker
+pub fn after_intro(has_migration: bool) -> Route {
+    if has_migration {
+        Route::OnboardingMigration {}
+    } else {
+        Route::OnboardingLanguage {}
+    }
+}
+
+/// The step before migration or language
+pub fn before_setup(picks_location: bool) -> Route {
+    if picks_location {
+        Route::OnboardingLocation {}
+    } else {
+        Route::OnboardingWelcome {}
+    }
+}
+
 pub fn onboarding_total(has_migration: bool, picks_location: bool) -> usize {
-    8 + usize::from(has_migration) + usize::from(picks_location)
+    7 + usize::from(has_migration) + usize::from(picks_location)
 }
 
 pub fn onboarding_step_index(route: &Route, has_migration: bool, picks_location: bool) -> usize {
@@ -54,14 +70,13 @@ pub fn onboarding_step_index(route: &Route, has_migration: bool, picks_location:
     match route {
         Route::OnboardingWelcome {} => 0,
         Route::OnboardingLocation {} => 1,
-        Route::OnboardingTerms {} => 1 + location,
-        Route::OnboardingMigration {} => 2 + location,
-        Route::OnboardingLanguage {} => 2 + shift,
-        Route::OnboardingAccount {} => 3 + shift,
-        Route::OnboardingBundlePicker {} => 4 + shift,
-        Route::OnboardingBundles {} => 5 + shift,
-        Route::OnboardingPreferences {} => 6 + shift,
-        Route::OnboardingSummary {} => 7 + shift,
+        Route::OnboardingMigration {} => 1 + location,
+        Route::OnboardingLanguage {} => 1 + shift,
+        Route::OnboardingAccount {} => 2 + shift,
+        Route::OnboardingBundlePicker {} => 3 + shift,
+        Route::OnboardingBundles {} => 4 + shift,
+        Route::OnboardingPreferences {} => 5 + shift,
+        Route::OnboardingSummary {} => 6 + shift,
         _ => 0,
     }
 }
@@ -417,8 +432,6 @@ mod tests {
         if picks_location {
             routes.push(Route::OnboardingLocation {});
         }
-
-        routes.push(Route::OnboardingTerms {});
 
         if has_migration {
             routes.push(Route::OnboardingMigration {});

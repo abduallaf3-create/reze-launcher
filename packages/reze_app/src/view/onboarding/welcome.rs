@@ -1,7 +1,7 @@
 use freya::animation::*;
 use freya::prelude::*;
 
-use crate::hooks::use_onboarding_selection;
+use crate::hooks::{has_migration_data, use_migration, use_onboarding_selection};
 use crate::i18n::t;
 use crate::routes::Route;
 use crate::theme::{colors, text_size};
@@ -16,10 +16,11 @@ pub struct OnboardingWelcome;
 impl Component for OnboardingWelcome {
     fn render(&self) -> impl IntoElement {
         let selection = use_onboarding_selection();
+        let migration_query = use_migration();
         let next = if *selection.picks_location.read() {
             Route::OnboardingLocation {}
         } else {
-            Route::OnboardingTerms {}
+            crate::view::onboarding::after_intro(has_migration_data(&migration_query))
         };
 
         let intro = use_animation(|conf| {

@@ -47,6 +47,7 @@ impl Component for OnboardingMigration {
         let migration_query = use_migration();
         let bundles_query = use_onboarding_bundles();
         let selection = use_onboarding_selection();
+        let picks_location = *selection.picks_location.read();
         let mut categories = selection.migrated_categories;
         // Shared across the flow the file import is dispatched later on Setup
         let mut import_folder = selection.import_folder;
@@ -143,7 +144,7 @@ impl Component for OnboardingMigration {
                             ),
                     ),
             ))
-            .child(migration_nav(bundles_loaded, move || {
+            .child(migration_nav(bundles_loaded, picks_location, move || {
                 categories.set(Some(migrated_categories(&detection.instances)));
 
                 let _ = RouterContext::get().replace(Route::OnboardingLanguage {});
@@ -421,7 +422,11 @@ fn import_choice_card(
 }
 
 /// Like `onboarding_nav` but Next runs `on_next` (apply migration + navigate) instead of a plain route replace
-fn migration_nav(next_enabled: bool, on_next: impl FnMut() + 'static) -> impl IntoElement {
+fn migration_nav(
+    next_enabled: bool,
+    picks_location: bool,
+    on_next: impl FnMut() + 'static,
+) -> impl IntoElement {
     let mut on_next = on_next;
     rect()
         .horizontal()
@@ -435,7 +440,8 @@ fn migration_nav(next_enabled: bool, on_next: impl FnMut() + 'static) -> impl In
                 .secondary()
                 .width(Size::px(128.))
                 .on_press(move |_| {
-                    let _ = RouterContext::get().replace(Route::OnboardingTerms {});
+                    let _ = RouterContext::get()
+                        .replace(crate::view::onboarding::before_setup(picks_location));
                 })
                 .text(t("oneclient.common.back")),
         )

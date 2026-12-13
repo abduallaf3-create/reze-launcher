@@ -1,21 +1,15 @@
-use std::collections::{BTreeMap, HashMap};
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{LazyLock, RwLock};
-use std::time::{Duration, SystemTime};
+//! Languages ship inside the app: Reze downloads nothing for them.
+//! Add a language by dropping `<code>.json` (same keys as `lang/en_us.json`)
+//! into `lang/` and listing it in `BUNDLED`.
 
-use anyhow::Context;
+use std::collections::HashMap;
+use std::sync::{LazyLock, RwLock};
+
 use freya::prelude::State;
-use reze_net::RequestClient;
-use tokio::sync::{Notify, watch};
+use tokio::sync::watch;
 
 use crate::i18n;
 use crate::launcher;
-
-const DISTRIBUTION_URL: &str = "https://translations.r2.polyfrost.org/reze/v1";
-const FILE_NAME: &str = "oneclient.json";
-const MANIFEST_TTL: Duration = Duration::from_secs(6 * 60 * 60);
-const RETRY_DELAY: Duration = Duration::from_secs(10 * 60);
 
 const NAMES: &[(&str, &str, &str)] = &[
     ("ar_SA", "العربية", "Arabic"),
@@ -58,14 +52,10 @@ const NAMES: &[(&str, &str, &str)] = &[
     ("zh_TW", "繁體中文", "Chinese (Traditional)"),
 ];
 
-struct Manifest {
-    timestamp: u64,
-    files: BTreeMap<String, String>,
-}
+/// (code, file contents) for every translation compiled into the app
+const BUNDLED: &[(&str, &str)] = &[];
 
 static WANTED: RwLock<Option<String>> = RwLock::new(None);
-static AVAILABLE: RwLock<Vec<String>> = RwLock::new(Vec::new());
-static WAKE: Notify = Notify::const_new();
 static CHANGED: LazyLock<watch::Sender<u64>> = LazyLock::new(|| watch::channel(0).0);
 
 pub fn bind_revision(revision: State<u32>) {
@@ -77,7 +67,7 @@ pub fn subscribe() -> watch::Receiver<u64> {
 }
 
 pub fn available() -> Vec<String> {
-    AVAILABLE.read().unwrap_or_else(|e| e.into_inner()).clone()
+    BUNDLED.iter().map(|(code, _)| (*code).to_string()).collect()
 }
 
 pub fn names(code: Option<&str>) -> (String, String) {
@@ -109,15 +99,11 @@ pub fn coverage(code: Option<&str>) -> Option<u32> {
 }
 
 pub fn init(language: Option<String>) {
-    if let Some(manifest) = cached_manifest() {
-        *AVAILABLE.write().unwrap_or_else(|e| e.into_inner()) =
-            manifest.0.files.into_keys().collect();
-    }
     select(language);
 }
 
 pub fn select(language: Option<String>) {
-    let language = language.filter(|code| valid_code(code));
+    let language = language.filter(|code| BUNDLED.iter().any(|(known, _)| known == code));
     {
         let mut wanted = WANTED.write().unwrap_or_else(|e| e.into_inner());
         if *wanted == language {
@@ -125,110 +111,14 @@ pub fn select(language: Option<String>) {
         }
         wanted.clone_from(&language);
     }
-    install_cached(language.as_deref());
-    WAKE.notify_one();
-}
-
-pub fn start(client: RequestClient) {
-    static STARTED: AtomicBool = AtomicBool::new(false);
-    if STARTED.swap(true, Ordering::SeqCst) {
-        return;
-    }
-    tokio::spawn(async move {
-        loop {
-            let delay = match refresh(&client).await {
-                Ok(()) => MANIFEST_TTL,
-                Err(err) => {
-                    tracing::warn!("community translations refresh failed: {err:#}");
-                    RETRY_DELAY
-                }
-            };
-            tokio::select! {
-                () = tokio::time::sleep(delay) => {}
-                () = WAKE.notified() => {}
-            }
-        }
+    let table = language.as_deref().and_then(|code| {
+        BUNDLED
+            .iter()
+            .find(|(known, _)| *known == code)
+            .and_then(|(_, json)| serde_json::from_str::<HashMap<String, String>>(json).ok())
     });
-}
-
-async fn refresh(client: &RequestClient) -> anyhow::Result<()> {
-    let manifest_url = format!("{DISTRIBUTION_URL}/manifest.json");
-    if reze_common::consent::blocks_url(&manifest_url) {
-        return Ok(());
-    }
-    let dir = cache_dir().context("no cache folder")?;
-
-    let manifest = match cached_manifest() {
-        Some((manifest, age)) if age < MANIFEST_TTL => manifest,
-        _ => {
-            let bytes = fetch(client, &manifest_url).await?;
-            let manifest = parse_manifest(&bytes).context("invalid manifest")?;
-            polyio::write_atomic(dir.join("manifest.json"), &bytes).await?;
-            manifest
-        }
-    };
-
-    let languages: Vec<String> = manifest.files.keys().cloned().collect();
-    let listed_changed = {
-        let mut available = AVAILABLE.write().unwrap_or_else(|e| e.into_inner());
-        let differs = *available != languages;
-        *available = languages;
-        differs
-    };
-    if listed_changed {
-        notify_changed();
-    }
-
-    let Some(code) = WANTED.read().unwrap_or_else(|e| e.into_inner()).clone() else {
-        return Ok(());
-    };
-    let Some(path) = manifest.files.get(&code) else {
-        return Ok(());
-    };
-    let language_dir = dir.join(&code);
-    let target = language_dir.join(format!("{}.json", manifest.timestamp));
-    if target.is_file() {
-        return Ok(());
-    }
-
-    let bytes = fetch(
-        client,
-        &format!("{DISTRIBUTION_URL}{path}?timestamp={}", manifest.timestamp),
-    )
-    .await?;
-    serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(&bytes)
-        .context("invalid translation file")?;
-    polyio::write_atomic(&target, &bytes).await?;
-    prune_older(&language_dir, &target);
-
-    if WANTED.read().unwrap_or_else(|e| e.into_inner()).as_deref() == Some(code.as_str()) {
-        install_cached(Some(&code));
-    }
-    Ok(())
-}
-
-async fn fetch(client: &RequestClient, url: &str) -> anyhow::Result<Vec<u8>> {
-    let response = client
-        .http()
-        .get(url)
-        .timeout(Duration::from_secs(30))
-        .send()
-        .await?
-        .error_for_status()?;
-    Ok(response.bytes().await?.to_vec())
-}
-
-fn notify_changed() {
-    CHANGED.send_modify(|revision| *revision = revision.wrapping_add(1));
-}
-
-fn install_cached(code: Option<&str>) {
-    let table = code
-        .and_then(newest_cached)
-        .and_then(|path| std::fs::read(path).ok())
-        .and_then(|bytes| parse_translations(&bytes));
     i18n::install(table);
-    notify_changed();
+    CHANGED.send_modify(|revision| *revision = revision.wrapping_add(1));
     sync_discord_strings();
 }
 
@@ -242,145 +132,4 @@ pub fn sync_discord_strings() {
         idle_state: i18n::t("oneclient.discord.presence.idle_state").to_owned(),
         website_button: i18n::t("oneclient.discord.presence.website_button").to_owned(),
     });
-}
-
-fn valid_code(code: &str) -> bool {
-    !code.is_empty()
-        && code.len() <= 16
-        && code
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-}
-
-fn cache_dir() -> Option<PathBuf> {
-    reze_common::paths::caches_dir()
-        .ok()
-        .map(|dir| dir.join("translations"))
-}
-
-fn cached_manifest() -> Option<(Manifest, Duration)> {
-    let path = cache_dir()?.join("manifest.json");
-    let age = std::fs::metadata(&path)
-        .and_then(|meta| meta.modified())
-        .ok()
-        .and_then(|modified| SystemTime::now().duration_since(modified).ok())
-        .unwrap_or(Duration::MAX);
-    let manifest = parse_manifest(&std::fs::read(path).ok()?)?;
-    Some((manifest, age))
-}
-
-fn parse_manifest(bytes: &[u8]) -> Option<Manifest> {
-    let json: serde_json::Value = serde_json::from_slice(bytes).ok()?;
-    let timestamp = json.get("timestamp")?.as_u64()?;
-    let content = json.get("content")?.as_object()?;
-    let files = content
-        .iter()
-        .filter(|(code, _)| valid_code(code))
-        .filter_map(|(code, paths)| {
-            let path = paths
-                .as_array()?
-                .iter()
-                .filter_map(|p| p.as_str())
-                .find(|path| {
-                    path.starts_with("/translations/")
-                        && path.ends_with(&format!("/{FILE_NAME}"))
-                        && !path.contains("..")
-                })?;
-            Some((code.clone(), path.to_string()))
-        })
-        .collect();
-    Some(Manifest { timestamp, files })
-}
-
-fn parse_translations(bytes: &[u8]) -> Option<HashMap<String, String>> {
-    let parsed: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(bytes).ok()?;
-    let source = i18n::source();
-    let table: HashMap<String, String> = parsed
-        .into_iter()
-        .filter_map(|(key, value)| {
-            let value = value.as_str()?.to_string();
-            let english = source.get(&key)?;
-            (i18n::arity(english) == i18n::arity(&value)).then_some((key, value))
-        })
-        .collect();
-    (!table.is_empty()).then_some(table)
-}
-
-fn release_of(path: &Path) -> Option<u64> {
-    path.file_name()?
-        .to_str()?
-        .strip_suffix(".json")?
-        .parse()
-        .ok()
-}
-
-fn newest_cached(code: &str) -> Option<PathBuf> {
-    std::fs::read_dir(cache_dir()?.join(code))
-        .ok()?
-        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
-        .filter_map(|path| release_of(&path).map(|release| (release, path)))
-        .max_by_key(|(release, _)| *release)
-        .map(|(_, path)| path)
-}
-
-fn prune_older(dir: &Path, current: &Path) {
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return;
-    };
-    for path in entries.filter_map(|entry| entry.ok().map(|entry| entry.path())) {
-        if path != current
-            && release_of(&path).is_some()
-            && let Err(err) = std::fs::remove_file(&path)
-        {
-            tracing::warn!(path = %path.display(), "could not prune old translations: {err}");
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn manifest_keeps_only_safe_launcher_files() {
-        let manifest = parse_manifest(
-            br#"{"timestamp":5,"hash":"x","content":{
-                "pl_PL":["/translations/pl_PL/oneclient.json"],
-                "de_DE":["/translations/de_DE/other.json"],
-                "../x":["/translations/x/oneclient.json"],
-                "fr_FR":["/translations/../oneclient.json"]
-            }}"#,
-        )
-        .unwrap();
-        assert_eq!(manifest.timestamp, 5);
-        assert_eq!(
-            manifest.files.into_iter().collect::<Vec<_>>(),
-            vec![(
-                "pl_PL".to_string(),
-                "/translations/pl_PL/oneclient.json".to_string()
-            )]
-        );
-    }
-
-    #[test]
-    fn translations_drop_unknown_keys_and_wrong_placeholders() {
-        let table = parse_translations(
-            br#"{
-                "oneclient.common.cancel":"Anuluj",
-                "oneclient.components.package_row.copies":"kopie",
-                "oneclient.not.a.key":"x",
-                "oneclient.actions.migration_import.body":"Skopiowano z %s."
-            }"#,
-        )
-        .unwrap();
-        assert_eq!(table.get("oneclient.common.cancel").unwrap(), "Anuluj");
-        assert_eq!(
-            table
-                .get("oneclient.actions.migration_import.body")
-                .unwrap(),
-            "Skopiowano z %s."
-        );
-        assert!(!table.contains_key("oneclient.components.package_row.copies"));
-        assert!(!table.contains_key("oneclient.not.a.key"));
-    }
 }

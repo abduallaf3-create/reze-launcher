@@ -19,10 +19,6 @@ pub fn bind_revision(revision: State<u32>) {
     REVISION.with(|slot| slot.set(Some(revision)));
 }
 
-pub fn source() -> &'static HashMap<String, String> {
-    &EN_US
-}
-
 pub fn install(table: Option<HashMap<String, String>>) {
     // Hosted translations still carry the original product name
     let table = table.map(|table| {
@@ -40,6 +36,7 @@ pub fn coverage() -> Option<u32> {
     Some((active.len() * 100 / EN_US.len().max(1)) as u32)
 }
 
+#[cfg(test)]
 pub fn arity(text: &str) -> usize {
     let mut sequential = 0;
     let mut highest = 0;

@@ -6,8 +6,8 @@ use crate::Route;
 use crate::components::{Button, progress_track};
 use crate::hooks::use_dispatch;
 use crate::hooks::{
-    terms_document, terms_is_loading, use_launcher, use_notifications_snapshot,
-    use_settings_snapshot, use_splash, use_terms,
+    use_launcher, use_notifications_snapshot,
+    use_settings_snapshot, use_splash,
 };
 use crate::i18n::{t, tf};
 use crate::theme::{colors, rounded, text_size};
@@ -68,7 +68,6 @@ impl Component for Startup {
         let launcher = use_launcher();
         let settings = use_settings_snapshot();
         let notifications = use_notifications_snapshot();
-        let terms = use_terms();
         let splash = use_splash();
 
         let intro = use_animation(|conf| {
@@ -95,32 +94,17 @@ impl Component for Startup {
             return rect().into_element();
         }
 
-        if launcher.ready && !terms_is_loading(&terms) {
-            let document = terms_document(&terms);
-            let required_terms = document.as_ref().map(|doc| doc.version).unwrap_or(1);
-            let required_privacy = document
-                .as_ref()
-                .map(|doc| doc.privacy_version())
-                .unwrap_or(1);
-
-            let stale = settings.settings.accepted_tos_version < required_terms
-                || settings.settings.accepted_privacy_version < required_privacy;
-
+        if launcher.ready {
             let destination = if !settings.settings.seen_onboarding {
                 Route::OnboardingWelcome {}
-            } else if settings.settings.declined_tos {
-                Route::Home {}
-            } else if stale {
-                Route::OnboardingTerms {}
             } else {
                 Route::Home {}
             };
 
             let heading_to_onboarding = matches!(destination, Route::OnboardingWelcome { .. });
-            let heading_to_terms = matches!(destination, Route::OnboardingTerms { .. });
             if !heading_to_onboarding || !launcher.fetching {
                 // Raise the splash curtain so the hard route swap is hidden until Home settles onboarding animates itself
-                if !heading_to_onboarding && !heading_to_terms {
+                if !heading_to_onboarding {
                     let mut active = splash.active;
                     let mut home_ready = splash.home_ready;
                     home_ready.set(false);
