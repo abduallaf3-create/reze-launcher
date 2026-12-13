@@ -15,8 +15,14 @@ case "$OS_KEY" in
 esac
 updater_file="${matches[0]:-}"
 if [ -z "$updater_file" ]; then
-  echo "::error::No updater artifact found in $OUT_DIR for $OS_KEY"
-  exit 1
+  # Without a signing key cargo-packager skips the macOS updater bundle; still ship the installers
+  echo "::warning::No updater artifact found in $OUT_DIR for $OS_KEY; uploading installers only"
+  for f in "$OUT_DIR"/*.dmg "$OUT_DIR"/*.deb "$OUT_DIR"/*.rpm "$OUT_DIR"/*-setup.exe; do
+    [ -e "$f" ] || continue
+    gh release upload "$TAG" "$f" --clobber
+  done
+  mkdir -p fragments
+  exit 0
 fi
 
 # The updater bundle isn't always arch-tagged by cargo-packager, so the two
