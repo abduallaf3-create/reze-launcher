@@ -4,3 +4,5 @@
 Reze Launcher.iml
 
 /packages/reze_app/icons/generated/
+/mod/build/
+/mod/.gradle/

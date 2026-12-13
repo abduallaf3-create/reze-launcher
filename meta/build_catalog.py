@@ -83,11 +83,11 @@ def primary_file(version):
     return files[0] if files else None
 
 
-def resolve(slugs, mc_version, loader):
+def resolve(slugs, mc_version, loader, hidden=()):
     """Version entries for `slugs` plus their required dependencies, deduplicated by project."""
     chosen = {}
     missing = []
-    queue = [(slug, True) for slug in slugs]
+    queue = [(slug, True) for slug in slugs] + [(slug, False) for slug in hidden]
     while queue:
         project, requested = queue.pop(0)
         info = project_info(project)
@@ -106,8 +106,37 @@ def resolve(slugs, mc_version, loader):
     return chosen, missing
 
 
-def build_mrpack(bundle, mc_version, loader, loader_version, chosen):
-    files = []
+RAW_BASE = "https://raw.githubusercontent.com/abduallaf3-create/reze-launcher/main/meta/"
+
+
+def local_files(bundle, mc_version):
+    """Mod jars kept in this repository (like Reze Client) for this game version."""
+    out = []
+    for entry in bundle.get("local", []):
+        if mc_version not in entry.get("versions", []):
+            continue
+        rel = entry["path"].replace("{mc}", mc_version)
+        path = ROOT / rel
+        if not path.exists():
+            print(f"  missing local file {rel}, skipped")
+            continue
+        data = path.read_bytes()
+        out.append({
+            "path": f"mods/{path.name}",
+            "hashes": {"sha1": hashlib.sha1(data).hexdigest(), "sha512": hashlib.sha512(data).hexdigest()},
+            "downloads": [RAW_BASE + rel],
+            "fileSize": len(data),
+            "env": {"client": "required", "server": "unsupported"},
+            "enabled": True,
+            "hidden": False,
+            "id": entry.get("id", path.stem.split("-1.")[0]),
+            "overrides": {"name": entry.get("name"), "description": entry.get("description"), "authors": ["Reze"]},
+        })
+    return out
+
+
+def build_mrpack(bundle, mc_version, loader, loader_version, chosen, extra_files=()):
+    files = list(extra_files)
     for project_id, (version, requested) in sorted(chosen.items()):
         f = primary_file(version)
         if f is None:
@@ -181,12 +210,13 @@ def main():
         mc_version = entry["id"]
         packs = []
         for bundle in config["bundles"]:
-            chosen, missing = resolve(bundle["mods"], mc_version, loader)
+            local = local_files(bundle, mc_version)
+            chosen, missing = resolve(bundle["mods"], mc_version, loader, bundle.get("hidden_mods", ()))
             if missing:
                 report.append(f"  {mc_version} {bundle['id']}: not on Modrinth for this version: {', '.join(missing)}")
-            if not any(requested for _, requested in chosen.values()):
+            if not local and not any(requested for _, requested in chosen.values()):
                 continue
-            data, count = build_mrpack(bundle, mc_version, loader, loader_version, chosen)
+            data, count = build_mrpack(bundle, mc_version, loader, loader_version, chosen, local)
             name = f"{bundle['id']}-{mc_version}-{loader}.mrpack"
             (bundle_dir / name).write_bytes(data)
             packs.append({"path": f"/reze/bundles/{CHANNEL}/{name}", "sha1": hashlib.sha1(data).hexdigest()})

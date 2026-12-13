@@ -1,0 +1,55 @@
+name: Build Reze Client mod
+
+# Compiles the in-game mod, stores the jar in meta/ and refreshes the catalog so the launcher ships it
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - mod/**
+      - .github/workflows/mod.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mod-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build
+        working-directory: mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace
+
+      - name: Store jar and rebuild catalog
+        run: |
+          set -euo pipefail
+          mc=$(sed -n 's/^minecraft_version=//p' mod/gradle.properties)
+          mkdir -p meta/reze/mods
+          jar=$(ls mod/build/libs/*.jar | grep -v sources | head -n1)
+          cp "$jar" "meta/reze/mods/reze-client-$mc.jar"
+          python3 meta/build_catalog.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add meta
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "chore: build Reze Client and update catalog [skip ci]"
+            git push
+          fi
