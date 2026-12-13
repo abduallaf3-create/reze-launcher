@@ -21,6 +21,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            mod/*.gradle
+            mod/gradle.properties
+            mod/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install virtual display
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb mesa-utils libgl1-mesa-dri

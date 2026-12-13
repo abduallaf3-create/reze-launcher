@@ -26,12 +26,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            mod/*.gradle
+            mod/gradle.properties
+            mod/gradle/wrapper/gradle-wrapper.properties
 
       - name: Build
         working-directory: mod
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace
+          ./gradlew build --no-daemon --stacktrace || (sleep 60 && ./gradlew build --no-daemon --stacktrace)
 
       - name: Store jar and rebuild catalog
         run: |
